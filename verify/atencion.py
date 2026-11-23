@@ -1,10 +1,10 @@
-"""Ejemplo numerico de atencion del cap 4 (3 tokens, d_k = d_v = 2), con y sin mascara causal."""
+"""Ejemplo numerico de atencion del cap 4 (3 tokens de la frase ancla: lugar, vivia, hidalgo; d_k = d_v = 2)."""
 import math
 
-Q = [[1, 0], [0, 1], [1, 1]]
-K = [[1, 0], [1, 1], [0, 1]]
+Q = [[1, 0], [1, 1], [0, 1]]
+K = [[1, 0], [0, 0], [0, 1]]
 V = [[1, 0], [0.5, 0.5], [0, 1]]
-tokens = ["gato", "comio", "raton"]
+tokens = ["lugar", "vivia", "hidalgo"]
 dk = 2
 
 
@@ -38,8 +38,8 @@ mostrar("S = QK^T / sqrt(d_k)", S)
 mostrar("A = softmax(S)", A)
 mostrar("Z = A V", Z)
 
-esperado_A = [[0.40, 0.40, 0.20], [0.20, 0.40, 0.40], [0.25, 0.50, 0.25]]
-esperado_Z = [[0.60, 0.40], [0.40, 0.60], [0.50, 0.50]]
+esperado_A = [[0.50, 0.25, 0.25], [0.40, 0.20, 0.40], [0.25, 0.25, 0.50]]
+esperado_Z = [[0.63, 0.37], [0.50, 0.50], [0.37, 0.63]]
 for f, g in zip(A, esperado_A):
     assert all(abs(x - y) < 0.005 for x, y in zip(f, g)), "A no coincide con el valor esperado"
 for f, g in zip(Z, esperado_Z):

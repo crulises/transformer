@@ -114,21 +114,26 @@ Cada componente cumple un rol preciso:
 \subsection{Ejemplo numérico paso a paso}
 \label{subsec:atencion_ejemplo}
 
-Para concretar el mecanismo, se presenta un ejemplo con la secuencia
-\textit{gato–comió–ratón} ($n = 3$ tokens, $d_k = d_v = 2$). Los valores
+Para concretar el mecanismo se toman tres tokens de la frase ancla del
+documento, \textit{lugar}, \textit{vivía} y \textit{hidalgo}
+($n = 3$, $d_k = d_v = 2$). El verbo \textit{vivía} necesita saber
+\emph{dónde} (\textit{lugar}) y \emph{quién} (\textit{hidalgo}). Los valores
 numéricos son ilustrativos y están elegidos para producir un resultado
 interpretable.
 
 \input{figures/fig_atencion_ejemplo}
 
 La fila $i$ de la salida $Z$ contiene la representación contextualizada
-del token $i$. Por ejemplo, la fila de \textit{comió} ($t_2$) de la matriz de
-pesos es $(0.20,\, 0.40,\, 0.40)$: el verbo reparte su atención por igual
-entre sí mismo y \textit{ratón}, y le presta menos a \textit{gato}. Su
-representación $z_2 = (0.40,\, 0.60)$ es entonces una mezcla de los valores
-de los tres tokens en esas proporciones. Este resultado emerge del producto
+del token $i$. Por ejemplo, la fila de \textit{vivía} ($t_2$) de la matriz de
+pesos es $(0.40,\, 0.20,\, 0.40)$: el verbo reparte el 80\,\% de su atención
+entre \textit{lugar} y \textit{hidalgo}, y solo el 20\,\% a sí mismo. Su
+representación $z_2 = (0.50,\, 0.50)$ es una mezcla de los valores de los
+tres tokens en esas proporciones. Este resultado emerge del producto
 escalar entre vectores, sin reglas explícitas. Los valores de $Q$, $K$ y $V$
 son ilustrativos: en un modelo real los aprende el entrenamiento.
+En un modelo decoder-only, \textit{vivía} no podría ver a \textit{hidalgo}
+porque aparece después; la máscara causal de la
+Sección~\ref{subsec:autoatencion} lo impide.
 
 %------------------------------------------------------------
 \subsection{Atención multi-cabeza}

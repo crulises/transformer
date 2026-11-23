@@ -52,11 +52,11 @@ Etiquetas:
 - [ ] [Figuras] fig_atencion_intuicion: sus pesos (gato 0.55, raton 0.25) contradicen los del ejemplo numerico (gato 0.20, raton 0.40) sobre la misma oracion
 - [ ] [Figuras] fig_atencion_intuicion: etiquetas de tokens pegadas a las barras
 - [ ] [Figuras] fig_qkv: la etiqueta "representacion contextualizada" pisa a z_i, la flecha de softmax a la suma es casi invisible, etiquetas W_Q, W_K, W_V diminutas
-- [ ] [Figuras] fig_atencion_ejemplo: "Paso 3" se superpone con el titulo de A, flecha suelta de Z = A.V, disposicion escalonada
+- [x] [Figuras] fig_atencion_ejemplo: "Paso 3" se superpone con el titulo de A, flecha suelta de Z = A.V, disposicion escalonada
 - [ ] [Figuras] fig_multihead: cajas de las cabezas superpuestas y con texto cortado (W_V), flechas de Z_1 y Z_4 salen de la caja Concat, texto de proyecciones sobre las flechas
 - [ ] [Figuras] fig_multihead: asigna a cada cabeza un tipo de relacion (sintactica, semantica, correferencia, posicion) que no esta demostrado
 - [ ] [Figuras] Revisar visualmente cada figura de los caps 3 a 6 y el anexo, incluyendo si el contenido tiene sentido, es escueto o se puede simplificar
-- [ ] [Figuras] Rediseñar fig_atencion_ejemplo: coordenadas absolutas y flecha de softmax suelta
+- [x] [Figuras] Rediseñar fig_atencion_ejemplo: coordenadas absolutas y flecha de softmax suelta
 - [ ] [Figuras] Repasar las figuras del cap 2
 - [ ] [Figuras] Colores sueltos (blue!12, red!10) a paleta por concepto
 - [ ] [Figuras] Reconstruir la lista de glitches graficos
