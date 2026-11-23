@@ -44,9 +44,9 @@ Etiquetas:
 - [x] [Figuras] Estilos reservados out y pos renombrados a outblk y posblk
 - [ ] [Figuras] fig_positional_encoding.tex es una copia de fig_transformer_completo.tex: falta crear la figura real de codificacion posicional (valores en verify/positional_encoding.py)
 - [ ] [Figuras] fig_perceptron_ml no se incluye en ninguna seccion: usar o borrar
-- [ ] [Figuras] fig_ambiguedad: tokens superpuestos ("depositar" cortado, "del" tapado) y el globo de nota pisa el contexto B
-- [ ] [Figuras] fig_dependencias: "su" tapa a "presento", la leyenda choca con la nota, abreviaturas "cient." e "invest."
-- [ ] [Figuras] fig_dependencias y 03:82: la figura dice 8 tokens de distancia y el texto dice 6; hay 7 tokens entre cientifico y presento (distancia 8)
+- [x] [Figuras] fig_ambiguedad: tokens superpuestos ("depositar" cortado, "del" tapado) y el globo de nota pisa el contexto B
+- [x] [Figuras] fig_dependencias: "su" tapa a "presento", la leyenda choca con la nota, abreviaturas "cient." e "invest."
+- [x] [Figuras] fig_dependencias y 03:82: la figura dice 8 tokens de distancia y el texto dice 6; hay 7 tokens entre cientifico y presento (distancia 8)
 - [x] [Figuras] fig_ejemplo_contexto: rota (textos superpuestos en los tres pasos), rehacer con layout relativo
 - [x] [Figuras] fig_ejemplo_contexto: usa "Vi a la estrella con el telescopio" mientras el cap usa "banco" y "espia"; unificar el ejemplo
 - [x] [Figuras] fig_atencion_intuicion: sus pesos (gato 0.55, raton 0.25) contradicen los del ejemplo numerico (gato 0.20, raton 0.40) sobre la misma oracion

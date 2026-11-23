@@ -40,8 +40,8 @@ ambigüedad ocurre a múltiples niveles:
 
 \begin{itemize}
     \item \textbf{Léxica:} una misma palabra tiene distintos significados
-    (\textit{polisemia}). Ejemplo: \textit{banco} puede ser una institución
-    financiera o un asiento exterior.
+    (\textit{polisemia}). Ejemplo: \textit{Mancha} puede ser una región
+    geográfica, como en la frase ancla, o una marca de suciedad.
 
     \item \textbf{Sintáctica:} una misma oración admite distintas
     estructuras gramaticales. Ejemplo: \textit{``Vi al espía con el
@@ -70,18 +70,18 @@ relacionados gramaticalmente o semánticamente aunque estén separados por
 muchos otros tokens. Estas relaciones se denominan \textit{dependencias de
 largo alcance} y son ubicuas en el lenguaje real~\cite{bengio2003neural}.
 
-Un ejemplo paradigmático es la concordancia sujeto-verbo en oraciones con
-cláusulas subordinadas intercaladas:
+La frase ancla contiene un ejemplo claro:
 
 \begin{quote}
-\textit{``El científico que ganó el premio Nobel de física presentó su investigación.''}
+\textit{``En un \textbf{lugar} de la Mancha, de cuyo nombre no quiero
+acordarme, no ha mucho tiempo que \textbf{vivía} un hidalgo\ldots''}
 \end{quote}
 
-El verbo \textit{presentó} debe concordar en número y persona con el sujeto
-\textit{científico}, aunque ambos estén separados por la cláusula relativa
-\textit{``que ganó el premio Nobel de física''} (6 tokens). Un modelo con
-ventana de contexto fija menor que esa distancia nunca puede aprender esta
-relación correctamente.
+El verbo \textit{vivía} necesita a \textit{lugar} para completar su sentido
+(\emph{dónde} vivía), aunque entre ambos haya catorce palabras: la cláusula
+\textit{``de la Mancha, de cuyo nombre no quiero acordarme, no ha mucho
+tiempo que''}. Un modelo con ventana de contexto fija menor que esa distancia
+nunca puede aprender esta relación correctamente.
 
 \input{figures/fig_dependencias}
 
@@ -124,17 +124,15 @@ describe en la Sección~\ref{sec:arquitectura_transformer}.
 \label{subsec:correferencia}
 
 La \textit{correferencialidad} ocurre cuando distintas expresiones en un
-texto refieren a la misma entidad. El caso más común son los pronombres:
+texto refieren a la misma entidad. El caso más común son los pronombres. En
+la frase ancla, el relativo \textit{cuyo} (\textit{``de cuyo nombre''}) remite
+a \textit{lugar}: sin establecer esa relación, no se sabe de qué nombre no
+quiere acordarse el narrador.
 
-\begin{quote}
-\textit{``La investigadora publicó sus resultados. \textbf{Ella} había
-trabajado durante diez años en el problema.''}
-\end{quote}
-
-Para interpretar correctamente \textit{ella}, el modelo debe establecer que
-este pronombre corefiere con \textit{investigadora}, mencionada en la oración
-anterior. Esta relación puede extenderse a través de múltiples oraciones y
-requiere rastrear entidades a lo largo de un contexto potencialmente largo.
+Para interpretar correctamente \textit{cuyo}, el modelo debe conectarlo con
+su antecedente, que puede estar varias palabras atrás. En textos más largos
+esta relación se extiende a través de múltiples oraciones y requiere rastrear
+entidades a lo largo de un contexto potencialmente largo.
 
 La correferencia es conceptualmente análoga al problema de Hopfield: así
 como en una red de Hopfield el estado de cada unidad está determinado por el

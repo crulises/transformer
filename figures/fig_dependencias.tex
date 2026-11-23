@@ -1,65 +1,52 @@
 % ============================================================
-% fig_dependencias.tex: Dependencias largas y correferencia
+% fig_dependencias.tex: Dependencia de largo alcance y correferencia (frase ancla)
 % Uso: \input{figures/fig_dependencias}
 % ============================================================
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[
     word/.style={draw=gray!35, rounded corners, fill=gray!8,
-                 minimum width=1.05cm, minimum height=0.62cm,
-                 font=\scriptsize, inner sep=2pt},
-    subj/.style={draw=blue!60, rounded corners, fill=blue!12,
-                 minimum width=1.05cm, minimum height=0.62cm,
-                 font=\scriptsize\bfseries, inner sep=2pt},
-    verb/.style={draw=red!60, rounded corners, fill=red!10,
-                 minimum width=1.05cm, minimum height=0.62cm,
-                 font=\scriptsize\bfseries, inner sep=2pt},
-    pron/.style={draw=orange!70, rounded corners, fill=orange!12,
-                 minimum width=1.05cm, minimum height=0.62cm,
-                 font=\scriptsize\bfseries, inner sep=2pt},
-    lbl/.style={font=\tiny, align=center}
+                 minimum width=1.0cm, minimum height=0.62cm, font=\small},
+    subj/.style={word, draw=blue!60, fill=blue!12, font=\small\bfseries},
+    verb/.style={word, draw=red!60, fill=red!10, font=\small\bfseries},
+    pron/.style={word, draw=orange!70, fill=orange!12, font=\small\bfseries},
+    omit/.style={word, minimum width=2.4cm, fill=white, draw=gray!35,
+                 dashed, font=\footnotesize, text=gray},
+    lbl/.style={font=\footnotesize, align=center}
 ]
+\node[subj] (t0) at (0,    0) {lugar};
+\node[word] (t1) at (1.3, 0) {de};
+\node[word] (t2) at (2.5, 0) {la};
+\node[word] (t3) at (3.9,  0) {Mancha};
+\node[word] (t4) at (5.4,  0) {de};
+\node[pron] (t5) at (6.6,  0) {cuyo};
+\node[omit] (t6) at (8.5,  0) {9 palabras};
+\node[verb] (t7) at (10.7, 0) {viv\'ia};
+\node[word] (t8) at (11.95,0) {un};
+\node[word] (t9) at (13.3, 0) {hidalgo};
 
-% ── Tokens colocados manualmente (12 tokens) ─────────────────
-\node[subj] (t0)  at (0*1.08, 3.2) {El};
-\node[subj] (t1)  at (1*1.08, 3.2) {cient.};
-\node[word] (t2)  at (2*1.08, 3.2) {que};
-\node[word] (t3)  at (3*1.08, 3.2) {gan\'o};
-\node[word] (t4)  at (4*1.08, 3.2) {el};
-\node[word] (t5)  at (5*1.08, 3.2) {premio};
-\node[word] (t6)  at (6*1.08, 3.2) {Nobel};
-\node[word] (t7)  at (7*1.08, 3.2) {de};
-\node[word] (t8)  at (8*1.08, 3.2) {f\'isica};
-\node[verb] (t9)  at (9*1.08, 3.2) {present\'o};
-\node[pron] (t10) at (10*1.08,3.2) {su};
-\node[word] (t11) at (11*1.08,3.2) {invest.};
+% Dependencia lugar -> vivia
+\draw[-{Stealth}, blue!60, thick] (t0.north) to[bend left=35] (t7.north);
+\node[lbl, blue!70!black] at (5.4, 2.6)
+    {\textit{viv\'ia} necesita a \textit{lugar}: 14 palabras de distancia};
 
-% ── Arco: sujeto → verbo (dependencia larga) ─────────────────
-\draw[-{Stealth}, blue!60, thick]
-    (t1.north) .. controls (1.08, 4.6) and (9.72, 4.6) .. (t9.north);
-\node[lbl, blue!70] at (5.4, 4.85)
-    {dependencia sujeto--verbo \\ (8 tokens de distancia)};
+% Correferencia cuyo -> lugar
+\draw[-{Stealth}, orange!80, thick] (t5.south) to[bend left=35] (t0.south);
+\node[lbl, orange!70!black] at (3.3, -1.7)
+    {\textit{cuyo} remite a \textit{lugar} (correferencia)};
 
-% ── Arco: pronombre → sujeto (correferencia) ─────────────────
-\draw[-{Stealth}, orange!80, thick]
-    (t10.south) .. controls (10.8, 1.8) and (1.08, 1.8) .. (t1.south);
-\node[lbl, orange!70] at (5.4, 1.4)
-    {\textit{``su''} refiere a \textit{``cient.''} \\ (correferencia a distancia)};
-
-% ── Leyenda ──────────────────────────────────────────────────
-\node[subj, label=right:{\scriptsize sujeto}]    at (0.0,  0.55) {};
-\node[verb, label=right:{\scriptsize verbo}]     at (2.5,  0.55) {};
-\node[pron, label=right:{\scriptsize pronombre}] at (5.0,  0.55) {};
-
-% ── Nota ─────────────────────────────────────────────────────
-\node[draw=gray!30, fill=gray!5, rounded corners, font=\tiny,
-      inner sep=5pt, align=left] at (9.5, 0.55)
-    {Un MLP con ventana fija no puede\\ conectar tokens tan alejados.\\ Un Transformer s\'i: la atenci\'on es global.};
-
+% Leyenda
+\node[subj, minimum width=0.5cm] at (1.0, -2.7) {};
+\node[font=\footnotesize, anchor=west] at (1.35, -2.7) {antecedente};
+\node[pron, minimum width=0.5cm] at (4.4, -2.7) {};
+\node[font=\footnotesize, anchor=west] at (4.75, -2.7) {pronombre relativo};
+\node[verb, minimum width=0.5cm] at (8.6, -2.7) {};
+\node[font=\footnotesize, anchor=west] at (8.95, -2.7) {verbo};
 \end{tikzpicture}
-\caption{Dependencia de largo alcance y correferencia. El verbo
-\textit{present\'o} concuerda con \textit{cient\'ifico}, su sujeto,
-separados por 8 tokens. El pronombre \textit{su} refiere tambi\'en al mismo
-sujeto. Ambas relaciones requieren acceder a contexto distante.}
+\caption{Dependencia de largo alcance y correferencia en la frase ancla.
+El verbo \textit{viv\'ia} se relaciona con \textit{lugar}, separado por
+14 palabras, y el relativo \textit{cuyo} remite al mismo \textit{lugar}.
+Se omiten nueve palabras intermedias. Un modelo con ventana fija menor que
+esa distancia no puede capturar ninguna de las dos relaciones.}
 \label{fig:dependencias}
 \end{figure}
