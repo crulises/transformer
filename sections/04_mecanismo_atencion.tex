@@ -141,12 +141,13 @@ Sección~\ref{subsec:autoatencion} lo impide.
 \subsection{Atención multi-cabeza}
 \label{subsec:multihead}
 
-Un único mecanismo de atención puede capturar un tipo de relación a la vez.
-Sin embargo, una oración contiene simultáneamente relaciones sintácticas,
-semánticas, de correferencia, posicionales, entre otras. La
-\textit{atención multi-cabeza} (\textit{Multi-Head Attention}) resuelve
-esto ejecutando $h$ mecanismos de atención en paralelo, cada uno con sus
-propias matrices de proyección:
+Un único mecanismo de atención produce una sola distribución de pesos por
+token. Una oración, en cambio, contiene a la vez varias relaciones que
+conviene distinguir (en la frase ancla, \textit{vivía} se relaciona con
+\textit{lugar} y con \textit{hidalgo}). La \textit{atención multi-cabeza}
+(\textit{Multi-Head Attention}) ejecuta $h$ mecanismos de atención en
+paralelo, cada uno con sus propias matrices de proyección, de modo que el
+modelo puede combinar varias distribuciones distintas:
 
 \begin{equation}
     \text{head}_l = \text{Attention}(Q W_Q^l,\; K W_K^l,\; V W_V^l)
@@ -162,7 +163,10 @@ $W^O \in \mathbb{R}^{h d_v \times d_{\text{model}}}$:
 \end{equation}
 
 Para mantener el costo computacional constante, cada cabeza opera en un
-subespacio de dimensión reducida: $d_k = d_v = d_{\text{model}} / h$.
+subespacio de dimensión reducida: $d_k = d_v = d_{\text{model}} / h$. En el
+prototipo, $h = 4$ y $d_k = 128/4 = 32$, de modo que al concatenar las cuatro
+salidas se recupera la dimensión $d_{\text{model}} = 128$. Qué relación
+aprende cada cabeza no se impone: surge del entrenamiento.
 
 \input{figures/fig_multihead}
 

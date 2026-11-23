@@ -53,8 +53,8 @@ Etiquetas:
 - [x] [Figuras] fig_atencion_intuicion: etiquetas de tokens pegadas a las barras
 - [x] [Figuras] fig_qkv: la etiqueta "representacion contextualizada" pisa a z_i, la flecha de softmax a la suma es casi invisible, etiquetas W_Q, W_K, W_V diminutas
 - [x] [Figuras] fig_atencion_ejemplo: "Paso 3" se superpone con el titulo de A, flecha suelta de Z = A.V, disposicion escalonada
-- [ ] [Figuras] fig_multihead: cajas de las cabezas superpuestas y con texto cortado (W_V), flechas de Z_1 y Z_4 salen de la caja Concat, texto de proyecciones sobre las flechas
-- [ ] [Figuras] fig_multihead: asigna a cada cabeza un tipo de relacion (sintactica, semantica, correferencia, posicion) que no esta demostrado
+- [x] [Figuras] fig_multihead: cajas de las cabezas superpuestas y con texto cortado (W_V), flechas de Z_1 y Z_4 salen de la caja Concat, texto de proyecciones sobre las flechas
+- [x] [Figuras] fig_multihead: asigna a cada cabeza un tipo de relacion (sintactica, semantica, correferencia, posicion) que no esta demostrado
 - [ ] [Figuras] Revisar visualmente cada figura de los caps 3 a 6 y el anexo, incluyendo si el contenido tiene sentido, es escueto o se puede simplificar
 - [x] [Figuras] Rediseñar fig_atencion_ejemplo: coordenadas absolutas y flecha de softmax suelta
 - [ ] [Figuras] Repasar las figuras del cap 2
@@ -74,7 +74,7 @@ Etiquetas:
 - [ ] [Contenido] Cap 4: falta el puente de Bahdanau, la atencion es anterior al Transformer
 - [ ] [Contenido] Cap 4: la conexion con Hopfield (04:191-195) merece subseccion propia con ejemplo numerico
 - [ ] [Contenido] Cap 3: la ambiguedad sintactica sigue usando el ejemplo del espia con el telescopio, la frase ancla no tiene una
-- [ ] [Rigor] 03:112: la cita a Goodfellow no respalda que un modelo invariante a permutaciones no pueda modelar lenguaje
+- [x] [Rigor] 03:112: la cita a Goodfellow no respalda que un modelo invariante a permutaciones no pueda modelar lenguaje
 - [ ] [Contenido] Cap 3: la seccion usa tokens sin definirlos, falta una referencia a la seccion de tokenizacion
 - [ ] [Contenido] Cap 3: fusionar analisis integrado y requerimientos, y mejorar la analogia con Hopfield en correferencia (03:139-144)
 - [ ] [Contenido] Cap 5: indicar al comienzo que el prototipo recorre solo el camino decoder-only
