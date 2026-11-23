@@ -51,7 +51,7 @@ Etiquetas:
 - [ ] [Figuras] fig_ejemplo_contexto: usa "Vi a la estrella con el telescopio" mientras el cap usa "banco" y "espia"; unificar el ejemplo
 - [ ] [Figuras] fig_atencion_intuicion: sus pesos (gato 0.55, raton 0.25) contradicen los del ejemplo numerico (gato 0.20, raton 0.40) sobre la misma oracion
 - [ ] [Figuras] fig_atencion_intuicion: etiquetas de tokens pegadas a las barras
-- [ ] [Figuras] fig_qkv: la etiqueta "representacion contextualizada" pisa a z_i, la flecha de softmax a la suma es casi invisible, etiquetas W_Q, W_K, W_V diminutas
+- [x] [Figuras] fig_qkv: la etiqueta "representacion contextualizada" pisa a z_i, la flecha de softmax a la suma es casi invisible, etiquetas W_Q, W_K, W_V diminutas
 - [x] [Figuras] fig_atencion_ejemplo: "Paso 3" se superpone con el titulo de A, flecha suelta de Z = A.V, disposicion escalonada
 - [ ] [Figuras] fig_multihead: cajas de las cabezas superpuestas y con texto cortado (W_V), flechas de Z_1 y Z_4 salen de la caja Concat, texto de proyecciones sobre las flechas
 - [ ] [Figuras] fig_multihead: asigna a cada cabeza un tipo de relacion (sintactica, semantica, correferencia, posicion) que no esta demostrado

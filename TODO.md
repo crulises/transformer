@@ -41,6 +41,7 @@ Etiquetas (cada una es un release que termina con PDF limpio y tag de git):
 - [ ] [R2] Reemplazar los ejemplos sueltos (banco, espia, estrella, gato y raton) por la frase ancla o fragmentos de ella
 - [ ] [R2] Cap 3: revisar y hacer mas ameno
 - [ ] [R2] Cap 4: revisar y agregar puente de Bahdanau antes de Q, K, V
+- [ ] [R2] Cap 4: explicar Q, K y V de forma amena con ejemplos sobre la frase ancla, antes de las ecuaciones
 - [ ] [R2] Cap 4: figura de la mascara causal como matriz triangular sobre los scores del ejemplo
 - [ ] [R2] Cap 5: revisar y aclarar que el prototipo es decoder-only
 - [ ] [R2] Cap 6: repaso y alineacion con resultados reales
@@ -59,6 +60,8 @@ Etiquetas (cada una es un release que termina con PDF limpio y tag de git):
 - [ ] [R4] Un modulo por concepto: embeddings, positional encoding, atencion, bloque, modelo, entrenamiento, generacion
 - [ ] [R4] Python con versiones fijadas y semilla fija en el contenedor
 - [ ] [R4] Tests que reproducen los ejemplos numericos del paper
+- [ ] [R4] Modulo de atencion con Q, K y V sobre la frase ancla: proyecciones, scores, softmax y mezcla paso a paso
+- [ ] [R4] Grafico de la atencion de Q, K y V: mapa de calor de pesos y flujo por etapa, con los mismos valores de fig_qkv
 - [ ] [R4] Scripts o notebooks paso a paso con graficos
 - [ ] [R4] Figuras de resultados: curva de perdida, mapa de atencion, proyeccion 2D de embeddings, texto generado por temperatura
 - [ ] [R4] Anexo con parametros medidos y resultados reales
