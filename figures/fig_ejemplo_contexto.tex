@@ -1,77 +1,55 @@
 % ============================================================
-% fig_ejemplo_contexto.tex: Análisis paso a paso de una oración
+% fig_ejemplo_contexto.tex: Resolucion de la ambiguedad de "Mancha" paso a paso
+% Columnas alineadas: cada token ocupa la misma posicion en los tres pasos.
 % Uso: \input{figures/fig_ejemplo_contexto}
 % ============================================================
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[
     word/.style={draw=gray!40, rounded corners, fill=gray!8,
-                 minimum width=1.0cm, minimum height=0.6cm, font=\small},
-    focus/.style={draw=blue!60, rounded corners, fill=blue!12,
-                  minimum width=1.0cm, minimum height=0.6cm,
-                  font=\small\bfseries},
-    ctx/.style={draw=green!50!black, rounded corners, fill=green!8,
-                minimum width=1.0cm, minimum height=0.6cm, font=\small},
-    box/.style={draw=gray!40, rounded corners, fill=white,
-                inner sep=6pt, font=\footnotesize, align=left},
-    stepnode/.style={font=\small\bfseries, blue!70}
+                 minimum width=1.25cm, minimum height=0.6cm, font=\small},
+    focus/.style={word, minimum width=1.45cm, draw=blue!60, fill=blue!12, font=\small\bfseries},
+    ctx/.style={word, draw=green!50!black, fill=green!10},
+    stp/.style={font=\small\bfseries, blue!70, anchor=east},
+    note/.style={font=\footnotesize, anchor=west, align=left}
 ]
+\newcommand{\col}[1]{#1*1.7}
 
-% ── Oración completa (referencia) ───────────────────────────
-\node[font=\small\bfseries, gray] at (3.5, 6.8)
-    {Oraci\'on: \textit{``Vi a la estrella con el telescopio''}};
+% Paso 1: token aislado
+\node[stp] at (-0.9, 0) {Paso 1};
+\node[focus] at (\col{5}, 0) {Mancha};
+\node[note] at (-1.6, -0.75)
+    {Sin contexto, \textit{Mancha} es ambigua: regi\'on de Espa\~na o marca de suciedad.};
 
-% ── PASO 1: token aislado ────────────────────────────────────
-\node[stepnode] at (-0.5, 5.9) {Paso 1};
-\node[box]  at (4.2, 5.85) {Sin contexto: \textbf{``estrella''} puede ser\\
-    \textcolor{blue!70}{$\bullet$ astro celeste} \quad
-    \textcolor{orange!80}{$\bullet$ persona famosa}};
+% Paso 2: ventana local
+\node[stp] at (-0.9, -2.2) {Paso 2};
+\node[word]  at (\col{3}, -2.2) {de};
+\node[word]  at (\col{4}, -2.2) {la};
+\node[focus] at (\col{5}, -2.2) {Mancha};
+\node[word]  at (\col{6}, -2.2) {de};
+\node[word]  at (\col{7}, -2.2) {cuyo};
+\node[note] at (-1.6, -2.95)
+    {Ventana de $\pm 2$ tokens: sigue ambigua, ninguna palabra la resuelve.};
 
-\node[focus] at (1.8, 5.85) {estrella};
-\node[font=\tiny, red!60] at (1.8, 5.45) {ambigua};
+% Paso 3: oracion completa
+\node[stp] at (-0.9, -4.6) {Paso 3};
+\foreach \p/\t in {0/En, 1/un, 3/de, 4/la, 6/de, 7/cuyo}{
+  \node[word] at (\col{\p}, -4.6) {\t};}
+\node[ctx]   (lug) at (\col{2}, -4.6) {lugar};
+\node[focus] (man) at (\col{5}, -4.6) {Mancha};
+\node[font=\small, gray] at (\col{8.1}, -4.6) {$\cdots$};
+\draw[-{Stealth}, green!50!black, thick] (lug.north) to[bend left=45] (man.north);
+\node[note] at (-1.6, -5.35)
+    {Con la oraci\'on completa, \textit{lugar} indica que \textit{Mancha} es una regi\'on.};
 
-% ── PASO 2: ventana pequeña (±2) ─────────────────────────────
-\node[stepnode] at (-0.5, 4.6) {Paso 2};
-\node[box]  at (4.5, 4.55) {Ventana $\pm 2$: \textit{``la estrella con el''}\\
-    Sigue ambigua: sin informaci\'on resolutoria.};
-
-\node[word]  at (0.0,  4.55) {la};
-\node[focus] at (1.1,  4.55) {estrella};
-\node[ctx]   at (2.2,  4.55) {con};
-\node[ctx]   at (3.3,  4.55) {el};
-\node[font=\tiny, red!60] at (1.1, 4.15) {a\'un ambigua};
-
-% ── PASO 3: oración completa ────────────────────────────────
-\node[stepnode] at (-0.5, 3.2) {Paso 3};
-\node[box, fill=green!5] at (5.0, 3.15)
-    {Oraci\'on completa: \textit{``con el telescopio''}\\
-    $\Rightarrow$ instrumento \'optico $\Rightarrow$
-    \textcolor{green!50!black}{\textbf{astro celeste}}};
-
-\node[word]  at (0.0,  3.15) {Vi};
-\node[word]  at (1.05, 3.15) {a};
-\node[word]  at (2.10, 3.15) {la};
-\node[focus] at (3.15, 3.15) {estrella};
-\node[ctx, draw=green!50!black, fill=green!10] at (4.20, 3.15) {con};
-\node[ctx, draw=green!50!black, fill=green!10] at (5.25, 3.15) {el};
-\node[ctx, draw=green!50!black, fill=green!10] at (6.30, 3.15) {telescopio};
-
-% Arco resolutorio
-\draw[-{Stealth}, green!60!black, thick]
-    (6.30, 2.82) .. controls (6.30, 2.2) and (3.15, 2.2) .. (3.15, 2.82);
-\node[font=\tiny, green!50!black] at (4.7, 1.95)
-    {\textit{``telescopio''} resuelve la ambig\"uedad de \textit{``estrella''}};
-
-% ── Conclusión ───────────────────────────────────────────────
 \node[draw=blue!25, fill=blue!5, rounded corners, font=\footnotesize,
-      inner sep=7pt, align=center] at (3.5, 1.1)
+      inner sep=6pt, align=center] at (5.2, -6.5)
     {El significado correcto requiere acceso a \textbf{toda} la oraci\'on,\\
      no solo a una ventana local.};
-
 \end{tikzpicture}
-\caption{An\'alisis paso a paso de la resoluci\'on de ambig\"uedad en
-\textit{``Vi a la estrella con el telescopio''}. Solo con acceso a toda
-la oraci\'on (Paso 3) la palabra \textit{telescopio} permite inferir que
-\textit{estrella} refiere a un astro.}
+\caption{Resoluci\'on de la ambig\"uedad de \textit{Mancha} en la frase ancla
+\textit{``En un lugar de la Mancha, de cuyo nombre no quiero acordarme\ldots''}.
+Una ventana local de $\pm 2$ tokens no incluye a \textit{lugar}; solo con
+acceso a la oraci\'on completa se resuelve el sentido.}
 \label{fig:ejemplo_contexto}
 \end{figure}

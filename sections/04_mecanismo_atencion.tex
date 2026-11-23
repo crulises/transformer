@@ -11,13 +11,15 @@ que los Transformers proponen: el \textit{mecanismo de atención}.
 \subsection{Intuición: ¿qué significa ``prestar atención''?}
 \label{subsec:atencion_intuicion}
 
-La idea central es sencilla. Cuando un ser humano lee la oración
-\textit{``El gato comió el ratón''} y quiere entender el verbo
-\textit{comió}, no lo procesa en aislamiento: busca activamente quién
-realiza la acción (sujeto: \textit{gato}) y sobre qué recae (objeto:
-\textit{ratón}). Esta capacidad de enfocarse selectivamente en las partes
-relevantes del contexto es exactamente lo que el mecanismo de atención
-implementa de forma computacional.
+La idea central es sencilla. Considérese la primera oración del
+\textit{Quijote}: \textit{``En un lugar de la Mancha, de cuyo nombre no
+quiero acordarme, no ha mucho tiempo que vivía un hidalgo\ldots''}.
+Para entender el verbo \textit{vivía}, un lector no lo procesa en
+aislamiento: busca \emph{dónde} vivía (\textit{lugar}, catorce palabras
+atrás) y \emph{quién} vivía (\textit{hidalgo}). Esta capacidad de enfocarse
+selectivamente en las partes relevantes del contexto, sin importar la
+distancia, es exactamente lo que el mecanismo de atención implementa de
+forma computacional.
 
 Formalmente, para cada token de la secuencia, la atención calcula un
 \textit{peso} $\alpha_{ij}$ que indica cuánta relevancia tiene el token $j$

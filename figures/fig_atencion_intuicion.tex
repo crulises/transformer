@@ -1,68 +1,53 @@
 % ============================================================
-% fig_atencion_intuicion.tex: Intuición del mecanismo de atención
+% fig_atencion_intuicion.tex: Intuicion del mecanismo de atencion
+% Mismos pesos que la fila de "vivia" en fig_atencion_ejemplo.
 % Uso: \input{figures/fig_atencion_intuicion}
 % ============================================================
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[
     word/.style={draw=gray!40, rounded corners, fill=gray!8,
-                 minimum width=1.1cm, minimum height=0.62cm, font=\small},
-    focus/.style={draw=blue!60, rounded corners, fill=blue!12,
-                  minimum width=1.1cm, minimum height=0.62cm,
-                  font=\small\bfseries},
-    weight/.style={font=\footnotesize\bfseries},
-    bar/.style={fill=blue!50, draw=blue!70}
+                 minimum width=1.6cm, minimum height=0.7cm, font=\small},
+    focus/.style={word, draw=blue!60, fill=blue!12, font=\small\bfseries},
+    gap/.style={font=\small, gray},
+    rl/.style={font=\small\itshape, anchor=east},
+    wt/.style={font=\footnotesize\bfseries, blue!70!black, anchor=west},
+    bar/.style={fill=blue!45, draw=blue!70, minimum height=0.45cm, inner sep=0pt, anchor=west}
 ]
+% Fila de tokens
+\node[word]  (t1) at (0, 0)   {lugar};
+\node[gap]   (t2) at (1.9, 0) {$\cdots$};
+\node[focus] (t3) at (3.8, 0) {viv\'ia};
+\node[word]  (t4) at (5.7, 0) {hidalgo};
+\node[font=\footnotesize, gray] at (1.9, -0.55) {(14 palabras)};
+\node[font=\footnotesize, blue!70!black] at (3.8, 0.8) {token consultado};
 
-\node[font=\small\bfseries, gray] at (3.3, 5.6)
-    {Token consultado: \textit{``comi\'o''}};
+% Barras de peso (10 cm por unidad de peso, origen en x = 0)
+\node[font=\small, gray, anchor=west] at (-1.8, -1.5)
+    {Pesos de atenci\'on de \textit{viv\'ia} sobre cada token:};
+\foreach \nombre/\w/\y in {lugar/0.40/-2.3, viv\'ia/0.20/-3.0, hidalgo/0.40/-3.7}{
+  \node[rl] at (-0.2, \y) {\nombre};
+  \node[bar, minimum width=\w*10 cm] at (0, \y) {};
+  \node[wt] at (\w*10 + 0.15, \y) {\w};
+}
 
-\node[word]  at (0*1.25, 5.0) {El};
-\node[word]  at (1*1.25, 5.0) {gato};
-\node[focus] at (2*1.25, 5.0) {comi\'o};
-\node[word]  at (3*1.25, 5.0) {el};
-\node[word]  at (4*1.25, 5.0) {rat\'on};
-
-\node[font=\small\bfseries, gray] at (3.3, 4.2)
-    {Pesos de atenci\'on $\alpha_i$ asignados por \textit{``comi\'o''}:};
-
-\node[font=\small\itshape] at (-0.3, 3.55) {El};
-\fill[bar, fill opacity=0.35] (0.2, 3.25) rectangle (0.475, 3.55);
-\node[weight, blue!70] at (0.9, 3.40) {0.05};
-
-\node[font=\small\itshape] at (-0.3, 2.93) {gato};
-\fill[bar, fill opacity=0.685] (0.2, 2.63) rectangle (3.225, 2.93);
-\node[weight, blue!70] at (3.65, 2.78) {0.55};
-
-\node[font=\small\itshape] at (-0.3, 2.31) {comi\'o};
-\fill[bar, fill opacity=0.40] (0.2, 2.01) rectangle (0.75, 2.31);
-\node[weight, blue!70] at (1.15, 2.16) {0.10};
-
-\node[font=\small\itshape] at (-0.3, 1.69) {el};
-\fill[bar, fill opacity=0.35] (0.2, 1.39) rectangle (0.475, 1.69);
-\node[weight, blue!70] at (0.9, 1.54) {0.05};
-
-\node[font=\small\itshape] at (-0.3, 1.07) {rat\'on};
-\fill[bar, fill opacity=0.525] (0.2, 0.77) rectangle (1.575, 1.07);
-\node[weight, blue!70] at (2.0, 0.92) {0.25};
-
+% Interpretacion
 \node[draw=blue!20, fill=blue!5, rounded corners, font=\footnotesize,
-      inner sep=7pt, align=left] at (7.8, 2.5)
-    {\textit{``comi\'o''} presta m\'as atenci\'on\\
-     a \textit{``gato''} (sujeto, 0.55) y\\
-     \textit{``rat\'on''} (objeto, 0.25).\\[4pt]
-     Los pesos son \textbf{din\'amicos}:\\
-     dependen del contenido,\\
-     no de la posici\'on.};
+      inner sep=6pt, align=left, anchor=west] at (5.6, -3.0)
+    {\textit{viv\'ia} necesita saber\\
+     \emph{d\'onde}: \textit{lugar},\\
+     \emph{qui\'en}: \textit{hidalgo}.\\[3pt]
+     Los pesos dependen del\\
+     contenido, no de la distancia.};
 
-\node[font=\footnotesize, gray] at (3.3, 0.2)
-    {Representaci\'on contextualizada:
-     $\bm{z} = \sum_i \alpha_i \, \bm{v}_i$};
-
+\node[font=\footnotesize, gray, anchor=west] at (-1.8, -4.6)
+    {Representaci\'on contextualizada: $\bm{z} = \sum_j \alpha_j\, \bm{v}_j$};
 \end{tikzpicture}
-\caption{Intuici\'on del mecanismo de atenci\'on. Para el token
-\textit{comi\'o}, la atenci\'on calcula un peso $\alpha_i$ para cada
-token de la secuencia. La representaci\'on final es una suma ponderada
-de los valores, donde los pesos reflejan la relevancia sem\'antica.}
+\caption{Intuici\'on del mecanismo de atenci\'on con la frase ancla. Para el
+token \textit{viv\'ia}, la atenci\'on calcula un peso $\alpha_j$ para cada token.
+Los valores coinciden con la fila de \textit{viv\'ia} del ejemplo num\'erico
+(Figura~\ref{fig:atencion_ejemplo}): 80\,\% de la atenci\'on se reparte entre
+\textit{lugar} e \textit{hidalgo}, a pesar de que \textit{lugar} est\'a
+separado por 14 palabras.}
 \label{fig:atencion_intuicion}
 \end{figure}
