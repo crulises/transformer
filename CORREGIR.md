@@ -42,7 +42,7 @@ Etiquetas:
 - [ ] [Terminologia] 04:167: la auto-atencion tambien es central en el decoder
 
 - [x] [Figuras] Estilos reservados out y pos renombrados a outblk y posblk
-- [ ] [Figuras] fig_positional_encoding.tex es una copia de fig_transformer_completo.tex: falta crear la figura real de codificacion posicional (valores en verify/positional_encoding.py)
+- [x] [Figuras] fig_positional_encoding.tex es una copia de fig_transformer_completo.tex: falta crear la figura real de codificacion posicional (valores en verify/positional_encoding.py)
 - [ ] [Figuras] fig_perceptron_ml no se incluye en ninguna seccion: usar o borrar
 - [x] [Figuras] fig_ambiguedad: tokens superpuestos ("depositar" cortado, "del" tapado) y el globo de nota pisa el contexto B
 - [x] [Figuras] fig_dependencias: "su" tapa a "presento", la leyenda choca con la nota, abreviaturas "cient." e "invest."
