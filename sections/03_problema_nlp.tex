@@ -10,7 +10,21 @@ con las arquitecturas revisadas en la sección anterior.
 
 Esta sección caracteriza las cuatro propiedades del lenguaje natural que
 resultan más problemáticas para los modelos clásicos y que motivan
-directamente el diseño del mecanismo de atención.
+directamente el diseño del mecanismo de atención: la ambigüedad, las
+dependencias de largo alcance, el orden y la correferencia.
+
+Para que los ejemplos sean coherentes, todo el documento trabaja sobre una
+misma \textit{frase ancla}, la primera oración de \textit{Don Quijote de la
+Mancha} (Cervantes, 1605), que además será el texto de entrenamiento del
+prototipo:
+
+\begin{quote}
+\textit{``En un lugar de la Mancha, de cuyo nombre no quiero acordarme, no
+ha mucho tiempo que vivía un hidalgo\ldots''}
+\end{quote}
+
+Esta única oración reúne las cuatro propiedades, como se ve en las
+subsecciones siguientes.
 
 %------------------------------------------------------------
 \subsection{El lenguaje como secuencia de símbolos discretos}
@@ -96,12 +110,12 @@ dependencias relevantes pueden extenderse a decenas de tokens~\cite{vaswani2017a
 
 El orden de los tokens en una secuencia es portador de significado: no es
 simplemente un atributo accidental sino una dimensión informativa
-fundamental. Considérense los pares:
+fundamental. Considérense los pares, construidos reordenando palabras de la frase ancla:
 
 \begin{center}
 \begin{tabular}{ll}
-\textit{``El perro muerde al hombre''} & $\neq$ \textit{``El hombre muerde al perro''} \\[2pt]
-\textit{``No es verdad que miente''}   & $\neq$ \textit{``Es verdad que no miente''}   \\
+\textit{``un lugar de la Mancha''} & $\neq$ \textit{``la Mancha de un lugar''} \\[2pt]
+\textit{``no quiero acordarme''}   & $\neq$ \textit{``quiero no acordarme''}   \\
 \end{tabular}
 \end{center}
 
@@ -127,7 +141,10 @@ La \textit{correferencialidad} ocurre cuando distintas expresiones en un
 texto refieren a la misma entidad. El caso más común son los pronombres. En
 la frase ancla, el relativo \textit{cuyo} (\textit{``de cuyo nombre''}) remite
 a \textit{lugar}: sin establecer esa relación, no se sabe de qué nombre no
-quiere acordarse el narrador.
+quiere acordarse el narrador. Gramaticalmente, \textit{cuyo} podría
+remitir también a \textit{Mancha}, el sustantivo más cercano; la lectura
+habitual es \textit{lugar}, la aldea cuyo nombre se omite. Que la elección
+dependa del contexto es una ambigüedad más que el modelo debe resolver.
 
 Para interpretar correctamente \textit{cuyo}, el modelo debe conectarlo con
 su antecedente, que puede estar varias palabras atrás. En textos más largos

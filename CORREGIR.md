@@ -73,6 +73,9 @@ Etiquetas:
 - [ ] [Contenido] Falta explicar tokenizacion antes de hablar de tokens, vocabulario y embeddings
 - [ ] [Contenido] Cap 4: falta el puente de Bahdanau, la atencion es anterior al Transformer
 - [ ] [Contenido] Cap 4: la conexion con Hopfield (04:191-195) merece subseccion propia con ejemplo numerico
+- [ ] [Contenido] Cap 3: la ambiguedad sintactica sigue usando el ejemplo del espia con el telescopio, la frase ancla no tiene una
+- [ ] [Rigor] 03:112: la cita a Goodfellow no respalda que un modelo invariante a permutaciones no pueda modelar lenguaje
+- [ ] [Contenido] Cap 3: la seccion usa tokens sin definirlos, falta una referencia a la seccion de tokenizacion
 - [ ] [Contenido] Cap 3: fusionar analisis integrado y requerimientos, y mejorar la analogia con Hopfield en correferencia (03:139-144)
 - [ ] [Contenido] Cap 5: indicar al comienzo que el prototipo recorre solo el camino decoder-only
 - [ ] [Contenido] Nota breve sobre tokenizacion (BPE) y por que se usa nivel caracter
