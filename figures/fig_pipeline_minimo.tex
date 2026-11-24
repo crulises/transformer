@@ -17,38 +17,32 @@
     lbl/.style={font=\tiny, gray, align=center}
 ]
 
-% ── Tokens de entrada ────────────────────────────────────────
-\node[inp] (chars) at (0, 0) {``hola''\\{\tiny $[h,o,l,a]$}};
-\node[lbl] at (0, -0.75) {caracteres};
+% Fila 1 (izquierda a derecha): preparar la entrada
+\node[inp] (chars) at (0, 0) {``un lu''\\{\tiny 5 caracteres}};
+\node[lbl] at (0, -0.75) {texto de entrada};
 
-% ── Índices enteros ──────────────────────────────────────────
-\node[inp] (idx) at (2.8, 0) {índices\\{\tiny $[7,14,11,0]$}};
-\node[lbl] at (2.8, -0.75) {vocabulario $|\mathcal{V}|$};
+\node[inp] (idx) at (3.2, 0) {\'indices\\{\tiny $[24,13,1,12,24]$}};
+\node[lbl] at (3.2, -0.75) {un id por car\'acter};
 
-% ── Embedding ─────────────────────────────────────────────────
-\node[emb] (emb) at (5.6, 0) {Embedding\\{\tiny $\mathbb{R}^{n \times d_{\text{model}}}$}};
-\node[lbl] at (5.6, -0.75) {$E \in \mathbb{R}^{|\mathcal{V}| \times d}$};
+\node[emb] (emb) at (6.4, 0) {Embedding\\{\tiny $5 \times 128$}};
+\node[lbl] at (6.4, -0.75) {$\bm{e}_t = E[v_t]$};
 
-% ── Positional Encoding ───────────────────────────────────────
-\node[posblk] (pe) at (8.4, 0) {Positional\\Encoding};
-\node[lbl] at (8.4, -0.75) {$\bm{x}'_t = \bm{e}_t + PE_t$};
+\node[posblk] (pe) at (9.6, 0) {Posici\'on\\{\tiny seno y coseno}};
+\node[lbl] at (9.6, 0.75) {$\bm{x}'_t = \bm{e}_t + PE_t$};
 
-% ── Encoder (N bloques) ───────────────────────────────────────
-\node[enc] (enc) at (11.2, 0) {Encoder\\{\tiny $\times N$ bloques}};
-\node[lbl] at (11.2, -0.75) {MHA + FFN + Norm};
+% Fila 2 (derecha a izquierda): procesar y predecir
+\node[enc] (enc) at (9.6, -2.3) {Bloques $\times 2$\\{\tiny atenci\'on + FFN}};
+\node[lbl] at (9.6, -3.05) {con m\'ascara causal};
 
-% ── Proyección lineal ─────────────────────────────────────────
-\node[outblk] (lin) at (11.2, -2.0) {Linear\\{\tiny $\mathbb{R}^{d} \to \mathbb{R}^{|\mathcal{V}|}$}};
+\node[outblk] (lin) at (6.4, -2.3) {Linear\\{\tiny $128 \to |\mathcal{V}|$}};
+\node[lbl] at (6.4, -3.05) {puntuaciones};
 
-% ── Softmax ──────────────────────────────────────────────────
-\node[sft] (sft) at (8.4, -2.0) {Softmax};
-\node[lbl] at (8.4, -2.75) {$P(\text{siguiente car.})$};
+\node[sft] (sft) at (3.2, -2.3) {Softmax\\{\tiny $\hat{P}(c_{t+1})$}};
+\node[lbl] at (3.2, -3.05) {probabilidades};
 
-% ── Token predicho ────────────────────────────────────────────
-\node[inp] (pred) at (5.6, -2.0) {``?''\\{\tiny token predicho}};
-\node[lbl] at (5.6, -2.75) {argmax o muestreo};
+\node[inp] (pred) at (0, -2.3) {``g''\\{\tiny siguiente car\'acter}};
+\node[lbl] at (0, -3.05) {argmax o muestreo};
 
-% ── Flechas forward ───────────────────────────────────────────
 \draw[arrow] (chars) -- (idx);
 \draw[arrow] (idx)   -- (emb);
 \draw[arrow] (emb)   -- (pe);
@@ -57,31 +51,19 @@
 \draw[arrow] (lin)   -- (sft);
 \draw[arrow] (sft)   -- (pred);
 
-% ── Anotación: máscara causal ─────────────────────────────────
-\node[draw=blue!20, fill=blue!4, rounded corners, font=\tiny,
-      inner sep=4pt, align=left] at (11.2, 1.35)
-    {M\'ascara causal:\\el token $t$ solo\\ve $1,\ldots,t{-}1$};
-\draw[-{Stealth}, gray!40, thin] (11.2, 0.65) -- (11.2, 0.95);
-
-% ── Objetivo de entrenamiento ─────────────────────────────────
-\node[draw=orange!30, fill=orange!4, rounded corners, font=\tiny,
-      inner sep=5pt, align=center] at (3.0, -2.0)
-    {Entrenamiento:\\$\mathcal{L} = -\log P(c_{t+1} \mid c_1,\ldots,c_t)$\\
-     Entrop\'ia cruzada sobre el\\siguiente car\'acter correcto};
-
-% ── Flechas de flujo de la pérdida ────────────────────────────
-\draw[-{Stealth}, orange!50, dashed, thick]
-    (pred.west) -- +(-0.3, 0) -- +(-0.3, -0.7)
-    node[below, font=\tiny, orange!70] {$\hat{y}$ vs $y$};
+% Entrenamiento: compara la distribucion con el caracter real
+\node[draw=orange!40, fill=orange!5, rounded corners, font=\footnotesize,
+      inner sep=5pt, align=center] (loss) at (3.2, -4.6)
+    {Entrenamiento: $\mathcal{L} = -\log \hat{P}(c_{t+1})$ para el car\'acter real};
+\draw[-{Stealth}, orange!60!black, dashed, thick] (sft.south |- 0,-3.3) -- (loss.north);
 
 \end{tikzpicture}
-\caption{Pipeline completo del Transformer m\'inimo implementado en este
-trabajo. La secuencia de caracteres de entrada se convierte en \'indices
-enteros, se proyecta al espacio de embeddings, se le suma la codificaci\'on
-posicional, y se procesa a trav\'es de $N$ bloques encoder con m\'ascara
-causal. La proyecci\'on lineal final y el softmax producen una distribuci\'on
-de probabilidad sobre el vocabulario de caracteres. Durante el entrenamiento,
-la p\'erdida de entrop\'ia cruzada compara la predicci\'on con el siguiente
-car\'acter real de la secuencia.}
+\caption{Pipeline del Transformer m\'inimo sobre un fragmento de la frase
+ancla (``un lu'', cuyo siguiente car\'acter real es ``g''). Los \'indices son
+ilustrativos. El texto se convierte en \'indices, luego en embeddings con
+posici\'on, atraviesa $N=2$ bloques con m\'ascara causal y termina en una
+distribuci\'on de probabilidad sobre el vocabulario de caracteres. Durante el
+entrenamiento, la entrop\'ia cruzada compara esa distribuci\'on con el
+car\'acter real.}
 \label{fig:pipeline_minimo}
 \end{figure}
