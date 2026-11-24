@@ -79,3 +79,15 @@ Etiquetas:
 - [ ] [Contenido] Cap 3: fusionar analisis integrado y requerimientos, y mejorar la analogia con Hopfield en correferencia (03:139-144)
 - [ ] [Contenido] Cap 5: indicar al comienzo que el prototipo recorre solo el camino decoder-only
 - [ ] [Contenido] Nota breve sobre tokenizacion (BPE) y por que se usa nivel caracter
+- [ ] [Figuras] fig_encoder_block: la nota de FFN y la de atencion pisan el marcador xN y la barra lateral, "residual" flota sin flecha, las notas de Layer Norm tocan la caja, las flechas de suma se montan sobre las cajas
+- [ ] [Figuras] fig_transformer_completo: el titulo DECODER queda tapado por "probabilidades de salida", la etiqueta xN del decoder pisa una flecha residual, "K, V del encoder" flota sin flecha propia, las residuales cruzan las cajas
+- [ ] [Figuras] fig_variantes_transformer: las flechas se montan sobre los textos Encoder y Decoder, "salida" y "K,V" se superponen en Encoder-Decoder, la tabla desborda a la izquierda de los diagramas
+- [ ] [Figuras] fig_pipeline_minimo: la caja de Entrenamiento tapa la caja "?" y su flecha, el ejemplo "hola" no usa la frase ancla, dice Encoder en un modelo decoder-only
+- [ ] [Figuras] Captions de figuras muestran la clave del cite en negrita al compilarlas solas: verificar que en el documento principal salga el numero
+- [ ] [Contenido] Cap 5: el pipeline, el bloque encoder y la arquitectura completa describen el camino encoder-decoder; indicar desde el inicio que el prototipo usa solo el bloque con mascara causal
+- [ ] [Contenido] Cap 5: la figura de codificacion posicional y los ejemplos de los bloques no usan la frase ancla
+- [ ] [Rigor] 05:117-121: la especializacion por profundidad (sintaxis en bloques tempranos) no esta respaldada por Vaswani
+- [ ] [Rigor] 06:25-30: el vocabulario con el Quijote es de unos 90 caracteres y el calculo de 0.41M usa 65 (Tiny Shakespeare): recalcular al fijar el corpus
+- [ ] [Rigor] 06:209-211: la cita de Vaswani no respalda la escala hasta 175B de GPT-3
+- [ ] [Rigor] 06:172-173: T=64 no alcanza para la frase ancla completa (unos 100 caracteres): decidir si se acorta la frase o se sube T
+- [ ] [Contenido] Cap 6: usar la frase ancla como ejemplo de la entrada y del pipeline en lugar de "hola"
