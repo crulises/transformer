@@ -79,7 +79,7 @@ Etiquetas:
 - [ ] [Contenido] Cap 3: fusionar analisis integrado y requerimientos, y mejorar la analogia con Hopfield en correferencia (03:139-144)
 - [ ] [Contenido] Cap 5: indicar al comienzo que el prototipo recorre solo el camino decoder-only
 - [ ] [Contenido] Nota breve sobre tokenizacion (BPE) y por que se usa nivel caracter
-- [ ] [Figuras] fig_encoder_block: la nota de FFN y la de atencion pisan el marcador xN y la barra lateral, "residual" flota sin flecha, las notas de Layer Norm tocan la caja, las flechas de suma se montan sobre las cajas
+- [x] [Figuras] fig_encoder_block: la nota de FFN y la de atencion pisan el marcador xN y la barra lateral, "residual" flota sin flecha, las notas de Layer Norm tocan la caja, las flechas de suma se montan sobre las cajas
 - [ ] [Figuras] fig_transformer_completo: el titulo DECODER queda tapado por "probabilidades de salida", la etiqueta xN del decoder pisa una flecha residual, "K, V del encoder" flota sin flecha propia, las residuales cruzan las cajas
 - [ ] [Figuras] fig_variantes_transformer: las flechas se montan sobre los textos Encoder y Decoder, "salida" y "K,V" se superponen en Encoder-Decoder, la tabla desborda a la izquierda de los diagramas
 - [x] [Figuras] fig_pipeline_minimo: la caja de Entrenamiento tapa la caja "?" y su flecha, el ejemplo "hola" no usa la frase ancla, dice Encoder en un modelo decoder-only
