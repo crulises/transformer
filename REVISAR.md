@@ -1,0 +1,12 @@
+# REVISAR
+
+Cosas que se aceptaron por ahora y se re-revisan todas juntas en una pasada final.
+
+Formato: `- [ ] [Etiqueta] descripcion`
+
+Etiquetas: Figuras, Rigor, Contenido, Estilo, Build
+
+- [ ] [Figuras] fig_pipeline_minimo: reemplazar los indices ilustrativos por los del tokenizador real del Quijote
+- [ ] [Rigor] fig_pipeline_minimo: el fragmento de 5 caracteres no ejercita el contexto T=64, revisar junto con la decision de T
+- [ ] [Figuras] Verificar en el PDF completo que las citas de los pies de figura salgan como numero y no como clave
+- [ ] [Figuras] Revision global de las figuras rehechas (caps 3 a 6): consistencia de colores, tamanos de fuente y espaciado
