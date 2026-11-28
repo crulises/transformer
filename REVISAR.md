@@ -10,3 +10,5 @@ Etiquetas: Figuras, Rigor, Contenido, Estilo, Build
 - [ ] [Rigor] fig_pipeline_minimo: el fragmento de 5 caracteres no ejercita el contexto T=64, revisar junto con la decision de T
 - [ ] [Figuras] Verificar en el PDF completo que las citas de los pies de figura salgan como numero y no como clave
 - [ ] [Figuras] Revision global de las figuras rehechas (caps 3 a 6): consistencia de colores, tamanos de fuente y espaciado
+- [ ] [Figuras] Cap 2: reemplazar gato, perro, auto, tren en fig_proyeccion_embedding por ejemplos de la frase ancla (R2)
+- [ ] [Figuras] fig_som_proceso: la etiqueta de la primera flecha queda cerca de la primera grilla

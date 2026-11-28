@@ -57,7 +57,7 @@ Etiquetas:
 - [x] [Figuras] fig_multihead: asigna a cada cabeza un tipo de relacion (sintactica, semantica, correferencia, posicion) que no esta demostrado
 - [ ] [Figuras] Revisar visualmente cada figura de los caps 3 a 6 y el anexo, incluyendo si el contenido tiene sentido, es escueto o se puede simplificar
 - [x] [Figuras] Rediseñar fig_atencion_ejemplo: coordenadas absolutas y flecha de softmax suelta
-- [ ] [Figuras] Repasar las figuras del cap 2
+- [x] [Figuras] Repasar las figuras del cap 2
 - [ ] [Figuras] Colores sueltos (blue!12, red!10) a paleta por concepto
 - [ ] [Figuras] Reconstruir la lista de glitches graficos
 

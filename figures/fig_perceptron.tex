@@ -17,34 +17,27 @@
 \node[input] (x2) at (0, 0.7) {$x_2$};
 \node        (xd) at (0,-0.1) {$\vdots$};
 \node[input] (xn) at (0,-1)   {$x_n$};
+\node[input] (b)  at (0,-2.2) {$b$};
 
-% Neurona
-\node[neuron] (n) at (3, 0.7) {$\Sigma$};
-
-% Salida
-\node[output] (y) at (5.5, 0.7) {$y$};
-
-% Bias
-\node[input] (b) at (1.5, -1.8) {$b$};
-
-% Función de activación (caja)
+% Neurona, activacion y salida
+\node[neuron] (n) at (3.2, 0.1) {$\Sigma$};
 \node[draw=orange!70, fill=orange!10, rounded corners, minimum width=1.1cm,
-      minimum height=0.7cm, font=\small] (phi) at (4.4, 0.7) {$\varphi$};
+      minimum height=0.7cm, font=\small] (phi) at (5.0, 0.1) {$\varphi$};
+\node[output] (y) at (6.8, 0.1) {$y$};
 
-% Flechas entradas → neurona
-\draw[arrow] (x1) -- node[above, font=\tiny] {$w_1$} (n);
-\draw[arrow] (x2) -- node[above, font=\tiny] {$w_2$} (n);
-\draw[arrow] (xn) -- node[below, font=\tiny] {$w_n$} (n);
-\draw[arrow] (b)  -- (n);
-
-% Neurona → activación → salida
+% Flechas
+\draw[arrow] (x1) -- node[above, sloped, font=\scriptsize, pos=0.45] {$w_1$} (n);
+\draw[arrow] (x2) -- node[above, sloped, font=\scriptsize, pos=0.45] {$w_2$} (n);
+\draw[arrow] (xn) -- node[above, sloped, font=\scriptsize, pos=0.45] {$w_n$} (n);
+\draw[arrow] (b)  -- node[above, sloped, font=\scriptsize, pos=0.45] {$1$} (n);
 \draw[arrow] (n)   -- (phi);
 \draw[arrow] (phi) -- (y);
 
 % Etiquetas
-\node[font=\footnotesize, gray] at (0, -2.2) {Entradas};
-\node[font=\footnotesize, gray] at (3, -2.2) {Suma ponderada};
-\node[font=\footnotesize, gray] at (5.5, -2.2) {Salida};
+\node[font=\footnotesize, gray] at (0, -3.1)   {Entradas};
+\node[font=\footnotesize, gray] at (3.2, -3.1) {Suma};
+\node[font=\footnotesize, gray] at (5.2, -3.1) {Activaci\'on};
+\node[font=\footnotesize, gray] at (6.8, -3.1) {Salida};
 
 \end{tikzpicture}
 \caption{Estructura del perceptrón. Las entradas $x_i$ se combinan linealmente

@@ -5,54 +5,52 @@
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=1.1]
+\pgfmathsetmacro{\wmin}{3.2}
+\pgfmathsetmacro{\tasa}{0.8}
 
 % Ejes
 \draw[-{Stealth}, thick] (-0.3, 0) -- (6.5, 0) node[right] {$w$};
 \draw[-{Stealth}, thick] (0, -0.3) -- (0, 4.2) node[above] {$\mathcal{L}(w)$};
 
-% Curva de pérdida (parábola suavizada)
+% Curva de perdida
 \draw[blue!70, very thick, domain=0.3:6.1, samples=80]
     plot (\x, {0.35*(\x-3.2)^2 + 0.5});
 
-% Mínimo
-\fill[green!60!black] (3.2, 0.5) circle (3pt) node[below right, font=\small] {mínimo};
+% Minimo
+\fill[green!60!black] (3.2, 0.5) circle (3pt);
+\node[green!50!black, font=\small, anchor=west] at (3.45, 0.35) {m\'inimo $w^*$};
 
-% Puntos del descenso
-\coordinate (p1) at (1.0, 2.34);
-\coordinate (p2) at (1.7, 1.44);
-\coordinate (p3) at (2.3, 0.87);
-\coordinate (p4) at (2.75, 0.59);
-\coordinate (p5) at (3.05, 0.51);
+% Pasos w <- w - eta * dL/dw, con dL/dw = 0.7 (w - 3.2)
+\pgfmathsetmacro{\wa}{0.8}
+\foreach \k in {0,1,2,3} {
+  \pgfmathsetmacro{\wb}{\wa - \tasa*0.7*(\wa-\wmin)}
+  \pgfmathsetmacro{\ya}{0.35*(\wa-\wmin)^2 + 0.5}
+  \pgfmathsetmacro{\yb}{0.35*(\wb-\wmin)^2 + 0.5}
+  \fill[red!70!orange] (\wa, \ya) circle (2.5pt);
+  \draw[-{Stealth}, red!70, thick] (\wa, \ya) -- (\wb, \yb);
+  \global\let\wa\wb
+}
+\pgfmathsetmacro{\yfin}{0.35*(\wa-\wmin)^2 + 0.5}
+\fill[red!70!orange] (\wa, \yfin) circle (2.5pt);
 
-\fill[red!70]    (p1) circle (3pt);
-\fill[red!60]    (p2) circle (3pt);
-\fill[orange!80] (p3) circle (3pt);
-\fill[orange!60] (p4) circle (3pt);
-\fill[yellow!80!orange] (p5) circle (3pt);
+% Tamano del primer paso sobre el eje
+\pgfmathsetmacro{\wuno}{0.8 - \tasa*0.7*(0.8-\wmin)}
+\draw[dashed, gray] (0.8, 0) -- (0.8, 2.97);
+\draw[dashed, gray] (\wuno, 0) -- (\wuno, 0.6);
+\draw[{Stealth}-{Stealth}, gray] (0.8, -0.7) -- (\wuno, -0.7);
+\node[font=\footnotesize, gray, anchor=north] at ({(0.8+\wuno)/2}, -0.75)
+    {$\eta\,\partial\mathcal{L}/\partial w$};
 
-% Flechas de actualización
-\draw[-{Stealth}, red!60, thick]    (p1) -- (p2);
-\draw[-{Stealth}, red!40, thick]    (p2) -- (p3);
-\draw[-{Stealth}, orange!80, thick] (p3) -- (p4);
-\draw[-{Stealth}, orange!50, thick] (p4) -- (p5);
-
-% Etiqueta tasa de aprendizaje
-\draw[dashed, gray] (1.0, 0) -- (p1);
-\draw[dashed, gray] (1.7, 0) -- (p2);
-\node[font=\tiny, gray] at (1.35, -0.2) {$\eta \cdot \nabla\mathcal{L}$};
-\draw[{Stealth}-{Stealth}, gray, thin] (1.05, -0.15) -- (1.65, -0.15);
-
-% Fórmula
+% Formula
 \node[draw=blue!30, fill=blue!5, rounded corners, font=\small,
       inner sep=6pt] at (5.0, 3.5)
       {$w \leftarrow w - \eta \dfrac{\partial \mathcal{L}}{\partial w}$};
 
-\node[font=\footnotesize, gray] at (3.2, -0.5) {$w^*$};
-
 \end{tikzpicture}
 \caption{Descenso del gradiente. Partiendo de un valor inicial de $w$, cada
-iteración actualiza el parámetro en dirección opuesta al gradiente de la
-pérdida $\mathcal{L}$, con magnitud controlada por la tasa de aprendizaje
-$\eta$. El proceso converge progresivamente al mínimo $w^*$.}
+iteraci\'on actualiza el par\'ametro en direcci\'on opuesta al gradiente de la
+p\'erdida $\mathcal{L}$, con magnitud controlada por la tasa de aprendizaje
+$\eta$. Los pasos se achican al acercarse al m\'inimo $w^*$ porque el gradiente
+tambi\'en se achica.}
 \label{fig:gradient_descent}
 \end{figure}

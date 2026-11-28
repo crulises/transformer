@@ -19,8 +19,8 @@
 
 % ── Encabezado columnas ───────────────────────────────────
 \node[hdr] at (-1.6, 2.8) {Token};
-\node[hdr] at ( 1.4, 2.8) {One-hot $\bm{v}$ $\,(|\mathcal{V}|=4)$};
-\node[hdr] at ( 5.6, 2.8) {Embedding $\bm{e} = E\bm{v}$ $\,(d_{\text{model}}=2)$};
+\node[hdr] at ( 1.4, 2.8) {One-hot $\bm{v}$};
+\node[hdr] at ( 5.6, 2.8) {Embedding $\bm{e} = E\bm{v}$};
 
 % ── Fila: "gato" ─────────────────────────────────────────
 \node[font=\small\itshape] at (-1.6, 2.1) {gato};
@@ -80,8 +80,8 @@
 
 % ── Nota ─────────────────────────────────────────────────
 \node[font=\tiny, gray, align=left] at (1.8, -0.85)
-    {La representación one-hot tiene distancia idéntica entre todos los pares.
-     El embedding captura similitud.};
+    {Con $|\mathcal{V}|=4$ y $d_{\text{model}}=2$. En one-hot todos los pares
+     son equidistantes; el embedding puede reflejar similitud.};
 
 \end{tikzpicture}
 
@@ -90,36 +90,36 @@
 %──────────────────────────────────────────────────────────────
 % PARTE INFERIOR: figura geométrica del espacio de embeddings
 %──────────────────────────────────────────────────────────────
-\begin{tikzpicture}[scale=1.05]
-
-\node[font=\small\bfseries, gray] at (3.0, 4.1) {Espacio de embeddings ($d_{\text{model}}=2$)};
+\begin{tikzpicture}[scale=1.0]
+\node[font=\small\bfseries, gray] at (3.0, 4.9) {Espacio de embeddings};
 
 % Ejes
-\draw[-{Stealth}] (-0.2, 0) -- (4.5, 0) node[right, font=\scriptsize] {dim 1};
-\draw[-{Stealth}] (0, -0.2) -- (0, 4.0) node[above, font=\scriptsize] {dim 2};
+\draw[-{Stealth}] (-0.2, 0) -- (5.6, 0) node[right, font=\scriptsize] {dim 1};
+\draw[-{Stealth}] (0, -0.2) -- (0, 4.3) node[above, font=\scriptsize] {dim 2};
 
-% Puntos
-\fill[red!60]    (3.2, 1.2) circle (4pt) node[right, font=\footnotesize] {\textit{gato}  $(0.8,\,0.3)$};
-\fill[red!40]    (2.8, 1.6) circle (4pt) node[left,  font=\footnotesize] {\textit{perro} $(0.7,\,0.4)$};
-\fill[blue!60]   (0.4, 3.6) circle (4pt) node[right, font=\footnotesize] {\textit{auto}  $(0.1,\,0.9)$};
-\fill[blue!40]   (0.8, 3.2) circle (4pt) node[right, font=\footnotesize] {\textit{tren}  $(0.2,\,0.8)$};
+% Puntos (dim1 x 4.2, dim2 x 3.6)
+\fill[red!60]  (3.36, 1.08) circle (3.5pt);
+\fill[red!40]  (2.94, 1.44) circle (3.5pt);
+\fill[blue!60] (0.42, 3.24) circle (3.5pt);
+\fill[blue!40] (0.84, 2.88) circle (3.5pt);
 
-% Elipses de agrupamiento
-\draw[red!50,  dashed, thick] (3.0, 1.4) ellipse (0.55cm and 0.45cm);
-\draw[blue!50, dashed, thick] (0.6, 3.4) ellipse (0.55cm and 0.45cm);
+% Grupos
+\draw[red!50,  dashed, thick] (3.15, 1.26) ellipse (0.9cm and 0.7cm);
+\draw[blue!50, dashed, thick] (0.63, 3.06) ellipse (0.9cm and 0.7cm);
 
-% Etiquetas de cluster
-\node[font=\footnotesize, red!70]  at (3.75, 0.55) {animales};
-\node[font=\footnotesize, blue!70] at (0.2,  2.55) {vehículos};
+% Etiquetas fuera de los grupos
+\node[font=\footnotesize, anchor=west] at (4.15, 1.0)  {\textit{gato} (0.8, 0.3)};
+\node[font=\footnotesize, anchor=west] at (4.15, 1.5) {\textit{perro} (0.7, 0.4)};
+\node[font=\footnotesize, red!70, anchor=north] at (3.15, 0.5) {animales};
+\node[font=\footnotesize, anchor=west] at (1.65, 3.4) {\textit{auto} (0.1, 0.9)};
+\node[font=\footnotesize, anchor=west] at (1.65, 2.75) {\textit{tren} (0.2, 0.8)};
+\node[font=\footnotesize, blue!70, anchor=south] at (0.95, 3.8) {veh\'iculos};
 
-% Distancia entre clusters (flecha doble)
-\draw[{Stealth}-{Stealth}, gray, thick] (2.55,1.45) -- (1.0,3.1);
-\node[font=\tiny, gray, rotate=-52] at (1.65, 2.45) {distancia semántica};
+% Separacion entre grupos
+\draw[{Stealth}-{Stealth}, gray, thick] (2.5, 1.9) -- (1.2, 2.45);
 
-% Nota
-\node[font=\tiny, gray, align=center] at (3.0, -0.55)
-    {Tokens semánticamente similares quedan próximos en el espacio.};
-
+\node[font=\scriptsize, gray, align=center] at (3.0, -0.65)
+    {Tokens parecidos quedan pr\'oximos en el espacio.};
 \end{tikzpicture}
 
 \caption{Proyección de tokens mediante embeddings. \textbf{Arriba:} cada token
