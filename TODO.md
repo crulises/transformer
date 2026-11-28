@@ -31,7 +31,7 @@ Etiquetas (cada una es un release que termina con PDF limpio y tag de git):
 - [x] [R1] Rehacer las figuras de los caps 5 y 6: encoder_block, transformer_completo, variantes_transformer, pipeline_minimo
 - [ ] [R1] Revisar visualmente cada figura compilada sola
 - [ ] [R1] Formalizar la paleta con \colorlet en el preambulo
-- [ ] [R1] Portada: universidad, docente y fecha fija Diciembre 2026
+- [x] [R1] Portada: universidad, docente y fecha fija Diciembre 2026
 - [ ] [R1] Tag r1
 
 - [ ] [R2] Nueva seccion De texto a tokens entre el cap 2 y el cap 3: que es un token, niveles (palabra, subpalabra, caracter), construccion del vocabulario, ejemplo con la frase ancla

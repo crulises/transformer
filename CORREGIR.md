@@ -18,7 +18,7 @@ Etiquetas:
 - [x] [Build] Label tab:hiperparametros duplicada (05:194 y 06:138): renombrar a tab:hiperparametros_generales y tab:hiperparametros_minimo y actualizar los \ref
 - [x] [Build] Referencias a sec:conclusiones y sec:implementacion comentadas hasta R3
 - [ ] [Build] Paquetes sin uso aparente: algorithm, algpseudocode, listings
-- [ ] [Build] Portada sin universidad ni docente
+- [x] [Build] Portada sin universidad ni docente
 
 - [x] [Rigor] Ejemplo de atencion (fig_atencion_ejemplo lineas 71-73 y 84-86, texto 04:124-129): A = [[0.40, 0.40, 0.20], [0.20, 0.40, 0.40], [0.25, 0.50, 0.25]] y Z = [[0.60, 0.40], [0.40, 0.60], [0.50, 0.50]]
 - [x] [Rigor] Interpretacion del ejemplo: la fila de comio es (0.20, 0.40, 0.40), atiende a si mismo y a raton, poco a gato
