@@ -7,13 +7,13 @@
 \begin{tikzpicture}[
     blk/.style={draw, rounded corners, minimum width=3.0cm,
                 minimum height=0.65cm, font=\footnotesize, align=center},
-    enc/.style={blk, fill=blue!10, draw=blue!40},
-    dec/.style={blk, fill=green!10, draw=green!50!black},
-    norm/.style={blk, fill=orange!10, draw=orange!50, minimum height=0.5cm},
-    emb/.style={blk, fill=purple!10, draw=purple!40},
-    outblk/.style={blk, fill=red!8, draw=red!40},
+    enc/.style={blk, fill=atnF, draw=atnL},
+    dec/.style={blk, fill=salF, draw=salT},
+    norm/.style={blk, fill=ffnF, draw=ffnL, minimum height=0.5cm},
+    emb/.style={blk, fill=embF, draw=embL},
+    outblk/.style={blk, fill=errF, draw=errL},
     arrow/.style={-{Stealth}, thick},
-    skip/.style={-{Stealth}, thick, gray!60, dashed},
+    skip/.style={-{Stealth}, thick, neuT, dashed},
     lbl/.style={font=\scriptsize, gray}
 ]
 
@@ -22,7 +22,7 @@
 \node[emb] (src_emb) at (-3.5, 0.6) {Input Embedding};
 \node[emb] (src_pe)  at (-3.5, 1.5) {Positional Encoding};
 
-\draw[blue!30, rounded corners, thick, fill=blue!3] (-5.2, 2.3) rectangle (-1.8, 6.95);
+\draw[atnL, rounded corners, thick, fill=atnF] (-5.2, 2.3) rectangle (-1.8, 6.95);
 \node[lbl, anchor=north east] at (-1.9, 6.9) {$\times N$};
 
 \node[enc]  (mha_e) at (-3.5, 3.0) {Multi-Head\\Self-Attention};
@@ -37,9 +37,9 @@
 \draw[arrow] (an1e)    -- (ffn_e);
 \draw[arrow] (ffn_e)   -- (an2e);
 
-\fill[gray!60] (-3.5, 2.05) circle (1.5pt);
+\fill[neuT] (-3.5, 2.05) circle (1.5pt);
 \draw[skip] (-3.5, 2.05) -- (-5.5, 2.05) -- (-5.5, 4.0) -- (an1e.west);
-\fill[gray!60] (-3.5, 4.6) circle (1.5pt);
+\fill[neuT] (-3.5, 4.6) circle (1.5pt);
 \draw[skip] (-3.5, 4.6) -- (-5.5, 4.6) -- (-5.5, 6.2) -- (an2e.west);
 
 % DECODER (derecha)
@@ -47,7 +47,7 @@
 \node[emb] (tgt_emb) at (3.5, 0.6) {Output Embedding};
 \node[emb] (tgt_pe)  at (3.5, 1.5) {Positional Encoding};
 
-\draw[green!40!black!30, rounded corners, thick, fill=green!3] (1.8, 2.3) rectangle (5.2, 9.05);
+\draw[green!40!black!30, rounded corners, thick, fill=salF] (1.8, 2.3) rectangle (5.2, 9.05);
 \node[lbl, anchor=north east] at (5.1, 9.0) {$\times N$};
 
 \node[dec]  (mha_d1) at (3.5, 3.0) {Masked Multi-Head\\Self-Attention};
@@ -72,20 +72,20 @@
 \draw[arrow] (an3d)    -- (linear);
 \draw[arrow] (linear)  -- (softmax);
 
-\fill[gray!60] (3.5, 2.05) circle (1.5pt);
+\fill[neuT] (3.5, 2.05) circle (1.5pt);
 \draw[skip] (3.5, 2.05) -- (5.5, 2.05) -- (5.5, 4.0) -- (an1d.east);
-\fill[gray!60] (3.5, 4.6) circle (1.5pt);
+\fill[neuT] (3.5, 4.6) circle (1.5pt);
 \draw[skip] (3.5, 4.6) -- (5.5, 4.6) -- (5.5, 6.2) -- (an2d.east);
-\fill[gray!60] (3.5, 6.8) circle (1.5pt);
+\fill[neuT] (3.5, 6.8) circle (1.5pt);
 \draw[skip] (3.5, 6.8) -- (5.5, 6.8) -- (5.5, 8.4) -- (an3d.east);
 
 % Salida del encoder hacia la atencion cruzada
-\draw[arrow, red!60, very thick] (an2e.east) -- (0, 6.2) -- (0, 5.2) -- (mha_d2.west);
-\node[font=\scriptsize, red!60, anchor=west] at (0.1, 5.75) {$K$, $V$};
+\draw[arrow, errT, very thick] (an2e.east) -- (0, 6.2) -- (0, 5.2) -- (mha_d2.west);
+\node[font=\scriptsize, errT, anchor=west] at (0.1, 5.75) {$K$, $V$};
 
 % Titulos al pie
-\node[font=\small\bfseries, blue!60]            at (-3.5, -1.2) {ENCODER};
-\node[font=\small\bfseries, green!60!black]     at (3.5, -1.2)  {DECODER};
+\node[font=\small\bfseries, atnT]            at (-3.5, -1.2) {ENCODER};
+\node[font=\small\bfseries, salT]     at (3.5, -1.2)  {DECODER};
 
 \end{tikzpicture}
 \caption{Arquitectura completa del Transformer original~\cite{vaswani2017attention}.

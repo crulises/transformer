@@ -18,9 +18,9 @@
     \foreach \j in {0,1,2,3}{
         \pgfmathparse{int(\j==\row)}
         \ifnum\pgfmathresult=1
-            \node[draw, fill=blue!50, minimum size=0.45cm, font=\tiny] at (0.6+\j*0.5, 3.5-\row) {1};
+            \node[draw, fill=atnL, minimum size=0.45cm, font=\tiny] at (0.6+\j*0.5, 3.5-\row) {1};
         \else
-            \node[draw, fill=gray!10, minimum size=0.45cm, font=\tiny] at (0.6+\j*0.5, 3.5-\row) {0};
+            \node[draw, fill=neuF, minimum size=0.45cm, font=\tiny] at (0.6+\j*0.5, 3.5-\row) {0};
         \fi
     }
 }
@@ -34,8 +34,8 @@
 \begin{minipage}{0.08\textwidth}
 \centering
 \begin{tikzpicture}
-\draw[-{Stealth}, very thick, blue!60] (0,1.8) -- (0.8,1.8);
-\node[font=\tiny, blue!70, align=center] at (0.4, 2.2) {matriz\\$E$};
+\draw[-{Stealth}, very thick, atnT] (0,1.8) -- (0.8,1.8);
+\node[font=\tiny, atnT, align=center] at (0.4, 2.2) {matriz\\$E$};
 \end{tikzpicture}
 \end{minipage}
 %
@@ -52,16 +52,16 @@
 \draw[-{Stealth}] (0, -0.2) -- (0, 4.0) node[above, font=\tiny] {dim 2};
 
 % Puntos
-\fill[blue!70]       (1.0, 3.2) circle (4pt) node[above right, font=\footnotesize] {\textit{rey}};
-\fill[purple!70]     (1.4, 3.6) circle (4pt) node[above right, font=\footnotesize] {\textit{reina}};
-\fill[orange!80]     (1.0, 1.0) circle (4pt) node[below right, font=\footnotesize] {\textit{hombre}};
-\fill[red!60]        (1.4, 1.4) circle (4pt) node[below right, font=\footnotesize] {\textit{mujer}};
+\fill[atnT]       (1.0, 3.2) circle (4pt) node[above right, font=\footnotesize] {\textit{rey}};
+\fill[embT]     (1.4, 3.6) circle (4pt) node[above right, font=\footnotesize] {\textit{reina}};
+\fill[ffnT]     (1.0, 1.0) circle (4pt) node[below right, font=\footnotesize] {\textit{hombre}};
+\fill[errT]        (1.4, 1.4) circle (4pt) node[below right, font=\footnotesize] {\textit{mujer}};
 
 % Vectores de analogía
-\draw[dashed, blue!40]   (1.0,1.0) -- (1.0,3.2);
-\draw[dashed, purple!40] (1.4,1.4) -- (1.4,3.6);
-\draw[dashed, gray!50]   (1.0,3.2) -- (1.4,3.6);
-\draw[dashed, gray!50]   (1.0,1.0) -- (1.4,1.4);
+\draw[dashed, atnL]   (1.0,1.0) -- (1.0,3.2);
+\draw[dashed, embL] (1.4,1.4) -- (1.4,3.6);
+\draw[dashed, neuL]   (1.0,3.2) -- (1.4,3.6);
+\draw[dashed, neuL]   (1.0,1.0) -- (1.4,1.4);
 
 % Anotación analogía
 \node[font=\tiny, gray, align=center] at (3.0, 2.3)

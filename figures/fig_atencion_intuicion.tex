@@ -6,13 +6,13 @@
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[
-    word/.style={draw=gray!40, rounded corners, fill=gray!8,
+    word/.style={draw=neuL, rounded corners, fill=neuF,
                  minimum width=1.6cm, minimum height=0.7cm, font=\small},
-    focus/.style={word, draw=blue!60, fill=blue!12, font=\small\bfseries},
+    focus/.style={word, draw=atnT, fill=atnF, font=\small\bfseries},
     gap/.style={font=\small, gray},
     rl/.style={font=\small\itshape, anchor=east},
-    wt/.style={font=\footnotesize\bfseries, blue!70!black, anchor=west},
-    bar/.style={fill=blue!45, draw=blue!70, minimum height=0.45cm, inner sep=0pt, anchor=west}
+    wt/.style={font=\footnotesize\bfseries, atnT, anchor=west},
+    bar/.style={fill=atnL, draw=atnT, minimum height=0.45cm, inner sep=0pt, anchor=west}
 ]
 % Fila de tokens
 \node[word]  (t1) at (0, 0)   {lugar};
@@ -20,7 +20,7 @@
 \node[focus] (t3) at (3.8, 0) {viv\'ia};
 \node[word]  (t4) at (5.7, 0) {hidalgo};
 \node[font=\footnotesize, gray] at (1.9, -0.55) {(14 palabras)};
-\node[font=\footnotesize, blue!70!black] at (3.8, 0.8) {token consultado};
+\node[font=\footnotesize, atnT] at (3.8, 0.8) {token consultado};
 
 % Barras de peso (10 cm por unidad de peso, origen en x = 0)
 \node[font=\small, gray, anchor=west] at (-1.8, -1.5)
@@ -32,7 +32,7 @@
 }
 
 % Interpretacion
-\node[draw=blue!20, fill=blue!5, rounded corners, font=\footnotesize,
+\node[draw=atnF, fill=atnF, rounded corners, font=\footnotesize,
       inner sep=6pt, align=left, anchor=west] at (5.6, -3.0)
     {\textit{viv\'ia} necesita saber\\
      \emph{d\'onde}: \textit{lugar},\\

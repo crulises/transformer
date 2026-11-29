@@ -10,11 +10,11 @@
 % PARTE SUPERIOR: tabla numérica de la proyección
 %──────────────────────────────────────────────────────────────
 \begin{tikzpicture}[
-    cell/.style={draw=gray!40, minimum width=0.72cm, minimum height=0.60cm,
+    cell/.style={draw=neuL, minimum width=0.72cm, minimum height=0.60cm,
                  font=\scriptsize, inner sep=1pt},
     hdr/.style={font=\footnotesize\bfseries},
-    hot/.style={fill=blue!50, text=white},
-    emb/.style={fill=orange!20}
+    hot/.style={fill=atnL, text=white},
+    emb/.style={fill=ffnF}
 ]
 
 % ── Encabezado columnas ───────────────────────────────────
@@ -98,22 +98,22 @@
 \draw[-{Stealth}] (0, -0.2) -- (0, 4.3) node[above, font=\scriptsize] {dim 2};
 
 % Puntos (dim1 x 4.2, dim2 x 3.6)
-\fill[red!60]  (3.36, 1.08) circle (3.5pt);
-\fill[red!40]  (2.94, 1.44) circle (3.5pt);
-\fill[blue!60] (0.42, 3.24) circle (3.5pt);
-\fill[blue!40] (0.84, 2.88) circle (3.5pt);
+\fill[errT]  (3.36, 1.08) circle (3.5pt);
+\fill[errL]  (2.94, 1.44) circle (3.5pt);
+\fill[atnT] (0.42, 3.24) circle (3.5pt);
+\fill[atnL] (0.84, 2.88) circle (3.5pt);
 
 % Grupos
-\draw[red!50,  dashed, thick] (3.15, 1.26) ellipse (0.9cm and 0.7cm);
-\draw[blue!50, dashed, thick] (0.63, 3.06) ellipse (0.9cm and 0.7cm);
+\draw[errL,  dashed, thick] (3.15, 1.26) ellipse (0.9cm and 0.7cm);
+\draw[atnL, dashed, thick] (0.63, 3.06) ellipse (0.9cm and 0.7cm);
 
 % Etiquetas fuera de los grupos
 \node[font=\footnotesize, anchor=west] at (4.15, 1.0)  {\textit{gato} (0.8, 0.3)};
 \node[font=\footnotesize, anchor=west] at (4.15, 1.5) {\textit{perro} (0.7, 0.4)};
-\node[font=\footnotesize, red!70, anchor=north] at (3.15, 0.5) {animales};
+\node[font=\footnotesize, errT, anchor=north] at (3.15, 0.5) {animales};
 \node[font=\footnotesize, anchor=west] at (1.65, 3.4) {\textit{auto} (0.1, 0.9)};
 \node[font=\footnotesize, anchor=west] at (1.65, 2.75) {\textit{tren} (0.2, 0.8)};
-\node[font=\footnotesize, blue!70, anchor=south] at (0.95, 3.8) {veh\'iculos};
+\node[font=\footnotesize, atnT, anchor=south] at (0.95, 3.8) {veh\'iculos};
 
 % Separacion entre grupos
 \draw[{Stealth}-{Stealth}, gray, thick] (2.5, 1.9) -- (1.2, 2.45);

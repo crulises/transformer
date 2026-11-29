@@ -6,14 +6,14 @@
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[
-    word/.style={draw=gray!40, rounded corners, fill=gray!8,
+    word/.style={draw=neuL, rounded corners, fill=neuF,
                  minimum width=1.25cm, minimum height=0.65cm, font=\small},
-    key/.style={word, draw=blue!60, fill=blue!12, minimum width=1.5cm,
+    key/.style={word, draw=atnT, fill=atnF, minimum width=1.5cm,
                 font=\small\bfseries},
     meaning/.style={draw, rounded corners, minimum width=2.8cm,
                     minimum height=0.7cm, font=\footnotesize, align=center},
     ctx/.style={font=\footnotesize\itshape, gray, anchor=east},
-    ar/.style={-{Stealth}, thick, blue!60}
+    ar/.style={-{Stealth}, thick, atnT}
 ]
 \newcommand{\col}[1]{#1*1.65}
 
@@ -23,7 +23,7 @@
   \node[word] at (\col{\p}, 0) {\t};}
 \node[key] (ma) at (\col{5}, 0) {Mancha};
 \draw[ar] (ma.south) -- ++(0,-0.6);
-\node[meaning, fill=green!10, draw=green!50!black, anchor=north]
+\node[meaning, fill=salF, draw=salT, anchor=north]
     at (\col{5}, -0.75) {regi\'on\\geogr\'afica};
 
 % Contexto B: oracion construida
@@ -33,10 +33,10 @@
 \node[key] (mb) at (\col{1}, -2.9) {mancha};
 \node[word] at (\col{5}, -2.9) {el};
 \draw[ar] (mb.south) -- ++(0,-0.6);
-\node[meaning, fill=orange!10, draw=orange!60, anchor=north]
+\node[meaning, fill=ffnF, draw=ffnT, anchor=north]
     at (\col{1}, -3.65) {marca de\\suciedad};
 
-\node[draw=blue!20, fill=blue!5, rounded corners, font=\footnotesize,
+\node[draw=atnF, fill=atnF, rounded corners, font=\footnotesize,
       inner sep=6pt, align=center] at (\col{4.4}, -4.9)
     {La misma palabra, con significados distintos:\\
      el sentido solo emerge del contexto circundante.};

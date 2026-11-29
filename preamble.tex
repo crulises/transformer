@@ -30,6 +30,19 @@
 \usepackage{listings}
 \usepackage{xcolor}
 
+% Paleta de las figuras: un color por concepto, en tres tonos
+% (F = relleno, L = linea, T = texto).
+%   atn: atencion y bloques   emb: embeddings   pos: posicion
+%   ffn: red feed-forward     sal: salida       err: error y flujo K,V
+%   neu: entradas y notas
+\colorlet{atnF}{blue!10}   \colorlet{atnL}{blue!50}   \colorlet{atnT}{blue!70!black}
+\colorlet{embF}{purple!10} \colorlet{embL}{purple!50} \colorlet{embT}{purple!70!black}
+\colorlet{posF}{teal!10}   \colorlet{posL}{teal!50}   \colorlet{posT}{teal!70!black}
+\colorlet{ffnF}{orange!10} \colorlet{ffnL}{orange!55} \colorlet{ffnT}{orange!70!black}
+\colorlet{salF}{green!10}  \colorlet{salL}{green!50!black} \colorlet{salT}{green!55!black}
+\colorlet{errF}{red!10}    \colorlet{errL}{red!50}    \colorlet{errT}{red!70!black}
+\colorlet{neuF}{gray!10}   \colorlet{neuL}{gray!50}   \colorlet{neuT}{gray!70}
+
 % Algoritmos
 \usepackage{algorithm}
 \usepackage{algpseudocode}

@@ -5,12 +5,12 @@
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[
-    word/.style={draw=gray!35, rounded corners, fill=gray!8,
+    word/.style={draw=neuL, rounded corners, fill=neuF,
                  minimum width=1.0cm, minimum height=0.62cm, font=\small},
-    subj/.style={word, draw=blue!60, fill=blue!12, font=\small\bfseries},
-    verb/.style={word, draw=red!60, fill=red!10, font=\small\bfseries},
-    pron/.style={word, draw=orange!70, fill=orange!12, font=\small\bfseries},
-    omit/.style={word, minimum width=2.4cm, fill=white, draw=gray!35,
+    subj/.style={word, draw=atnT, fill=atnF, font=\small\bfseries},
+    verb/.style={word, draw=errT, fill=errF, font=\small\bfseries},
+    pron/.style={word, draw=ffnT, fill=ffnF, font=\small\bfseries},
+    omit/.style={word, minimum width=2.4cm, fill=white, draw=neuL,
                  dashed, font=\footnotesize, text=gray},
     lbl/.style={font=\footnotesize, align=center}
 ]
@@ -26,13 +26,13 @@
 \node[word] (t9) at (13.3, 0) {hidalgo};
 
 % Dependencia lugar -> vivia
-\draw[-{Stealth}, blue!60, thick] (t0.north) to[bend left=35] (t7.north);
-\node[lbl, blue!70!black] at (5.4, 2.6)
+\draw[-{Stealth}, atnT, thick] (t0.north) to[bend left=35] (t7.north);
+\node[lbl, atnT] at (5.4, 2.6)
     {\textit{viv\'ia} necesita a \textit{lugar}: 14 palabras de distancia};
 
 % Correferencia cuyo -> lugar
-\draw[-{Stealth}, orange!80, thick] (t5.south) to[bend left=35] (t0.south);
-\node[lbl, orange!70!black] at (3.3, -1.7)
+\draw[-{Stealth}, ffnT, thick] (t5.south) to[bend left=35] (t0.south);
+\node[lbl, ffnT] at (3.3, -1.7)
     {\textit{cuyo} remite a \textit{lugar} (correferencia)};
 
 % Leyenda

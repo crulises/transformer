@@ -6,11 +6,11 @@
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[
-    word/.style={draw=gray!40, rounded corners, fill=gray!8,
+    word/.style={draw=neuL, rounded corners, fill=neuF,
                  minimum width=1.25cm, minimum height=0.6cm, font=\small},
-    focus/.style={word, minimum width=1.45cm, draw=blue!60, fill=blue!12, font=\small\bfseries},
-    ctx/.style={word, draw=green!50!black, fill=green!10},
-    stp/.style={font=\small\bfseries, blue!70, anchor=east},
+    focus/.style={word, minimum width=1.45cm, draw=atnT, fill=atnF, font=\small\bfseries},
+    ctx/.style={word, draw=salT, fill=salF},
+    stp/.style={font=\small\bfseries, atnT, anchor=east},
     note/.style={font=\footnotesize, anchor=west, align=left}
 ]
 \newcommand{\col}[1]{#1*1.7}
@@ -38,11 +38,11 @@
 \node[ctx]   (lug) at (\col{2}, -4.6) {lugar};
 \node[focus] (man) at (\col{5}, -4.6) {Mancha};
 \node[font=\small, gray] at (\col{8.1}, -4.6) {$\cdots$};
-\draw[-{Stealth}, green!50!black, thick] (lug.north) to[bend left=45] (man.north);
+\draw[-{Stealth}, salT, thick] (lug.north) to[bend left=45] (man.north);
 \node[note] at (-1.6, -5.35)
     {Con la oraci\'on completa, \textit{lugar} indica que \textit{Mancha} es una regi\'on.};
 
-\node[draw=blue!25, fill=blue!5, rounded corners, font=\footnotesize,
+\node[draw=atnF, fill=atnF, rounded corners, font=\footnotesize,
       inner sep=6pt, align=center] at (5.2, -6.5)
     {El significado correcto requiere acceso a \textbf{toda} la oraci\'on,\\
      no solo a una ventana local.};

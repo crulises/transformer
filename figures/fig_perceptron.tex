@@ -6,9 +6,9 @@
 \centering
 \begin{tikzpicture}[
     node distance=1.4cm,
-    input/.style={circle, draw=gray!60, fill=gray!15, minimum size=0.8cm, font=\small},
-    neuron/.style={circle, draw=blue!60, fill=blue!10, minimum size=1.0cm, font=\small\bfseries},
-    output/.style={circle, draw=green!60!black, fill=green!10, minimum size=0.8cm, font=\small},
+    input/.style={circle, draw=neuT, fill=neuF, minimum size=0.8cm, font=\small},
+    neuron/.style={circle, draw=atnT, fill=atnF, minimum size=1.0cm, font=\small\bfseries},
+    output/.style={circle, draw=salT, fill=salF, minimum size=0.8cm, font=\small},
     arrow/.style={-{Stealth}, thick}
 ]
 
@@ -21,7 +21,7 @@
 
 % Neurona, activacion y salida
 \node[neuron] (n) at (3.2, 0.1) {$\Sigma$};
-\node[draw=orange!70, fill=orange!10, rounded corners, minimum width=1.1cm,
+\node[draw=ffnT, fill=ffnF, rounded corners, minimum width=1.1cm,
       minimum height=0.7cm, font=\small] (phi) at (5.0, 0.1) {$\varphi$};
 \node[output] (y) at (6.8, 0.1) {$y$};
 

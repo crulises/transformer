@@ -7,12 +7,12 @@
 \begin{tikzpicture}[
     blk/.style={draw, rounded corners, minimum width=2.4cm,
                 minimum height=0.7cm, font=\small, align=center},
-    inp/.style={blk, fill=gray!10,    draw=gray!50},
-    emb/.style={blk, fill=purple!10,  draw=purple!40},
-    posblk/.style={blk, fill=teal!10,    draw=teal!50},
-    enc/.style={blk, fill=blue!10,    draw=blue!40},
-    outblk/.style={blk, fill=orange!10,  draw=orange!50},
-    sft/.style={blk, fill=green!10,   draw=green!50!black},
+    inp/.style={blk, fill=neuF,    draw=neuL},
+    emb/.style={blk, fill=embF,  draw=embL},
+    posblk/.style={blk, fill=posF,    draw=posL},
+    enc/.style={blk, fill=atnF,    draw=atnL},
+    outblk/.style={blk, fill=ffnF,  draw=ffnL},
+    sft/.style={blk, fill=salF,   draw=salT},
     arrow/.style={-{Stealth}, thick},
     lbl/.style={font=\tiny, gray, align=center}
 ]
@@ -52,10 +52,10 @@
 \draw[arrow] (sft)   -- (pred);
 
 % Entrenamiento: compara la distribucion con el caracter real
-\node[draw=orange!40, fill=orange!5, rounded corners, font=\footnotesize,
+\node[draw=ffnL, fill=ffnF, rounded corners, font=\footnotesize,
       inner sep=5pt, align=center] (loss) at (3.2, -4.6)
     {Entrenamiento: $\mathcal{L} = -\log \hat{P}(c_{t+1})$ para el car\'acter real};
-\draw[-{Stealth}, orange!60!black, dashed, thick] (sft.south |- 0,-3.3) -- (loss.north);
+\draw[-{Stealth}, ffnT, dashed, thick] (sft.south |- 0,-3.3) -- (loss.north);
 
 \end{tikzpicture}
 \caption{Pipeline del Transformer m\'inimo sobre un fragmento de la frase

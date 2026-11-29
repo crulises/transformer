@@ -13,13 +13,13 @@
     nm/.style={font=\scriptsize, anchor=west}
 ]
 % Entrada
-\node[bx, fill=gray!12, draw=gray!50, minimum width=1.2cm, minimum height=3.0cm]
+\node[bx, fill=neuF, draw=neuL, minimum width=1.2cm, minimum height=3.0cm]
     (X) at (0, -2.55) {$X$\\[2pt]{\scriptsize $n\!\times\!128$}};
 
 % Cabezas: l / color / w_lugar / w_vivia / w_hidalgo / y
 \foreach \l/\col/\wa/\wb/\wc/\cy in {1/blue/0.60/0.10/0.30,
                                      2/red/0.10/0.20/0.70,
-                                     3/green!60!black/0.30/0.50/0.20,
+                                     3/salT/0.30/0.50/0.20,
                                      4/orange/0.33/0.34/0.33}{
   \pgfmathsetmacro{\y}{-1.7*(\l-1)}
   \draw[\col!60, fill=\col!6, rounded corners] (2.3, \y-0.72) rectangle (6.1, \y+0.72);
@@ -44,9 +44,9 @@
 \node[bx, fill=yellow!8, draw=yellow!60!black, minimum width=1.0cm,
       minimum height=6.0cm] (cc) at (8.8, -2.55) {};
 \node[font=\footnotesize, rotate=90] at (8.8, -2.55) {Concat \; {\scriptsize $n\!\times\!128$}};
-\node[bx, fill=purple!8, draw=purple!40, minimum width=1.3cm] (wo) at (10.5, -2.55)
+\node[bx, fill=embF, draw=embL, minimum width=1.3cm] (wo) at (10.5, -2.55)
     {$W^O$\\[1pt]{\scriptsize $128\!\times\!128$}};
-\node[bx, fill=gray!12, draw=gray!50, minimum width=1.4cm] (sal) at (12.4, -2.55)
+\node[bx, fill=neuF, draw=neuL, minimum width=1.4cm] (sal) at (12.4, -2.55)
     {salida\\[1pt]{\scriptsize $n\!\times\!128$}};
 \draw[ar] (cc.east) -- (wo.west);
 \draw[ar] (wo.east) -- (sal.west);

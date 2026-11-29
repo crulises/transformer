@@ -6,18 +6,18 @@
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[
-    cell/.style={draw=gray!40, minimum width=1.0cm, minimum height=0.55cm,
+    cell/.style={draw=neuL, minimum width=1.0cm, minimum height=0.55cm,
                  font=\footnotesize, inner sep=2pt},
-    qc/.style={cell, fill=blue!12},
-    kc/.style={cell, fill=red!10},
-    vc/.style={cell, fill=green!10},
-    sc/.style={cell, fill=orange!12},
-    ac/.style={cell, fill=purple!10},
-    zc/.style={cell, fill=teal!10},
+    qc/.style={cell, fill=atnF},
+    kc/.style={cell, fill=errF},
+    vc/.style={cell, fill=salF},
+    sc/.style={cell, fill=ffnF},
+    ac/.style={cell, fill=embF},
+    zc/.style={cell, fill=posF},
     ttl/.style={font=\footnotesize\bfseries, align=center},
     rl/.style={font=\footnotesize\itshape, anchor=east},
-    stp/.style={font=\small\bfseries, blue!70, anchor=east},
-    arr/.style={-{Stealth}, thick, gray!60}
+    stp/.style={font=\small\bfseries, atnT, anchor=east},
+    arr/.style={-{Stealth}, thick, neuT}
 ]
 % Etiquetas de fila compartidas: lugar, vivia, hidalgo
 \newcommand{\tokrows}[2]{%

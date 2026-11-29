@@ -7,15 +7,15 @@
 \begin{tikzpicture}[
     nd/.style={draw, rounded corners, minimum height=0.7cm, font=\small,
                align=center, inner sep=3pt},
-    xn/.style={nd, fill=gray!12, draw=gray!50, minimum width=1.6cm},
-    qn/.style={nd, fill=blue!15, draw=blue!50, minimum width=1.9cm},
-    kn/.style={nd, fill=red!12, draw=red!45, minimum width=1.9cm},
-    vn/.style={nd, fill=green!12, draw=green!50!black, minimum width=1.9cm},
-    cn/.style={nd, fill=gray!8, draw=gray!50, minimum width=2.2cm},
-    sn/.style={nd, fill=orange!10, draw=orange!50, minimum width=1.5cm},
-    zn/.style={nd, fill=purple!10, draw=purple!40, minimum width=1.5cm},
+    xn/.style={nd, fill=neuF, draw=neuL, minimum width=1.6cm},
+    qn/.style={nd, fill=atnF, draw=atnL, minimum width=1.9cm},
+    kn/.style={nd, fill=errF, draw=errL, minimum width=1.9cm},
+    vn/.style={nd, fill=salF, draw=salT, minimum width=1.9cm},
+    cn/.style={nd, fill=neuF, draw=neuL, minimum width=2.2cm},
+    sn/.style={nd, fill=ffnF, draw=ffnL, minimum width=1.5cm},
+    zn/.style={nd, fill=embF, draw=embL, minimum width=1.5cm},
     ar/.style={-{Stealth}, thick},
-    stage/.style={draw=gray!35, fill=gray!4, rounded corners=6pt},
+    stage/.style={draw=neuL, fill=neuF, rounded corners=6pt},
     stl/.style={font=\small\bfseries, anchor=base},
     etq/.style={font=\scriptsize, gray!70!black, align=center, text width=4.2cm}
 ]
@@ -32,9 +32,9 @@
 \node[qn] (q) at (2.9, 1.2) {$\bm{q}_i$};
 \node[kn] (k) at (2.9, 0)   {$\bm{k}_j$};
 \node[vn] (v) at (2.9,-1.2) {$\bm{v}_j$};
-\draw[ar, blue!60]  (x.east) -- (q.west) node[pos=0.5, above=2pt, sloped, font=\small] {$W_Q$};
-\draw[ar, red!55]   (x.east) -- (k.west) node[pos=0.55, above=1pt, font=\small] {$W_K$};
-\draw[ar, green!50!black] (x.east) -- (v.west) node[pos=0.5, below=2pt, sloped, font=\small] {$W_V$};
+\draw[ar, atnT]  (x.east) -- (q.west) node[pos=0.5, above=2pt, sloped, font=\small] {$W_Q$};
+\draw[ar, errL]   (x.east) -- (k.west) node[pos=0.55, above=1pt, font=\small] {$W_K$};
+\draw[ar, salT] (x.east) -- (v.west) node[pos=0.5, below=2pt, sloped, font=\small] {$W_V$};
 \node[etq] at (1.55,-2.05) {cada token genera\\tres vectores};
 
 % Etapa 2
@@ -46,12 +46,12 @@
 \node[etq] at (6.95,-2.05) {afinidad entre el token\\y cada token de la secuencia};
 
 % Etapa 3
-\node[nd, fill=green!8, draw=green!50!black, minimum width=1.9cm] (sum) at (10.7,0)
+\node[nd, fill=salF, draw=salT, minimum width=1.9cm] (sum) at (10.7,0)
     {$\sum_j \alpha_{ij}\bm{v}_j$};
 \node[zn] (z) at (13.0,0) {$\bm{z}_i$\\[-1pt]{\scriptsize contexto}};
-\draw[ar, orange!70] (sm.east) -- (10.7,0.6) -- (sum.north)
-    node[pos=0.25, above, font=\small, orange!80!black] {$\alpha_{ij}$};
-\draw[ar, green!50!black] (v.east) -- (10.7,-1.2) -- (sum.south);
+\draw[ar, ffnT] (sm.east) -- (10.7,0.6) -- (sum.north)
+    node[pos=0.25, above, font=\small, ffnT] {$\alpha_{ij}$};
+\draw[ar, salT] (v.east) -- (10.7,-1.2) -- (sum.south);
 \draw[ar] (sum) -- (z);
 \node[etq] at (11.9,-2.05) {promedio de los valores\\ponderado por $\alpha_{ij}$};
 \end{tikzpicture}

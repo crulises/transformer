@@ -5,10 +5,10 @@
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[
-    neuron/.style={circle, draw=blue!50, fill=blue!8, minimum size=0.55cm},
-    bmu/.style={circle, draw=red!70, fill=red!20, minimum size=0.55cm, very thick},
-    neighbor/.style={circle, draw=orange!70, fill=orange!10, minimum size=0.55cm, thick},
-    input/.style={circle, draw=green!60!black, fill=green!15, minimum size=0.6cm, font=\tiny},
+    neuron/.style={circle, draw=atnL, fill=atnF, minimum size=0.55cm},
+    bmu/.style={circle, draw=errT, fill=errF, minimum size=0.55cm, very thick},
+    neighbor/.style={circle, draw=ffnT, fill=ffnF, minimum size=0.55cm, thick},
+    input/.style={circle, draw=salT, fill=salF, minimum size=0.6cm, font=\tiny},
     arrow/.style={-{Stealth}, thick},
     label/.style={font=\small\bfseries, gray}
 ]
@@ -36,18 +36,18 @@
 \rejilla{0}{0}
 \node[font=\scriptsize, gray] at (0.9, 0.85) {pesos aleatorios};
 
-\draw[arrow, blue!60] (2.2, 2.3) -- (3.6, 2.3);
-\node[font=\scriptsize, align=center, blue!70] at (2.9, 2.9) {1. presentar\\entrada $\bm{x}$};
+\draw[arrow, atnT] (2.2, 2.3) -- (3.6, 2.3);
+\node[font=\scriptsize, align=center, atnT] at (2.9, 2.9) {1. presentar\\entrada $\bm{x}$};
 
 % BMU encontrada
 \node[label] at (5.4, 4.2) {BMU encontrada};
 \rejilla{4.5}{1}
 \node[input] (xin) at (5.4, 0.35) {$\bm{x}$};
-\draw[red!60, dashed, thick] (xin.north) -- (5.4, 2.0);
+\draw[errT, dashed, thick] (xin.north) -- (5.4, 2.0);
 \node[font=\scriptsize, gray, align=center] at (5.4, -0.25) {BMU en rojo, vecinas en naranja};
 
-\draw[arrow, blue!60] (6.8, 2.3) -- (8.2, 2.3);
-\node[font=\scriptsize, align=center, blue!70] at (7.5, 2.9) {2. actualizar\\BMU y vecinas};
+\draw[arrow, atnT] (6.8, 2.3) -- (8.2, 2.3);
+\node[font=\scriptsize, align=center, atnT] at (7.5, 2.9) {2. actualizar\\BMU y vecinas};
 
 % Pesos actualizados
 \node[label] at (9.9, 4.2) {pesos actualizados};
@@ -55,7 +55,7 @@
 \node[font=\scriptsize, gray, align=center] at (9.9, 0.85) {se acercan a $\bm{x}$};
 
 % Regla de actualizacion
-\node[draw=blue!20, fill=blue!5, rounded corners, font=\footnotesize,
+\node[draw=atnF, fill=atnF, rounded corners, font=\footnotesize,
       inner sep=5pt, align=left] at (5.4, -1.3)
       {$\bm{w}_i(t{+}1) = \bm{w}_i(t) + \alpha(t)\, h_{ci}(t)\,[\bm{x}(t) - \bm{w}_i(t)]$};
 
