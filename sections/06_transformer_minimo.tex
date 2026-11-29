@@ -41,7 +41,8 @@ salida. Ningún componente es redundante.
 
 Cada carácter $c_t \in \mathcal{V}$ se representa como un índice entero
 $v_t \in \{0, 1, \ldots, |\mathcal{V}|-1\}$ mediante un mapeo fijo
-aprendido durante el preprocesamiento. Este índice se convierte en un
+que se construye al recorrer el corpus y que no se aprende por gradiente.
+Este índice se convierte en un
 vector denso mediante la capa de embeddings:
 
 \begin{equation}
@@ -58,7 +59,7 @@ Sección~\ref{subsec:positional_encoding}:
 \end{equation}
 
 La secuencia resultante $\bm{x}'_1, \ldots, \bm{x}'_T$ constituye la
-entrada al encoder, donde $T$ es la longitud de contexto máxima.
+entrada a la pila de bloques, donde $T$ es la longitud de contexto máxima.
 
 %------------------------------------------------------------
 \subsection{Arquitectura del modelo}
@@ -80,8 +81,8 @@ Formalmente, el modelo está compuesto por:
     \item \textbf{Codificación posicional sinusoidal:}
     fija, no aprendida, sumada a los embeddings.
 
-    \item \textbf{$N$ bloques encoder con máscara causal,}
-    cada uno con:
+    \item \textbf{$N$ bloques Transformer con máscara causal,}
+    sin atención cruzada, cada uno con:
     \begin{itemize}
         \item Multi-Head Self-Attention con máscara triangular inferior
         \item Feed-Forward Network con activación ReLU
@@ -143,7 +144,7 @@ Transformer.
 Dimensión del modelo   & $d_{\text{model}}$ & Tamaño de embeddings y representaciones internas & 128 \\
 Número de cabezas      & $h$               & Cabezas de atención paralelas & 4 \\
 Dimensión por cabeza   & $d_k = d_v$       & $d_{\text{model}} / h$ & 32 \\
-Número de bloques      & $N$               & Bloques encoder apilados & 2 \\
+Número de bloques      & $N$               & Bloques Transformer apilados & 2 \\
 Dimensión FFN          & $d_{\text{ff}}$   & Capa interna de la red feed-forward & 512 \\
 Longitud de contexto   & $T$               & Tokens procesados simultáneamente & 64 \\
 Tasa de abandono       & $p_{\text{drop}}$ & Dropout para regularización & 0.1 \\
@@ -161,16 +162,19 @@ justificable. En particular:
     aprenda representaciones de caracteres con estructura semántica,
     sin requerir memoria excesiva.
 
-    \item $h = 4$ cabezas permiten capturar cuatro tipos de relaciones
-    distintas en paralelo (por ejemplo, patrones fonéticos, morfológicos,
-    sintácticos locales y dependencias de posición).
+    \item $h = 4$ cabezas dan $d_k = d_v = 32$ por cabeza, de modo que
+    el costo total es el mismo que con una sola cabeza de dimensión 128 y
+    el modelo puede atender a varias posiciones de forma distinta en
+    paralelo.
 
-    \item $N = 2$ bloques producen un modelo con dos niveles de
-    abstracción, lo que es suficiente para evidenciar el comportamiento
-    jerárquico del Transformer.
+    \item $N = 2$ bloques son el mínimo para que el modelo componga una
+    transformación sobre otra, y mantienen el entrenamiento en minutos.
 
-    \item $T = 64$ garantiza un contexto suficiente para aprender
-    patrones de longitud de palabra y estructura de oraciones simples.
+    \item $T = 64$ alcanza para aprender longitud de palabra y estructura
+    de oraciones cortas, y mantiene el costo de atención en
+    $64^2 = 4096$ pares por cabeza. La frase ancla completa tiene unos 100
+    caracteres, por lo que excede ese contexto y se procesa en ventanas de
+    $T$ caracteres.
 
     \item $d_{\text{ff}} = 512 = 4 \times d_{\text{model}}$ sigue la
     proporción estándar propuesta por Vaswani et al.~\cite{vaswani2017attention}.
@@ -204,11 +208,12 @@ El prototipo pertenece a la misma familia decoder-only que GPT-2: atención
 multi-cabeza con máscara causal, red feed-forward, conexiones residuales y
 normalización de capa. Difiere en detalles de implementación (GPT-2 usa
 posiciones aprendidas, activación GELU y normalización previa a cada
-sub-capa), pero no en la idea. Esta es la propiedad más importante del
-Transformer como arquitectura: su diseño escala de forma predecible y sin
-cambios estructurales desde los $\sim$0.41M parámetros de este prototipo
-(calculados en \texttt{verify/parametros.py} para un vocabulario de 65
-caracteres) hasta los 175B de GPT-3~\cite{vaswani2017attention}.
+sub-capa), pero no en la idea. Esta es una de las propiedades más importantes del
+Transformer como arquitectura: la misma estructura de bloques se usa desde
+los $\sim$0.41M parámetros de este prototipo (calculados en
+\texttt{verify/parametros.py} para un vocabulario de 65 caracteres; el
+valor exacto depende del corpus) hasta los 175B de
+GPT-3~\cite{brown2020gpt3}.
 
 En este sentido, el prototipo no es una simplificación del Transformer
 real, sino el mismo modelo operando a escala didáctica.

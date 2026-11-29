@@ -30,7 +30,7 @@ Etiquetas (cada una es un release que termina con PDF limpio y tag de git):
 - [x] [R1] Crear la figura real de codificacion posicional
 - [x] [R1] Rehacer las figuras de los caps 5 y 6: encoder_block, transformer_completo, variantes_transformer, pipeline_minimo
 - [ ] [R1] Revisar visualmente cada figura compilada sola
-- [ ] [R1] Formalizar la paleta con \colorlet en el preambulo
+- [x] [R1] Formalizar la paleta con \colorlet en el preambulo
 - [x] [R1] Portada: universidad, docente y fecha fija Diciembre 2026
 - [ ] [R1] Tag r1
 
@@ -44,7 +44,7 @@ Etiquetas (cada una es un release que termina con PDF limpio y tag de git):
 - [ ] [R2] Cap 4: revisar y agregar puente de Bahdanau antes de Q, K, V
 - [ ] [R2] Cap 4: explicar Q, K y V de forma amena con ejemplos sobre la frase ancla, antes de las ecuaciones
 - [ ] [R2] Cap 4: figura de la mascara causal como matriz triangular sobre los scores del ejemplo
-- [ ] [R2] Cap 5: revisar y aclarar que el prototipo es decoder-only
+- [x] [R2] Cap 5: revisar y aclarar que el prototipo es decoder-only
 - [ ] [R2] Cap 6: repaso y alineacion con resultados reales
 - [ ] [R2] Cada concepto en dos capas: intuicion con figura y luego formalizacion
 - [ ] [R2] Tag r2

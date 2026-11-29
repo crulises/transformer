@@ -5,7 +5,12 @@ Las secciones anteriores construyeron los conceptos fundamentales: las
 limitaciones de los modelos clásicos, el problema del lenguaje, y el
 mecanismo de atención como solución. Esta sección ensambla esos conceptos
 en la arquitectura completa del Transformer, describiendo cada bloque en
-el orden en que los datos los atraviesan.
+el orden en que los datos los atraviesan. Se presenta primero la
+arquitectura original, con encoder y decoder, porque de ahí provienen todas
+las piezas. El prototipo de este trabajo usa solo una parte: una pila de
+bloques con máscara causal y sin atención cruzada, que corresponde a la
+variante decoder-only (Sección~\ref{subsec:variantes}). Las figuras y
+los pasos que siguen indican qué parte aplica al prototipo.
 
 %------------------------------------------------------------
 \subsection{Visión general del pipeline}
@@ -22,9 +27,10 @@ tokens de entrada, el Transformer realiza los siguientes pasos en orden:
     inyectar información de orden.
     \item La secuencia pasa por $N$ \textbf{bloques encoder} apilados,
     cada uno con atención multi-cabeza y una red feed-forward.
-    \item (En modelos seq2seq) Una secuencia de salida parcial se procesa
-    en paralelo por $N$ \textbf{bloques decoder}, que combinan
-    auto-atención enmascarada con atención cruzada sobre el encoder.
+    \item (Solo en modelos seq2seq, no en el prototipo) Una secuencia de
+    salida parcial se procesa en paralelo por $N$ \textbf{bloques decoder},
+    que combinan auto-atención enmascarada con atención cruzada sobre el
+    encoder.
     \item Una proyección lineal y un softmax producen una distribución
     de probabilidad sobre el vocabulario para el siguiente token.
 \end{enumerate}
@@ -34,10 +40,10 @@ tokens de entrada, el Transformer realiza los siguientes pasos en orden:
 \label{subsec:positional_encoding}
 
 El mecanismo de atención, tal como se describió en la
-Sección~\ref{sec:mecanismo_atencion}, es invariante a permutaciones: si se
-reordena la secuencia, los pesos de atención cambian pero el modelo no
-tiene forma de saber que el orden cambió, porque trata todos los tokens
-de forma simétrica. Esto contradice una de las propiedades más importantes
+Sección~\ref{sec:mecanismo_atencion}, es equivariante a permutaciones: si se
+reordenan los tokens de entrada, las salidas se reordenan de la misma
+manera, sin cambiar sus valores. El modelo no tiene forma de saber en qué
+orden llegaron los tokens, porque los trata de forma simétrica. Esto contradice una de las propiedades más importantes
 del lenguaje: el orden importa.
 
 La solución propuesta por Vaswani et al.~\cite{vaswani2017attention} es
@@ -102,10 +108,9 @@ Ambas sub-capas están envueltas en dos mecanismos de estabilización:
 \begin{itemize}
     \item \textbf{Conexión residual (\textit{skip connection}):} la entrada
     de cada sub-capa se suma a su salida antes de la normalización:
-    $\text{salida} = \text{sub-capa}(\bm{x}) + \bm{x}$. Esto permite que
-    los gradientes fluyan directamente hacia las capas anteriores durante
-    el entrenamiento, resolviendo el problema del gradiente desvanecido
-    que afectaba a las RNNs.
+    $\text{salida} = \text{sub-capa}(\bm{x}) + \bm{x}$. Esto ofrece un
+    camino directo para que los gradientes lleguen a las capas anteriores,
+    lo que facilita entrenar pilas profundas de bloques.
 
     \item \textbf{Layer Normalization:} normaliza las activaciones de cada
     vector de forma independiente, estabilizando el entrenamiento y
@@ -114,11 +119,14 @@ Ambas sub-capas están envueltas en dos mecanismos de estabilización:
 
 \input{figures/fig_encoder_block}
 
-El encoder completo apila $N$ de estos bloques. Cada bloque puede
-especializarse en distintos tipos de relaciones: los primeros bloques
-tienden a capturar patrones locales y sintácticos, mientras que los
-bloques más profundos capturan relaciones semánticas de mayor
-abstracción~\cite{vaswani2017attention}.
+El encoder completo apila $N$ de estos bloques, y cada uno refina las
+representaciones que recibe del anterior. Qué relaciones captura cada nivel
+no se fija de antemano: se aprende durante el entrenamiento.
+
+En el prototipo se usa este mismo bloque con una única diferencia: la
+sub-capa de atención lleva máscara causal, de modo que cada posición solo
+ve las anteriores. Por eso en la Sección~\ref{sec:transformer_minimo} se lo
+llama bloque Transformer con máscara causal y no bloque encoder.
 
 %------------------------------------------------------------
 \subsection{El bloque decoder}

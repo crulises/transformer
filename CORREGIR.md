@@ -24,13 +24,13 @@ Etiquetas:
 - [x] [Rigor] Interpretacion del ejemplo: la fila de comio es (0.20, 0.40, 0.40), atiende a si mismo y a raton, poco a gato
 - [x] [Rigor] Parametros del prototipo: 198,272 por bloque, total ~0.41M con 65 caracteres (06:194 y 06:207 dicen 200K)
 - [x] [Rigor] 06:203 dice "exactamente la misma arquitectura que GPT-2": GPT-2 usa posiciones aprendidas, GELU y pre-LayerNorm
-- [ ] [Rigor] 05:37-41: la atencion sin posiciones es equivariante a permutaciones, no invariante
-- [ ] [Rigor] 05:102-105: las residuales no resuelven el gradiente desvanecido de las RNN
+- [x] [Rigor] 05:37-41: la atencion sin posiciones es equivariante a permutaciones, no invariante
+- [x] [Rigor] 05:102-105: las residuales no resuelven el gradiente desvanecido de las RNN
 - [ ] [Rigor] 04:171-179: escribir la mascara como QK^T/sqrt(d_k) + M y explicar que -inf da peso 0
 - [ ] [Rigor] Convencion de matrices inconsistente: q = W_Q x (04:62) contra Q W_Q (04:143) y x W_1 (05:90)
-- [ ] [Rigor] 06:164-166: la justificacion de h=4 con patrones foneticos y morfologicos es especulativa
-- [ ] [Rigor] 06:42-44: el mapeo de caracteres a indices no es aprendido
-- [ ] [Rigor] 06:61: dice "entrada al encoder" en un modelo decoder-only
+- [x] [Rigor] 06:164-166: la justificacion de h=4 con patrones foneticos y morfologicos es especulativa
+- [x] [Rigor] 06:42-44: el mapeo de caracteres a indices no es aprendido
+- [x] [Rigor] 06:61: dice "entrada al encoder" en un modelo decoder-only
 - [ ] [Rigor] Abstract y 01:30-33 describen el prototipo como implementado
 - [ ] [Rigor] Anexo: GPT-3 son 3640 petaflop-dias, unos 100 GPU-anios a 100 TFLOPS efectivos
 - [x] [Rigor] Verificar con script el ejemplo de Hopfield de 4 neuronas y la matriz de codificacion posicional
@@ -38,7 +38,7 @@ Etiquetas:
 - [x] [Estilo] Em dashes: 92 apariciones en sections/, figures/ y main.tex (02:30, 02:264, 03:60, 03:110-111, 03:119, 04:202-203, 05:177-179 y cabeceras de figuras)
 - [ ] [Estilo] Revisar que no haya emojis
 
-- [ ] [Terminologia] Cap 6 y anexo: usar "bloque Transformer con mascara causal" en lugar de "bloque encoder" y explicarlo una vez en el cap 5
+- [x] [Terminologia] Cap 6 y anexo: usar "bloque Transformer con mascara causal" en lugar de "bloque encoder" y explicarlo una vez en el cap 5
 - [ ] [Terminologia] 04:167: la auto-atencion tambien es central en el decoder
 
 - [x] [Figuras] Estilos reservados out y pos renombrados a outblk y posblk
@@ -58,13 +58,13 @@ Etiquetas:
 - [ ] [Figuras] Revisar visualmente cada figura de los caps 3 a 6 y el anexo, incluyendo si el contenido tiene sentido, es escueto o se puede simplificar
 - [x] [Figuras] Rediseñar fig_atencion_ejemplo: coordenadas absolutas y flecha de softmax suelta
 - [x] [Figuras] Repasar las figuras del cap 2
-- [ ] [Figuras] Colores sueltos (blue!12, red!10) a paleta por concepto
+- [x] [Figuras] Colores sueltos (blue!12, red!10) a paleta por concepto
 - [ ] [Figuras] Reconstruir la lista de glitches graficos
 
 - [ ] [Referencias] Citar o quitar del .bib: dosovitskiy2021vit, khan2022survey, soydaner2022attention, devlin2019bert, radford2019gpt2
 - [ ] [Referencias] Adam citado a Goodfellow (06:114): usar Kingma y Ba 2015
 - [ ] [Referencias] Layer Norm citado a Goodfellow (05:109): usar Ba et al. 2016
-- [ ] [Referencias] 05:118 atribuye a Vaswani que los bloques tempranos capturan sintaxis
+- [x] [Referencias] 05:118 atribuye a Vaswani que los bloques tempranos capturan sintaxis
 - [ ] [Referencias] 03:71 cita bengio2003 para dependencias de largo alcance
 - [ ] [Referencias] Agregar Bahdanau et al. 2015
 - [ ] [Referencias] Quitar russell2020ai del .bib si no se usa
@@ -77,17 +77,17 @@ Etiquetas:
 - [x] [Rigor] 03:112: la cita a Goodfellow no respalda que un modelo invariante a permutaciones no pueda modelar lenguaje
 - [ ] [Contenido] Cap 3: la seccion usa tokens sin definirlos, falta una referencia a la seccion de tokenizacion
 - [ ] [Contenido] Cap 3: fusionar analisis integrado y requerimientos, y mejorar la analogia con Hopfield en correferencia (03:139-144)
-- [ ] [Contenido] Cap 5: indicar al comienzo que el prototipo recorre solo el camino decoder-only
+- [x] [Contenido] Cap 5: indicar al comienzo que el prototipo recorre solo el camino decoder-only
 - [ ] [Contenido] Nota breve sobre tokenizacion (BPE) y por que se usa nivel caracter
 - [x] [Figuras] fig_encoder_block: la nota de FFN y la de atencion pisan el marcador xN y la barra lateral, "residual" flota sin flecha, las notas de Layer Norm tocan la caja, las flechas de suma se montan sobre las cajas
 - [x] [Figuras] fig_transformer_completo: el titulo DECODER queda tapado por "probabilidades de salida", la etiqueta xN del decoder pisa una flecha residual, "K, V del encoder" flota sin flecha propia, las residuales cruzan las cajas
 - [x] [Figuras] fig_variantes_transformer: las flechas se montan sobre los textos Encoder y Decoder, "salida" y "K,V" se superponen en Encoder-Decoder, la tabla desborda a la izquierda de los diagramas
 - [x] [Figuras] fig_pipeline_minimo: la caja de Entrenamiento tapa la caja "?" y su flecha, el ejemplo "hola" no usa la frase ancla, dice Encoder en un modelo decoder-only
 - [ ] [Figuras] Captions de figuras muestran la clave del cite en negrita al compilarlas solas: verificar que en el documento principal salga el numero
-- [ ] [Contenido] Cap 5: el pipeline, el bloque encoder y la arquitectura completa describen el camino encoder-decoder; indicar desde el inicio que el prototipo usa solo el bloque con mascara causal
+- [x] [Contenido] Cap 5: el pipeline, el bloque encoder y la arquitectura completa describen el camino encoder-decoder; indicar desde el inicio que el prototipo usa solo el bloque con mascara causal
 - [ ] [Contenido] Cap 5: la figura de codificacion posicional y los ejemplos de los bloques no usan la frase ancla
-- [ ] [Rigor] 05:117-121: la especializacion por profundidad (sintaxis en bloques tempranos) no esta respaldada por Vaswani
+- [x] [Rigor] 05:117-121: la especializacion por profundidad (sintaxis en bloques tempranos) no esta respaldada por Vaswani
 - [ ] [Rigor] 06:25-30: el vocabulario con el Quijote es de unos 90 caracteres y el calculo de 0.41M usa 65 (Tiny Shakespeare): recalcular al fijar el corpus
-- [ ] [Rigor] 06:209-211: la cita de Vaswani no respalda la escala hasta 175B de GPT-3
+- [x] [Rigor] 06:209-211: la cita de Vaswani no respalda la escala hasta 175B de GPT-3
 - [ ] [Rigor] 06:172-173: T=64 no alcanza para la frase ancla completa (unos 100 caracteres): decidir si se acorta la frase o se sube T
-- [ ] [Contenido] Cap 6: usar la frase ancla como ejemplo de la entrada y del pipeline en lugar de "hola"
+- [x] [Contenido] Cap 6: usar la frase ancla como ejemplo de la entrada y del pipeline en lugar de "hola"
