@@ -23,3 +23,7 @@ Etiquetas: Figuras, Rigor, Contenido, Estilo, Build
 - [ ] [Cap 6] El conteo de 0.41M usa 65 caracteres y el Quijote da unos 90: recalcular al fijar el corpus
 - [ ] [Cap 5] Convencion de matrices (q = W_Q x contra x W_1) sigue sin unificar
 - [ ] [Referencias] Adam a Kingma y Ba, Layer Norm a Ba et al., y confirmar la entrada brown2020gpt3 agregada
+
+## Figuras sin uso
+
+- [ ] [Figuras] fig_embeddings, fig_modulos, fig_requisitos, fig_training_loop y fig_perceptron_ml no se incluyen en ningun capitulo: usar en el anexo (R3) o borrar

@@ -55,7 +55,7 @@ Etiquetas:
 - [x] [Figuras] fig_atencion_ejemplo: "Paso 3" se superpone con el titulo de A, flecha suelta de Z = A.V, disposicion escalonada
 - [x] [Figuras] fig_multihead: cajas de las cabezas superpuestas y con texto cortado (W_V), flechas de Z_1 y Z_4 salen de la caja Concat, texto de proyecciones sobre las flechas
 - [x] [Figuras] fig_multihead: asigna a cada cabeza un tipo de relacion (sintactica, semantica, correferencia, posicion) que no esta demostrado
-- [ ] [Figuras] Revisar visualmente cada figura de los caps 3 a 6 y el anexo, incluyendo si el contenido tiene sentido, es escueto o se puede simplificar
+- [x] [Figuras] Revisar visualmente cada figura de los caps 3 a 6 (el anexo queda para R3)
 - [x] [Figuras] Rediseñar fig_atencion_ejemplo: coordenadas absolutas y flecha de softmax suelta
 - [x] [Figuras] Repasar las figuras del cap 2
 - [x] [Figuras] Colores sueltos (blue!12, red!10) a paleta por concepto

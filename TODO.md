@@ -26,10 +26,10 @@ Etiquetas (cada una es un release que termina con PDF limpio y tag de git):
 - [x] [R1] Scripts de verificacion en verify/ y make verify
 - [x] [R1] Cero errores y warnings revisados uno por uno
 - [x] [R1] Definir la frase ancla y el corpus del hilo conductor: Quijote, aprobado
-- [ ] [R1] Rehacer con la frase ancla las figuras de los caps 3 y 4: ambiguedad, dependencias, ejemplo_contexto, atencion_intuicion, qkv, multihead (atencion_ejemplo ya rehecha con lugar, vivia, hidalgo)
+- [x] [R1] Rehacer con la frase ancla las figuras de los caps 3 y 4: ya usaban la frase ancla, se corrigieron superposiciones y se pasaron a la paleta
 - [x] [R1] Crear la figura real de codificacion posicional
 - [x] [R1] Rehacer las figuras de los caps 5 y 6: encoder_block, transformer_completo, variantes_transformer, pipeline_minimo
-- [ ] [R1] Revisar visualmente cada figura compilada sola
+- [x] [R1] Revisar visualmente cada figura compilada sola
 - [x] [R1] Formalizar la paleta con \colorlet en el preambulo
 - [x] [R1] Portada: universidad, docente y fecha fija Diciembre 2026
 - [ ] [R1] Tag r1

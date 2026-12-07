@@ -32,18 +32,18 @@
     {Ventana de $\pm 2$ tokens: sigue ambigua, ninguna palabra la resuelve.};
 
 % Paso 3: oracion completa
-\node[stp] at (-0.9, -4.6) {Paso 3};
+\node[stp] at (-0.9, -5.0) {Paso 3};
 \foreach \p/\t in {0/En, 1/un, 3/de, 4/la, 6/de, 7/cuyo}{
-  \node[word] at (\col{\p}, -4.6) {\t};}
-\node[ctx]   (lug) at (\col{2}, -4.6) {lugar};
-\node[focus] (man) at (\col{5}, -4.6) {Mancha};
-\node[font=\small, gray] at (\col{8.1}, -4.6) {$\cdots$};
+  \node[word] at (\col{\p}, -5.0) {\t};}
+\node[ctx]   (lug) at (\col{2}, -5.0) {lugar};
+\node[focus] (man) at (\col{5}, -5.0) {Mancha};
+\node[font=\small, gray] at (\col{8.1}, -5.0) {$\cdots$};
 \draw[-{Stealth}, salT, thick] (lug.north) to[bend left=45] (man.north);
-\node[note] at (-1.6, -5.35)
+\node[note] at (-1.6, -5.75)
     {Con la oraci\'on completa, \textit{lugar} indica que \textit{Mancha} es una regi\'on.};
 
 \node[draw=atnF, fill=atnF, rounded corners, font=\footnotesize,
-      inner sep=6pt, align=center] at (5.2, -6.5)
+      inner sep=6pt, align=center] at (5.2, -7.0)
     {El significado correcto requiere acceso a \textbf{toda} la oraci\'on,\\
      no solo a una ventana local.};
 \end{tikzpicture}
