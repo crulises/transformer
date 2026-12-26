@@ -32,6 +32,10 @@ demás tokens:
     \qquad \text{con} \quad \alpha_{ij} \geq 0, \quad \sum_j \alpha_{ij} = 1
 \end{equation}
 
+\noindent El resultado $\bm{z}_i$ se llama \textit{vector de contexto}: es el
+token $i$ enriquecido con la información de los tokens que le resultaron
+relevantes. Las próximas subsecciones muestran de dónde salen los pesos.
+
 \input{figures/fig_atencion_intuicion}
 
 Tres propiedades de este mecanismo lo distinguen radicalmente de los modelos
@@ -75,6 +79,11 @@ aprendidas. La relevancia entre los tokens $i$ y $j$ se mide mediante el
 producto escalar $\bm{q}_i \cdot \bm{k}_j^\top$.
 
 \input{figures/fig_qkv}
+
+La Figura~\ref{fig:qkv} muestra el recorrido completo de una sola atención.
+Cada token pasa por tres matrices distintas, que son las mismas para todos
+los tokens y cuyos valores se aprenden durante el entrenamiento. La salida
+$\bm{z}_i$ es el vector de contexto del token.
 
 %------------------------------------------------------------
 \subsection{Atención de producto escalar escalado}
@@ -123,6 +132,35 @@ documento, \textit{lugar}, \textit{vivía} y \textit{hidalgo}
 numéricos son ilustrativos y están elegidos para producir un resultado
 interpretable.
 
+Antes de comparar, cada token debe convertirse en sus tres vectores. Para
+poder seguir las cuentas a mano, supóngase que las representaciones de
+entrada tienen tres componentes:
+$\bm{x}_{\text{lugar}} = (1,0,1)$, $\bm{x}_{\text{vivía}} = (1,1,1)$ y
+$\bm{x}_{\text{hidalgo}} = (0,0,1)$, y que las matrices aprendidas son:
+
+\begin{equation*}
+    W_Q = \begin{pmatrix} 1 & 0 & 0 \\ -1 & 1 & 1 \end{pmatrix}
+    \quad
+    W_K = \begin{pmatrix} 1 & -1 & 0 \\ -1 & 0 & 1 \end{pmatrix}
+    \quad
+    W_V = \begin{pmatrix} 1 & -0.5 & 0 \\ -1 & 0.5 & 1 \end{pmatrix}
+\end{equation*}
+
+\noindent Cada vector se obtiene multiplicando la matriz por la entrada. Para
+\textit{vivía}:
+
+\begin{equation*}
+    \bm{q}_{\text{vivía}} = W_Q\, \bm{x}_{\text{vivía}} =
+    \begin{pmatrix} 1{\cdot}1 + 0{\cdot}1 + 0{\cdot}1 \\
+                    -1{\cdot}1 + 1{\cdot}1 + 1{\cdot}1 \end{pmatrix}
+    = \begin{pmatrix} 1 \\ 1 \end{pmatrix}
+\end{equation*}
+
+\noindent De la misma forma, $\bm{k}_{\text{vivía}} = (0,0)$ y
+$\bm{v}_{\text{vivía}} = (0.5,\, 0.5)$. Repitiendo la cuenta para los tres
+tokens y escribiendo cada resultado como una fila se obtienen las matrices
+$Q$, $K$ y $V$ del Paso 1 de la Figura~\ref{fig:atencion_ejemplo}.
+
 \input{figures/fig_atencion_ejemplo}
 
 La fila $i$ de la salida $Z$ contiene la representación contextualizada
@@ -167,6 +205,15 @@ subespacio de dimensión reducida: $d_k = d_v = d_{\text{model}} / h$. En el
 prototipo, $h = 4$ y $d_k = 128/4 = 32$, de modo que al concatenar las cuatro
 salidas se recupera la dimensión $d_{\text{model}} = 128$. Qué relación
 aprende cada cabeza no se impone: surge del entrenamiento.
+
+Lo que muestra la Figura~\ref{fig:qkv} es el funcionamiento de \emph{una}
+cabeza. La atención multi-cabeza repite ese mecanismo $h$ veces, cada vez con
+otras matrices $W_Q$, $W_K$ y $W_V$. La matriz $W^O$ es una matriz de pesos
+más, también aprendida ($W$ por \textit{weights}, pesos, y $O$ por
+\textit{output}, salida): combina los resultados de las cuatro cabezas en un
+solo vector de dimensión $d_{\text{model}}$. No debe confundirse con la
+proyección $W_{\text{sal}}$ del final del modelo, que convierte ese vector en
+una puntuación por cada carácter del vocabulario.
 
 \input{figures/fig_multihead}
 

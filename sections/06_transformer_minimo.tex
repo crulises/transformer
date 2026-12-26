@@ -46,11 +46,12 @@ Este índice se convierte en un
 vector denso mediante la capa de embeddings:
 
 \begin{equation}
-    \bm{e}_t = E[v_t] \quad \in \mathbb{R}^{d_{\text{model}}}
+    \bm{e}_t = E[:, v_t] \quad \in \mathbb{R}^{d_{\text{model}}}
 \end{equation}
 
-\noindent donde $E \in \mathbb{R}^{|\mathcal{V}| \times d_{\text{model}}}$
-es la matriz de embeddings aprendida. A continuación se suma la
+\noindent donde $E \in \mathbb{R}^{d_{\text{model}} \times |\mathcal{V}|}$
+es la matriz de embeddings aprendida y $E[:, v_t]$ es su columna $v_t$
+(Sección~\ref{subsec:embeddings}). A continuación se suma la
 codificación posicional sinusoidal descrita en la
 Sección~\ref{subsec:positional_encoding}:
 
@@ -76,7 +77,7 @@ Formalmente, el modelo está compuesto por:
 
 \begin{enumerate}
     \item \textbf{Capa de embedding:}
-    $E \in \mathbb{R}^{|\mathcal{V}| \times d_{\text{model}}}$
+    $E \in \mathbb{R}^{d_{\text{model}} \times |\mathcal{V}|}$
 
     \item \textbf{Codificación posicional sinusoidal:}
     fija, no aprendida, sumada a los embeddings.
@@ -90,7 +91,7 @@ Formalmente, el modelo está compuesto por:
     \end{itemize}
 
     \item \textbf{Proyección lineal de salida:}
-    $W_o \in \mathbb{R}^{d_{\text{model}} \times |\mathcal{V}|}$,
+    $W_{\text{sal}} \in \mathbb{R}^{|\mathcal{V}| \times d_{\text{model}}}$,
     que mapea la representación final al espacio del vocabulario.
 
     \item \textbf{Softmax:} produce la distribución de probabilidad

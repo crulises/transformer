@@ -25,7 +25,7 @@
 \node[lbl] at (3.2, -0.75) {un id por car\'acter};
 
 \node[emb] (emb) at (6.4, 0) {Embedding\\{\tiny $5 \times 128$}};
-\node[lbl] at (6.4, -0.75) {$\bm{e}_t = E[v_t]$};
+\node[lbl] at (6.4, -0.75) {$\bm{e}_t = E[:, v_t]$};
 
 \node[posblk] (pe) at (9.6, 0) {Posici\'on\\{\tiny seno y coseno}};
 \node[lbl] at (9.6, 0.75) {$\bm{x}'_t = \bm{e}_t + PE_t$};

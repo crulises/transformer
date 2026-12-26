@@ -93,12 +93,12 @@ Etiquetas (cada una es un release que termina con PDF limpio y tag de git):
 - [ ] [R2] Fig 9: explicar que cada circulo es una neurona, como se elige la BMU y que es cada termino de la ecuacion, con x como vector
 - [ ] [R2] Fig 10: explicar que la izquierda son los datos de entrada, como se arma y colorea el mapa, y la relacion con la grilla de la Fig 9
 - [ ] [R2] Fig 11: explicar como se aprende la matriz de embeddings
-- [ ] [R2] Fig 11: unificar la forma de E entre el cap 2 y el cap 6
-- [ ] [R2] Fig 15: decir en el pie que los pesos son ilustrativos y como se calculan
-- [ ] [R2] Fig 16: mostrar el paso de x a q, k y v con numeros
-- [ ] [R2] Fig 16: dar un nombre coloquial a z
-- [ ] [R2] Fig 17: decir que la Fig 16 es el mecanismo de una sola cabeza
-- [ ] [R2] Fig 17: explicar W^O y distinguirla de la W_o de salida del cap 6
+- [x] [R2] Fig 11: unificar la forma de E entre el cap 2 y el cap 6
+- [x] [R2] Fig 15: decir en el pie que los pesos son ilustrativos y como se calculan
+- [x] [R2] Fig 16: mostrar el paso de x a q, k y v con numeros
+- [x] [R2] Fig 16: dar un nombre coloquial a z
+- [x] [R2] Fig 17: decir que la Fig 16 es el mecanismo de una sola cabeza
+- [x] [R2] Fig 17: explicar W^O y distinguirla de la W_o de salida del cap 6
 - [ ] [R4] Fig 7: ejemplo practico que dibuje el paisaje de energia de Hopfield
 - [ ] [R5] Fig 8: ejemplo de Hopfield con mas neuronas y patrones mas complejos
 - [ ] [R5] Fig 3: evaluar una demo encoder-decoder con una tarea sintetica

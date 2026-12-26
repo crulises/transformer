@@ -1,9 +1,21 @@
 """Ejemplo numerico de atencion del cap 4 (3 tokens de la frase ancla: lugar, vivia, hidalgo; d_k = d_v = 2)."""
 import math
 
-Q = [[1, 0], [1, 1], [0, 1]]
-K = [[1, 0], [0, 0], [0, 1]]
-V = [[1, 0], [0.5, 0.5], [0, 1]]
+# Paso 0: q = W_Q x, k = W_K x, v = W_V x
+X = [[1, 0, 1], [1, 1, 1], [0, 0, 1]]
+W_Q = [[1, 0, 0], [-1, 1, 1]]
+W_K = [[1, -1, 0], [-1, 0, 1]]
+W_V = [[1, -0.5, 0], [-1, 0.5, 1]]
+
+
+def proyectar(W):
+    return [[sum(w * x for w, x in zip(fila, xi)) for fila in W] for xi in X]
+
+
+Q, K, V = proyectar(W_Q), proyectar(W_K), proyectar(W_V)
+assert Q == [[1, 0], [1, 1], [0, 1]]
+assert K == [[1, 0], [0, 0], [0, 1]]
+assert V == [[1, 0], [0.5, 0.5], [0, 1]]
 tokens = ["lugar", "vivia", "hidalgo"]
 dk = 2
 
