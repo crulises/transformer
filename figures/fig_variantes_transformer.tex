@@ -17,17 +17,17 @@
     flow/.style={-{Stealth}, thick}
 ]
 
-% Columnas: centros en x = 2.0, 5.9, 9.8
+% Columnas: centros en x = 2.0, 5.9, 10.1
 % Titulos
 \node[hdr, atnT]        at (2.0, 10.5) {Encoder-only};
 \node[hdr, salT] at (5.9, 10.5) {Encoder-Decoder};
-\node[hdr, salT] at (9.8, 10.5) {Decoder-only};
+\node[hdr, salT] at (10.1, 10.5) {Decoder-only};
 \node[io] at (2.0, 10.0) {(ej.: BERT)};
 \node[io] at (5.9, 10.0) {(ej.: T5, BART)};
-\node[io] at (9.8, 10.0) {(ej.: GPT, LLaMA)};
+\node[io] at (10.1, 10.0) {(ej.: GPT, LLaMA)};
 
 % Encoder-only
-\node[io] at (2.0, 9.3) {representaci\'on contextual};
+\node[io] at (2.0, 9.3) {salida contextual};
 \node[eb, minimum width=2.4cm] (e1) at (2.0, 8.2) {Encoder\\$\times N$};
 \node[io] at (2.0, 7.2) {entrada};
 \draw[flow, atnL] (2.0, 7.4) -- (e1.south);
@@ -44,11 +44,15 @@
 \draw[flow, salT] (d2.north) -- (7.2, 9.1);
 
 % Decoder-only
-\node[io] at (9.8, 9.3) {siguiente token};
-\node[db, minimum width=2.4cm] (d3) at (9.8, 8.2) {Decoder\\(causal) $\times N$};
-\node[io] at (9.8, 7.2) {contexto previo};
-\draw[flow, salT] (9.8, 7.4) -- (d3.south);
-\draw[flow, salT] (d3.north) -- (9.8, 9.1);
+\node[io] at (10.1, 9.3) {siguiente token};
+\node[db, minimum width=2.4cm] (d3) at (10.1, 8.2) {Decoder\\(causal) $\times N$};
+\node[io] at (10.1, 7.2) {contexto previo};
+\draw[flow, salT] (10.1, 7.4) -- (d3.south);
+\draw[flow, salT] (d3.north) -- (10.1, 9.1);
+
+% Divisiones entre las tres variantes
+\draw[neuL, thick] (3.6, 3.05) -- (3.6, 10.7);
+\draw[neuL, thick] (8.25, 3.05) -- (8.25, 10.7);
 
 % Tabla comparativa
 \draw[neuL, thick] (-1.5, 6.5) -- (11.8, 6.5);
@@ -60,7 +64,7 @@
     \node[rowl] at (-0.2, \y) {\lbl};
     \node[cell] at (2.0, \y) {\a};
     \node[cell] at (5.9, \y) {\b};
-    \node[cell] at (9.8, \y) {\c};
+    \node[cell] at (10.1, \y) {\c};
     \draw[neuF] (-1.5, \y-0.55) -- (11.8, \y-0.55);
 }
 \end{tikzpicture}

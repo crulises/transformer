@@ -107,6 +107,7 @@ El modelo se entrena minimizando la entropía cruzada entre la
 distribución predicha $\hat{P}(c_{t+1})$ y el carácter real $c_{t+1}$:
 
 \begin{equation}
+    \label{eq:entropia_cruzada}
     \mathcal{L} = -\frac{1}{T} \sum_{t=1}^{T}
     \log \hat{P}(c_{t+1} \mid c_1, \ldots, c_t)
 \end{equation}

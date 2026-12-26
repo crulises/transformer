@@ -70,8 +70,24 @@ parámetros mediante descenso del gradiente. La regla de actualización es:
     w \leftarrow w - \eta \, \frac{\partial \mathcal{L}}{\partial w}
 \end{equation}
 
-\noindent donde $\eta > 0$ es la \textit{tasa de aprendizaje}. Intuitivamente,
-cada actualización mueve los parámetros en la dirección que reduce la pérdida.
+\noindent donde $\eta > 0$ es la \textit{tasa de aprendizaje}.
+
+La función de pérdida $\mathcal{L}$ es un número que mide cuánto se equivoca
+la red: cuanto más chico, mejores son sus predicciones. Por eso entrenar
+consiste en buscar los parámetros que la llevan a un mínimo. Cada problema
+elige su propia pérdida; el prototipo de este trabajo usa la entropía cruzada
+(Ecuación~\ref{eq:entropia_cruzada}).
+
+La flecha $\leftarrow$ indica asignación: el valor de la derecha se calcula
+con el $w$ actual y pasa a ser el nuevo $w$. La derivada
+$\partial \mathcal{L} / \partial w$ indica cuánto y en qué sentido cambia la
+pérdida al variar ese parámetro. Al reunir las derivadas de todos los
+parámetros se obtiene el \textit{gradiente}, $\nabla \mathcal{L}$, de modo que
+la misma regla para todos a la vez se escribe
+$\bm{w} \leftarrow \bm{w} - \eta \, \nabla \mathcal{L}(\bm{w})$. El gradiente
+apunta hacia donde la pérdida crece más rápido, y el signo menos hace avanzar
+en sentido contrario.
+
 Si $\eta$ es demasiado grande el proceso puede divergir u oscilar; si es
 demasiado pequeño, la convergencia es lenta o puede quedar atrapada en
 mínimos locales subóptimos.
@@ -133,6 +149,10 @@ La regla de actualización de cada neurona es:
 \begin{equation}
     s_i \leftarrow \text{sgn}\!\left(\sum_{j} w_{ij} \, s_j\right)
 \end{equation}
+
+\noindent donde $\text{sgn}$ es la función signo: devuelve $+1$ si su
+argumento es positivo y $-1$ si es negativo. Si el argumento vale exactamente
+cero, la neurona conserva su estado.
 
 La red converge cuando ninguna actualización reduce la energía, es decir,
 cuando alcanza un mínimo local. Estos mínimos corresponden a los patrones
