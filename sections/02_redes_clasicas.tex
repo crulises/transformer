@@ -195,6 +195,13 @@ una grilla discreta de baja dimensión (usualmente 2D), preservando la topologí
 del espacio original. Cada neurona de la grilla tiene asociado un vector de
 pesos $\bm{w}_i \in \mathbb{R}^d$ del mismo tamaño que los datos de entrada.
 
+Cada dato de entrada $\bm{x}$ es entonces un vector de $d$ números que lo
+describen. De un animal, por ejemplo, podrían ser su peso, su cantidad de
+patas y su velocidad. La grilla no calcula una salida a partir de $\bm{x}$ como
+una red de capas: cada neurona guarda en $\bm{w}_i$ un prototipo, y lo que se
+observa es cuál de ellos se parece más al dato. El tamaño de la grilla lo elige
+quien diseña el modelo.
+
 \subsubsection*{Proceso de entrenamiento}
 
 En cada iteración se presenta una muestra $\bm{x}$ y se identifican:
@@ -215,10 +222,54 @@ En cada iteración se presenta una muestra $\bm{x}$ y se identifican:
     grilla entre la BMU $c$ y la neurona $i$.
 \end{enumerate}
 
+En la ecuación, $\bm{w}_i(t)$ son los pesos de la neurona $i$ antes de la
+iteración $t$ y $\bm{w}_i(t{+}1)$ los pesos después. La resta
+$\bm{x}(t) - \bm{w}_i(t)$ es el vector que apunta desde el prototipo hacia el
+dato, y $\alpha(t)\,h_{ci}(t)$, un número entre 0 y 1, dice qué fracción de ese
+camino se recorre. La vecindad gaussiana es
+
+\begin{equation*}
+    h_{ci}(t) = \exp\!\left(-\frac{\|\bm{r}_c - \bm{r}_i\|^2}{2\,\sigma(t)^2}\right)
+\end{equation*}
+
+\noindent donde $\bm{r}_c$ y $\bm{r}_i$ son las posiciones de las dos neuronas
+\emph{en la grilla} y $\sigma(t)$ el ancho de la vecindad. La BMU recibe
+$h_{cc}=1$ y las neuronas lejanas casi cero. Tanto $\alpha(t)$ como
+$\sigma(t)$ disminuyen con el entrenamiento: primero se ordena el mapa a
+grandes rasgos y después se ajustan los detalles.
+
+Un ejemplo reducido, con $d=2$ y tres neuronas. Se presenta
+$\bm{x} = (1,\,0)$:
+
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+\textbf{Neurona} & \textbf{Pesos} & \textbf{Distancia a $\bm{x}$} & \textbf{Pesos nuevos} \\
+\midrule
+1 (BMU)    & $(0.9,\; 0.2)$ & $0.22$ & $(0.95,\; 0.10)$ \\
+2 (vecina) & $(0.5,\; 0.5)$ & $0.71$ & $(0.625,\; 0.375)$ \\
+3 (lejana) & $(0.2,\; 0.8)$ & $1.13$ & $(0.2,\; 0.8)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent La neurona 1 es la ganadora porque su distancia es la menor. Con
+$\alpha = 0.5$, recorre la mitad del camino hacia $\bm{x}$ ($h=1$); la vecina,
+la cuarta parte ($h=0.5$), y la lejana no se mueve ($h \approx 0$).
+
 Tras muchas iteraciones, neuronas contiguas en la grilla responden a entradas
 similares: la topología del espacio de entrada queda reflejada en la grilla 2D.
 
 \input{figures/fig_som_proceso}
+
+La Figura~\ref{fig:som_resultado} muestra cómo se lee un mapa ya entrenado.
+Los puntos de la izquierda son los datos de entrada, no una salida de la red.
+A la derecha, cada celda es una neurona de una grilla de $4 \times 4$. Para
+colorearla se presenta cada dato, se busca su BMU y se anota en esa celda la
+categoría del dato. Las categorías no intervienen en el entrenamiento, que es
+no supervisado: solo se usan al final para interpretar el resultado. Las
+celdas que ganan datos de más de una categoría, o que quedan entre dos
+regiones, aparecen como zona mixta.
 
 \input{figures/fig_som_resultado}
 

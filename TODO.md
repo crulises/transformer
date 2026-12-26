@@ -90,8 +90,8 @@ Etiquetas (cada una es un release que termina con PDF limpio y tag de git):
 - [x] [R2] Fig 6: explicar la notacion de asignacion con flecha a la izquierda
 - [x] [R2] Fig 6: explicar por que se busca un minimo
 - [x] [R2] Fig 8: definir la funcion sgn
-- [ ] [R2] Fig 9: explicar que cada circulo es una neurona, como se elige la BMU y que es cada termino de la ecuacion, con x como vector
-- [ ] [R2] Fig 10: explicar que la izquierda son los datos de entrada, como se arma y colorea el mapa, y la relacion con la grilla de la Fig 9
+- [x] [R2] Fig 9: explicar que cada circulo es una neurona, como se elige la BMU y que es cada termino de la ecuacion, con x como vector
+- [x] [R2] Fig 10: explicar que la izquierda son los datos de entrada, como se arma y colorea el mapa, y la relacion con la grilla de la Fig 9
 - [ ] [R2] Fig 11: explicar como se aprende la matriz de embeddings
 - [x] [R2] Fig 11: unificar la forma de E entre el cap 2 y el cap 6
 - [x] [R2] Fig 15: decir en el pie que los pesos son ilustrativos y como se calculan

@@ -1,4 +1,4 @@
-"""Ejemplos numericos de softmax (cap 4), codificacion posicional (cap 5) y capa de salida (cap 6)."""
+"""Ejemplos numericos de softmax (cap 4), codificacion posicional (cap 5) capa de salida (cap 6) y SOM (cap 2)."""
 import math
 
 
@@ -27,4 +27,11 @@ h = [2, 1]
 puntuaciones = [sum(w * x for w, x in zip(fila, h)) for fila in W]
 assert puntuaciones == [2, 1, 0]
 assert cerca(softmax(puntuaciones), [0.67, 0.24, 0.09])
-print("OK: softmax, posicion y salida")
+# cap 2: una iteracion de SOM
+x = (1, 0)
+pesos = [(0.9, 0.2), (0.5, 0.5), (0.2, 0.8)]
+assert cerca([math.dist(x, w) for w in pesos], [0.22, 0.71, 1.13])
+nuevos = [[wi + 0.5 * h * (xi - wi) for wi, xi in zip(w, x)] for w, h in zip(pesos, (1, 0.5, 0))]
+for n, esperado in zip(nuevos, [(0.95, 0.10), (0.625, 0.375), (0.2, 0.8)]):
+    assert all(abs(a - b) < 1e-9 for a, b in zip(n, esperado))
+print("OK: softmax, posicion, salida y SOM")
