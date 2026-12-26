@@ -98,6 +98,31 @@ Formalmente, el modelo está compuesto por:
     $\hat{P} \in \Delta^{|\mathcal{V}|-1}$ sobre el siguiente carácter.
 \end{enumerate}
 
+\subsubsection*{De la representación a un carácter}
+
+Después de los $N$ bloques, cada posición tiene un vector $\bm{h}_t$ de
+$d_{\text{model}}$ números. Ese vector resume el contexto, pero todavía no dice
+qué carácter viene. La proyección lineal (\textit{Linear} en la figura) lo
+traduce: multiplica $\bm{h}_t$ por la matriz aprendida $W_{\text{sal}}$, que
+tiene una fila por cada carácter del vocabulario, y produce una puntuación por
+carácter. Softmax (Ecuación~\ref{eq:softmax}) convierte esas puntuaciones en
+probabilidades.
+
+En un ejemplo reducido, con $d_{\text{model}}=2$ y un vocabulario de tres
+caracteres (\textit{g}, \textit{a}, \textit{o}):
+
+\begin{equation*}
+    W_{\text{sal}}\, \bm{h}_t =
+    \begin{pmatrix} 1 & 0 \\ 0 & 1 \\ 1 & -2 \end{pmatrix}
+    \begin{pmatrix} 2 \\ 1 \end{pmatrix}
+    = \begin{pmatrix} 2 \\ 1 \\ 0 \end{pmatrix}
+    \;\xrightarrow{\;\text{softmax}\;}\;
+    \begin{pmatrix} 0.67 \\ 0.24 \\ 0.09 \end{pmatrix}
+\end{equation*}
+
+\noindent El modelo le asigna a \textit{g} la mayor probabilidad como carácter
+siguiente. Los valores son ilustrativos.
+
 \input{figures/fig_pipeline_minimo}
 
 %------------------------------------------------------------

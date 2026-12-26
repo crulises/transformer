@@ -75,10 +75,10 @@ Etiquetas (cada una es un release que termina con PDF limpio y tag de git):
 
 ## Revision de figuras: comentarios del autor
 
-- [ ] [R2] Fig 1: explicar la codificacion posicional en palabras, aclarando que marca el orden y no mide similitud
+- [x] [R2] Fig 1: explicar la codificacion posicional en palabras, aclarando que marca el orden y no mide similitud
 - [ ] [R2] Fig 1: explicar que es un bloque antes de usar el termino en el pipeline
-- [ ] [R2] Fig 1: explicar la capa Linear de salida, de 128 valores a una puntuacion por caracter
-- [ ] [R2] Fig 1: explicar softmax con formula y ejemplo numerico
+- [x] [R2] Fig 1: explicar la capa Linear de salida, de 128 valores a una puntuacion por caracter
+- [x] [R2] Fig 1: explicar softmax con formula y ejemplo numerico
 - [ ] [R2] Fig 2: aclarar que el bloque no fija la cantidad de tokens, eso lo da la longitud de contexto
 - [ ] [R2] Fig 2: agregar la evolucion de los modelos posteriores y sus longitudes de contexto, con fuentes
 - [ ] [R2] Fig 3: ampliar el concepto de representacion contextualizada con un ejemplo

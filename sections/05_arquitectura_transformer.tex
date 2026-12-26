@@ -48,7 +48,11 @@ del lenguaje: el orden importa.
 
 La solución propuesta por Vaswani et al.~\cite{vaswani2017attention} es
 sumar a cada embedding un vector de \textit{codificación posicional} $PE_t$
-que depende únicamente de la posición $t$ del token en la secuencia:
+que depende únicamente de la posición $t$ del token en la secuencia. El
+embedding dice \emph{qué} token es y $PE_t$ dice \emph{dónde} está. En la frase
+ancla, \textit{de} aparece más de una vez: el embedding es el mismo en cada
+aparición, pero al sumarle la posición resultan vectores distintos. $PE_t$ no
+mide la similitud entre palabras; solo marca el lugar que ocupan.
 
 \begin{equation}
     \bm{x}'_t = \bm{e}_t + PE_t
@@ -67,6 +71,17 @@ dimensión. Las dimensiones bajas oscilan con frecuencia alta (capturan
 relaciones locales) y las altas con frecuencia baja (capturan relaciones
 globales), de forma análoga a cómo un sistema numérico posicional codifica
 valores de distinta magnitud en cada dígito.
+
+Con $d_{\text{model}}=4$ y contando las posiciones desde cero, los dos
+primeros vectores son:
+
+\begin{align*}
+    PE_0 &= (0,\; 1,\; 0,\; 1) \\
+    PE_1 &= (0.84,\; 0.54,\; 0.01,\; 1.00)
+\end{align*}
+
+\noindent Las dos primeras componentes ya cambiaron mucho de una posición a la
+siguiente, y las dos últimas casi nada.
 
 Esta codificación tiene tres propiedades convenientes: es determinista
 (no requiere aprendizaje adicional), generaliza a secuencias más largas

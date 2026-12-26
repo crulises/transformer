@@ -121,6 +121,31 @@ Cada componente cumple un rol preciso:
     la secuencia ponderada por relevancia.
 \end{itemize}
 
+\subsubsection*{La función softmax}
+\label{subsubsec:softmax}
+
+Los scores son números cualesquiera: pueden ser grandes, chicos o negativos.
+Para usarlos como pesos hace falta convertirlos en valores positivos que sumen
+1, y eso es lo que hace \textit{softmax}. Toma una lista completa de números,
+aplica la exponencial a cada uno (con lo que todos quedan positivos) y divide
+cada resultado por la suma:
+
+\begin{equation}
+    \text{softmax}(\bm{s})_j = \frac{e^{s_j}}{\sum_{m} e^{s_m}}
+    \label{eq:softmax}
+\end{equation}
+
+Por ejemplo, los scores de \textit{vivía} frente a \textit{lugar}, ella misma
+e \textit{hidalgo} son $(0.71,\; 0,\; 0.71)$. Sus exponenciales son
+$(2.03,\; 1,\; 2.03)$, que suman $5.06$. Al dividir se obtienen los pesos
+$(0.40,\; 0.20,\; 0.40)$. El orden se conserva: el score más alto recibe el
+peso más alto, y ninguno queda en cero.
+
+A diferencia de una función de activación como ReLU, que transforma cada
+número por separado, softmax mira todos los números a la vez: si uno sube, los
+pesos de los demás bajan. Reaparece al final del modelo para convertir
+puntuaciones en probabilidades (Sección~\ref{subsec:arq_modelo}).
+
 %------------------------------------------------------------
 \subsection{Ejemplo numérico paso a paso}
 \label{subsec:atencion_ejemplo}
