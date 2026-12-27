@@ -34,4 +34,10 @@ assert cerca([math.dist(x, w) for w in pesos], [0.22, 0.71, 1.13])
 nuevos = [[wi + 0.5 * h * (xi - wi) for wi, xi in zip(w, x)] for w, h in zip(pesos, (1, 0.5, 0))]
 for n, esperado in zip(nuevos, [(0.95, 0.10), (0.625, 0.375), (0.2, 0.8)]):
     assert all(abs(a - b) < 1e-9 for a, b in zip(n, esperado))
-print("OK: softmax, posicion, salida y SOM")
+# cap 2: actualizacion de un embedding
+assert cerca([e - 0.5 * g for e, g in zip((0.5, 0.5), (0.2, -0.4))], [0.4, 0.7])
+
+# cap 5: representacion contextualizada de "Mancha"
+mezcla = lambda v: [0.6 * 0.5 + 0.4 * x for x in v]
+assert cerca(mezcla((1, 0)), [0.7, 0.3]) and cerca(mezcla((0, 1)), [0.3, 0.7])
+print("OK: softmax, posicion, salida, SOM, embedding y contexto")

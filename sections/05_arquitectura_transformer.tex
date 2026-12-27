@@ -35,6 +35,15 @@ tokens de entrada, el Transformer realiza los siguientes pasos en orden:
     de probabilidad sobre el vocabulario para el siguiente token.
 \end{enumerate}
 
+La palabra \textit{bloque} nombra la pieza que se repite. Un bloque tiene dos
+etapas: en la primera, la atención, los tokens intercambian información entre
+sí; en la segunda, una red feed-forward procesa cada token por separado.
+Entra una lista de vectores y sale otra del mismo tamaño, por lo que la salida
+de un bloque puede ser la entrada del siguiente. Apilar $N$ bloques es repetir
+ese par de etapas $N$ veces, cada una con sus propios pesos. La máscara que
+impide mirar hacia adelante es un detalle de la etapa de atención, no lo que
+define al bloque.
+
 %------------------------------------------------------------
 \subsection{Codificación posicional}
 \label{subsec:positional_encoding}
@@ -131,6 +140,28 @@ Ambas sub-capas están envueltas en dos mecanismos de estabilización:
     vector de forma independiente, estabilizando el entrenamiento y
     acelerando la convergencia~\cite{goodfellow2016deeplearning}.
 \end{itemize}
+
+Una \textit{representación contextualizada} es el vector de un token después
+de haber incorporado información de su entorno. El embedding de
+\textit{Mancha} es el mismo en la frase ancla y en \textit{``Una mancha de
+vino''}; la salida de la atención, en cambio, no lo es. Supóngase que ese
+embedding es $(0.5,\, 0.5)$, donde la primera componente se asocia con lugares
+y la segunda con marcas, y que la atención reparte un 60\,\% del peso en la
+propia palabra y un 40\,\% en la que la aclara:
+
+\begin{align*}
+    \bm{z}_{\text{frase ancla}} &= 0.6\,(0.5,\, 0.5) + 0.4\,(1,\, 0) = (0.7,\, 0.3)
+    && \text{con \textit{lugar}} \\
+    \bm{z}_{\text{vino}} &= 0.6\,(0.5,\, 0.5) + 0.4\,(0,\, 1) = (0.3,\, 0.7)
+    && \text{con \textit{vino}}
+\end{align*}
+
+\noindent La misma palabra termina con dos vectores distintos, uno inclinado
+hacia el lugar y otro hacia la marca. Los valores son ilustrativos y las
+componentes de un modelo real no tienen un significado tan claro. El ejemplo
+supone además que la atención ve la oración completa, como en el encoder: con
+máscara causal, \textit{mancha} no podría ver a \textit{vino}, que aparece
+después.
 
 \input{figures/fig_encoder_block}
 

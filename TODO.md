@@ -76,12 +76,12 @@ Etiquetas (cada una es un release que termina con PDF limpio y tag de git):
 ## Revision de figuras: comentarios del autor
 
 - [x] [R2] Fig 1: explicar la codificacion posicional en palabras, aclarando que marca el orden y no mide similitud
-- [ ] [R2] Fig 1: explicar que es un bloque antes de usar el termino en el pipeline
+- [x] [R2] Fig 1: explicar que es un bloque antes de usar el termino en el pipeline
 - [x] [R2] Fig 1: explicar la capa Linear de salida, de 128 valores a una puntuacion por caracter
 - [x] [R2] Fig 1: explicar softmax con formula y ejemplo numerico
 - [ ] [R2] Fig 2: aclarar que el bloque no fija la cantidad de tokens, eso lo da la longitud de contexto
 - [ ] [R2] Fig 2: agregar la evolucion de los modelos posteriores y sus longitudes de contexto, con fuentes
-- [ ] [R2] Fig 3: ampliar el concepto de representacion contextualizada con un ejemplo
+- [x] [R2] Fig 3: ampliar el concepto de representacion contextualizada con un ejemplo
 - [ ] [R2] Fig 3: indicar en el texto por que el prototipo no incluye encoder ni atencion cruzada
 - [x] [R2] Fig 4: agregar divisiones verticales entre las tres variantes
 - [ ] [R2] Fig 4: citar las fuentes de BERT, T5, BART, GPT y LLaMA que respaldan su clasificacion
@@ -92,7 +92,7 @@ Etiquetas (cada una es un release que termina con PDF limpio y tag de git):
 - [x] [R2] Fig 8: definir la funcion sgn
 - [x] [R2] Fig 9: explicar que cada circulo es una neurona, como se elige la BMU y que es cada termino de la ecuacion, con x como vector
 - [x] [R2] Fig 10: explicar que la izquierda son los datos de entrada, como se arma y colorea el mapa, y la relacion con la grilla de la Fig 9
-- [ ] [R2] Fig 11: explicar como se aprende la matriz de embeddings
+- [x] [R2] Fig 11: explicar como se aprende la matriz de embeddings
 - [x] [R2] Fig 11: unificar la forma de E entre el cap 2 y el cap 6
 - [x] [R2] Fig 15: decir en el pie que los pesos son ilustrativos y como se calculan
 - [x] [R2] Fig 16: mostrar el paso de x a q, k y v con numeros

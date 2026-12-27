@@ -319,6 +319,19 @@ aprendido. En este espacio, tokens semánticamente similares quedan próximos
 entre sí, y ciertas relaciones semánticas se expresan como operaciones
 vectoriales regulares.
 
+La matriz $E$ no se arma a mano. Empieza con números aleatorios y se aprende
+junto con el resto de la red, con la misma regla de descenso del gradiente de
+la Sección~\ref{subsec:mlp}: cada vez que el modelo se equivoca al predecir,
+las columnas de los tokens que participaron se corrigen un poco. Por ejemplo,
+si el vector de un token es $(0.5,\, 0.5)$, su gradiente es $(0.2,\, -0.4)$ y
+$\eta = 0.5$, el nuevo vector es $(0.4,\, 0.7)$. Los tokens que se usan en
+contextos parecidos reciben correcciones parecidas, y por eso terminan cerca.
+Nadie le indica al modelo qué significa cada componente. word2vec aprende los
+vectores en una tarea aparte, prediciendo palabras
+vecinas~\cite{mikolov2013word2vec}; un Transformer los aprende dentro de su
+propia tarea. En el prototipo, que trabaja con caracteres, la cercanía
+reflejará cómo se usan las letras y no el significado de las palabras.
+
 \input{figures/fig_proyeccion_embedding}
 
 Los embeddings constituyen el primer bloque de todo Transformer: antes de
