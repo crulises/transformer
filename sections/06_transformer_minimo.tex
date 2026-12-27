@@ -71,7 +71,10 @@ que es la base arquitectónica de los modelos generativos modernos
 (familia GPT). Se elige esta variante en lugar del encoder-decoder
 original porque la tarea es de generación autoregresiva sobre una sola
 secuencia, y un encoder-decoder requeriría dos secuencias distintas
-(entrada y objetivo).
+(entrada y objetivo). Por eso el prototipo no incluye encoder ni atención
+cruzada: predecir el siguiente carácter de un texto no tiene una entrada
+separada de la salida. Incorporarlos exigiría otra tarea, con pares de
+secuencias, como traducir o reescribir una fecha en otro formato.
 
 Formalmente, el modelo está compuesto por:
 

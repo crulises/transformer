@@ -231,6 +231,13 @@ los dos componentes, dependiendo de la tarea:
 
 \input{figures/fig_variantes_transformer}
 
+La clasificación sigue lo que describe cada artículo: BERT se define como un
+encoder bidireccional~\cite{devlin2019bert}; T5, como una implementación
+encoder-decoder~\cite{raffel2019t5}; BART, como un encoder bidireccional
+seguido de un decoder autorregresivo~\cite{lewis2019bart}; GPT-3, como un
+modelo de lenguaje autorregresivo~\cite{brown2020gpt3}; y LLaMA usa atención
+con máscara causal~\cite{touvron2023llama}.
+
 Las tres variantes comparten los mismos bloques fundamentales (embeddings,
 codificación posicional, atención multi-cabeza, FFN, conexiones residuales
 y Layer Norm) pero difieren en cómo los ensamblan y en qué dirección
@@ -266,3 +273,33 @@ Para el prototipo mínimo implementado en este trabajo (descrito en la
 Sección~\ref{sec:transformer_minimo}), se utilizan valores reducidos de
 estos hiperparámetros que permiten el entrenamiento en hardware doméstico
 sin sacrificar la comprensión de los mecanismos.
+
+\subsubsection*{Longitud de contexto y evolución de los modelos}
+
+El bloque no fija cuántos tokens puede procesar un modelo: las mismas matrices
+se aplican a secuencias de distinto largo. El límite es la \textit{longitud de
+contexto}, que se decide al diseñar y entrenar el modelo, y que está acotada
+sobre todo porque la atención compara cada token con todos los demás, con un
+costo que crece como $n^2$.
+
+Desde el artículo original, los modelos crecieron en parámetros y en contexto.
+La Tabla~\ref{tab:evolucion} muestra algunos hitos.
+
+\begin{table}[H]
+\centering
+\caption{Algunos modelos posteriores al Transformer original. Parámetros del
+modelo más grande de cada artículo; n/d indica un dato no relevado.}
+\label{tab:evolucion}
+\begin{tabularx}{\textwidth}{lXll}
+\toprule
+\textbf{Modelo} & \textbf{Variante} & \textbf{Parámetros} & \textbf{Contexto (tokens)} \\
+\midrule
+BERT (2018)~\cite{devlin2019bert}            & Encoder-only    & 340M & n/d \\
+T5 (2019)~\cite{raffel2019t5}                & Encoder-decoder & 11B  & n/d \\
+GPT-3 (2020)~\cite{brown2020gpt3}            & Decoder-only    & 175B & 2048 \\
+LLaMA (2023)~\cite{touvron2023llama}         & Decoder-only    & 65B  & n/d \\
+Llama 3 (2024)~\cite{grattafiori2024llama3}  & Decoder-only    & 405B & hasta 128K \\
+\bottomrule
+\end{tabularx}
+\end{table}
+

@@ -79,12 +79,12 @@ Etiquetas (cada una es un release que termina con PDF limpio y tag de git):
 - [x] [R2] Fig 1: explicar que es un bloque antes de usar el termino en el pipeline
 - [x] [R2] Fig 1: explicar la capa Linear de salida, de 128 valores a una puntuacion por caracter
 - [x] [R2] Fig 1: explicar softmax con formula y ejemplo numerico
-- [ ] [R2] Fig 2: aclarar que el bloque no fija la cantidad de tokens, eso lo da la longitud de contexto
-- [ ] [R2] Fig 2: agregar la evolucion de los modelos posteriores y sus longitudes de contexto, con fuentes
+- [x] [R2] Fig 2: aclarar que el bloque no fija la cantidad de tokens, eso lo da la longitud de contexto
+- [x] [R2] Fig 2: agregar la evolucion de los modelos posteriores y sus longitudes de contexto, con fuentes
 - [x] [R2] Fig 3: ampliar el concepto de representacion contextualizada con un ejemplo
-- [ ] [R2] Fig 3: indicar en el texto por que el prototipo no incluye encoder ni atencion cruzada
+- [x] [R2] Fig 3: indicar en el texto por que el prototipo no incluye encoder ni atencion cruzada
 - [x] [R2] Fig 4: agregar divisiones verticales entre las tres variantes
-- [ ] [R2] Fig 4: citar las fuentes de BERT, T5, BART, GPT y LLaMA que respaldan su clasificacion
+- [x] [R2] Fig 4: citar las fuentes de BERT, T5, BART, GPT y LLaMA que respaldan su clasificacion
 - [x] [R2] Fig 6: decir que funcion de perdida es y donde se define
 - [x] [R2] Fig 6: relacionar la derivada parcial con el gradiente y la notacion nabla
 - [x] [R2] Fig 6: explicar la notacion de asignacion con flecha a la izquierda

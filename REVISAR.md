@@ -27,3 +27,9 @@ Etiquetas: Figuras, Rigor, Contenido, Estilo, Build
 ## Figuras sin uso
 
 - [ ] [Figuras] fig_embeddings, fig_modulos, fig_requisitos, fig_training_loop y fig_perceptron_ml no se incluyen en ningun capitulo: usar en el anexo (R3) o borrar
+
+## Fuentes
+
+- [ ] [Referencias] GPT-1 y GPT-2: sus PDF no se pudieron leer en linea, la figura de variantes cita GPT-3 como fuente de la familia GPT
+- [ ] [Referencias] T5, BART, LLaMA y Llama 3 se citan como preprints de arXiv: decidir si se agrega la publicacion en revista o congreso
+- [ ] [Referencias] La entrada de GPT-2 ya existente en el bib sigue sin verificar
