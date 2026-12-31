@@ -210,7 +210,9 @@ La FFN es un MLP como el de la Subsección~\ref{subsec:mlp}, con una capa oculta
     \text{FFN}(\bm{x}) = \max(0,\, \bm{x} W_1 + \bm{b}_1)\, W_2 + \bm{b}_2
 \end{equation}
 
-\noindent Primero $W_1$ lleva el vector a un tamaño mayor, $d_{\text{ff}}$.
+\noindent Aquí $\bm{x}$ se escribe como una fila y por eso la matriz va a su
+derecha, igual que en las tablas con una fila por token de la
+Sección~\ref{sec:mecanismo_atencion}. Primero $W_1$ lleva el vector a un tamaño mayor, $d_{\text{ff}}$.
 Después $\max(0,\cdot)$, la función ReLU, deja pasar los valores positivos y
 convierte en cero los negativos. Por último $W_2$ lo devuelve al tamaño
 original. La función no lineal es necesaria porque dos multiplicaciones por

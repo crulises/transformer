@@ -63,3 +63,10 @@ mostrar("A con mascara causal", Am)
 mostrar("Z con mascara causal", Zm)
 assert all(Am[i][j] == 0 for i in range(3) for j in range(3) if j > i)
 print("\nOK: atencion")
+
+# cap 4: mascara causal y salida de la multi-cabeza
+assert [[round(a, 2) for a in f] for f in Am] == [[1, 0, 0], [0.67, 0.33, 0], [0.25, 0.25, 0.5]]
+assert [round(z, 2) for z in Zm[1]] == [0.83, 0.17]
+assert [round(v, 2) for v in matmul([[0.6, 0.2]], [[1, 0.5], [-1, 2]])[0]] == [0.4, 0.7]
+assert 4 * 3 * 32 * 128 == 3 * 128 * 128
+print("OK: mascara y multi-cabeza")

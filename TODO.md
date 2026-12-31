@@ -114,7 +114,7 @@ Etiquetas (cada una es un release que termina con PDF limpio y tag de git):
 - [ ] [R4] 2.4: ejemplo en codigo de un SOM con visualizacion
 - [x] [R2] 2.5: aclarar que token no es lo mismo que palabra ni que su vector
 - [x] [R2] 2.5: explicar el entrenamiento antes de decir que E se aprende, y que significa aprender en una tarea aparte o propia
-- [ ] [R2] Todo el texto: reemplazar los punto y coma por comas o reescribir la frase, caps 1, 2, 3 y 5 listos
+- [x] [R2] Todo el texto: reemplazar los punto y coma por comas o reescribir la frase
 - [x] [R2] 2.6: ampliar las redes recurrentes con un grafico anotado que relacione cada parte de la ecuacion
 - [x] [R2] 2.6: citar los dos problemas estructurales, verificando la fuente
 - [x] [R2] 2.7: cabeceras de la tabla mas chicas y sin cortes de palabra
@@ -125,21 +125,21 @@ Etiquetas (cada una es un release que termina con PDF limpio y tag de git):
 
 ## Lectura del documento: cap 4, primeras notas
 
-- [ ] [R2] 4.2: decir cuando se aprenden las matrices W_Q, W_K y W_V
-- [ ] [R2] 4.2 y 4.3: explicar las dimensiones y por que d_k y d_v se nombran por separado, con notas al pie de algebra lineal
-- [ ] [R2] 4.3: explicar cada termino de la ecuacion de softmax
-- [ ] [R2] 4.4: desarrollar el ejemplo paso a paso, del que depende 4.5
+- [x] [R2] 4.2: decir cuando se aprenden las matrices W_Q, W_K y W_V
+- [x] [R2] 4.2 y 4.3: explicar las dimensiones y por que d_k y d_v se nombran por separado, con notas al pie de algebra lineal
+- [x] [R2] 4.3: explicar cada termino de la ecuacion de softmax
+- [x] [R2] 4.4: desarrollar el ejemplo paso a paso, del que depende 4.5
 
 ## Lectura del documento: cap 4, segundas notas
 
-- [ ] [R2] 4.5: explicar con intuicion por que cada cabeza trabaja en una dimension menor, con cita
-- [ ] [R2] 4.5: decir como se obtienen las W_Q, W_K y W_V de cada cabeza
-- [ ] [R2] 4.5: mostrar que operacion hace W^O, con numeros
-- [ ] [R2] 4.5: distinguir la salida de W^O de la capa W_sal del final
-- [ ] [R2] Definir d_model, d_k, d_v y la notacion de subindices y superindices en su primera aparicion
-- [ ] [R2] 4.6: explicar la ecuacion de atencion causal con la matriz M dibujada y un ejemplo
+- [x] [R2] 4.5: explicar con intuicion por que cada cabeza trabaja en una dimension menor, con cita
+- [x] [R2] 4.5: decir como se obtienen las W_Q, W_K y W_V de cada cabeza
+- [x] [R2] 4.5: mostrar que operacion hace W^O, con numeros
+- [x] [R2] 4.5: distinguir la salida de W^O de la capa W_sal del final
+- [x] [R2] Definir d_model, d_k, d_v y la notacion de subindices y superindices en su primera aparicion
+- [x] [R2] 4.6: explicar la ecuacion de atencion causal con la matriz M dibujada y un ejemplo
 - [ ] [R4] 4.6: demo de la mascara causal
-- [ ] [R2] 4.7: explicar por que las matrices se llaman proyecciones en la primera mencion
+- [x] [R2] 4.7: explicar por que las matrices se llaman proyecciones en la primera mencion
 
 ## Lectura del documento: cap 5
 

@@ -38,7 +38,7 @@
 \node[etq] at (1.55,-2.05) {cada token genera\\tres vectores};
 
 % Etapa 2
-\node[cn] (cmp) at (5.9, 0.6) {$\bm{q}_i\!\cdot\!\bm{k}_j^{\top}$\\[-1pt]$/\sqrt{d_k}$};
+\node[cn] (cmp) at (5.9, 0.6) {$\bm{q}_i\!\cdot\!\bm{k}_j$\\[-1pt]$/\sqrt{d_k}$};
 \node[sn] (sm)  at (8.3, 0.6) {softmax};
 \draw[ar] (q.east) -- (cmp.west);
 \draw[ar] (k.east) -- (cmp.west);
@@ -58,7 +58,7 @@
 \caption{Mecanismo de atenci\'on en tres etapas para el token $i$
 (\textit{viv\'ia} en el ejemplo). \textbf{1.~Proyectar:} $\bm{x}_i$ se
 transforma con $W_Q$, $W_K$ y $W_V$ en consulta, clave y valor.
-\textbf{2.~Comparar:} el producto $\bm{q}_i\cdot\bm{k}_j^{\top}$ con cada clave se escala
+\textbf{2.~Comparar:} el producto $\bm{q}_i\cdot\bm{k}_j$ con cada clave se escala
 por $\sqrt{d_k}$ y se normaliza con softmax, dando los pesos $\alpha_{ij}$.
 \textbf{3.~Mezclar:} la salida $\bm{z}_i$ es la suma de los valores
 ponderada por $\alpha_{ij}$~\cite{vaswani2017attention}.}
