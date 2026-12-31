@@ -75,7 +75,7 @@ parámetros mediante descenso del gradiente. La regla de actualización es:
 La función de pérdida $\mathcal{L}$ es un número que mide cuánto se equivoca
 la red: cuanto más chico, mejores son sus predicciones. Por eso entrenar
 consiste en buscar los parámetros que la llevan a un mínimo. Cada problema
-elige su propia pérdida; el prototipo de este trabajo usa la entropía cruzada
+elige su propia pérdida. El prototipo de este trabajo usa la entropía cruzada
 (Ecuación~\ref{eq:entropia_cruzada}).
 
 La flecha $\leftarrow$ indica asignación: el valor de la derecha se calcula
@@ -88,7 +88,7 @@ $\bm{w} \leftarrow \bm{w} - \eta \, \nabla \mathcal{L}(\bm{w})$. El gradiente
 apunta hacia donde la pérdida crece más rápido, y el signo menos hace avanzar
 en sentido contrario.
 
-Si $\eta$ es demasiado grande el proceso puede divergir u oscilar; si es
+Si $\eta$ es demasiado grande el proceso puede divergir u oscilar. Si es
 demasiado pequeño, la convergencia es lenta o puede quedar atrapada en
 mínimos locales subóptimos.
 
@@ -113,7 +113,7 @@ estructurales que los hacen inadecuados para procesar lenguaje natural:
     lo aprendido en una posición no se transfiere a las demás: si una
     expresión aparece en el entrenamiento siempre al comienzo de la ventana,
     la red no la reconoce por eso al final. Además, la arquitectura no sabe qué
-    posiciones son vecinas; esa relación tendría que aprenderla por separado
+    posiciones son vecinas, así que esa relación tendría que aprenderla por separado
     para cada combinación.
 
     \item \textbf{Sin mecanismo relacional dinámico.} En un MLP los pesos son
@@ -497,33 +497,84 @@ capturar relaciones lingüísticas.
 \subsection{Redes recurrentes: el puente histórico}
 \label{subsec:rnn}
 
-Antes de la aparición de los Transformers, las redes neuronales recurrentes
-(RNNs) y sus variantes (LSTM~\cite{hochreiter1997lstm} y GRU) representaban
-el estado del arte en el modelado de secuencias. Estas arquitecturas
-incorporan un estado oculto $h_t$ que se actualiza en cada paso temporal
-acumulando información de la secuencia pasada:
+Las redes vistas hasta aquí reciben una entrada de tamaño fijo, y un texto
+puede tener cualquier largo. Las redes neuronales recurrentes (RNN) resuelven
+esto leyendo un token por vez, como quien lee una oración de izquierda a derecha
+y va guardando una idea de lo leído. Esa memoria es un vector llamado
+\textit{estado oculto} $\bm{h}_t$. Antes de los Transformers, las RNN y sus
+variantes (LSTM~\cite{hochreiter1997lstm} y GRU) eran la herramienta principal
+para modelar secuencias.
+
+\subsubsection*{La recurrencia}
+
+\textit{Recurrente} quiere decir que la salida de un paso vuelve a entrar en el
+siguiente. En cada paso $t$ se calcula
 
 \begin{equation}
-    h_t = \varphi(W_h \, h_{t-1} + W_x \, x_t + b)
+    \bm{h}_t = \varphi(\textcolor{ffnT}{W_h}\,\bm{h}_{t-1} +
+    \textcolor{embT}{W_x}\,\bm{x}_t + \bm{b})
 \end{equation}
 
-Sin embargo, presentan dos problemas estructurales que los Transformers
-resuelven directamente:
+\noindent donde cada término tiene un papel:
 
-\begin{enumerate}
-    \item \textbf{Gradiente desvanecido.} Al propagar el error hacia atrás
-    en el tiempo, el gradiente se multiplica repetidamente por pesos pequeños
-    y se atenúa exponencialmente, haciendo que las dependencias muy lejanas
-    sean virtualmente invisibles para el optimizador.
+\begin{itemize}
+    \item $\bm{x}_t$ es el vector del token que se lee en el paso $t$.
+    \item $\bm{h}_{t-1}$ es la memoria de todo lo leído antes.
+    \item $\textcolor{ffnT}{W_h}$ decide qué se conserva de esa memoria.
+    \item $\textcolor{embT}{W_x}$ decide qué se toma del token nuevo.
+    \item $\bm{b}$ es el sesgo y $\varphi$ una función de activación, como la
+    tangente hiperbólica, que mantiene los valores entre $-1$ y $1$.
+\end{itemize}
 
-    \item \textbf{Procesamiento secuencial obligatorio.} El paso $t$ depende
-    del paso $t{-}1$: no hay forma de paralelizar el cómputo sobre la
-    secuencia. En secuencias largas, esto hace el entrenamiento prohibitivamente
-    lento.
-\end{enumerate}
+\noindent La Figura~\ref{fig:rnn} muestra la misma ecuación aplicada tres veces.
 
-La eliminación de ambas limitaciones es una de las motivaciones centrales
-del diseño de los Transformers.
+\input{figures/fig_rnn}
+
+\subsubsection*{Un ejemplo}
+
+Para seguir la cuenta se reduce cada vector a un solo número, con $W_h = 0.5$,
+$W_x = 1$, $b = 0$ y $\varphi = \tanh$. La entrada vale 1 en el primer paso y 0
+en los dos siguientes, de modo que solo el primer token aporta información:
+
+\begin{center}
+\begin{tabular}{clc}
+\toprule
+\textbf{Paso} & \textbf{Cuenta} & \textbf{Estado} $h_t$ \\
+\midrule
+1 & $\tanh(0.5 \cdot 0 + 1)$    & $0.76$ \\
+2 & $\tanh(0.5 \cdot 0.76 + 0)$ & $0.36$ \\
+3 & $\tanh(0.5 \cdot 0.36 + 0)$ & $0.18$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent El rastro del primer token sigue presente en el paso 3, pero cada vez
+más débil.
+
+\subsubsection*{Primer problema: el gradiente desvanecido}
+
+Para aprender que un token temprano importaba, la corrección del error tiene que
+viajar hacia atrás, paso por paso, hasta llegar a él. En cada paso se multiplica
+por un factor, que en este ejemplo es $(1 - h_t^2)\,W_h$. Del paso 3 al 2 vale
+$0.48$ y del 2 al 1, $0.43$, así que al primer paso llega apenas el 21\,\%
+($0.48 \times 0.43$). Con veinte pasos y factores de a lo sumo $0.5$, llega
+menos de una millonésima. La red casi no puede aprender relaciones entre tokens
+lejanos~\cite{bengio1994gradient,pascanu2013difficulty}. Cuando los factores son
+mayores que 1 ocurre lo contrario y el gradiente crece sin control. Las LSTM
+atenúan el desvanecimiento con un camino de memoria que se corrige con
+compuertas~\cite{hochreiter1997lstm}.
+
+\subsubsection*{Segundo problema: el procesamiento secuencial}
+
+Para calcular $\bm{h}_3$ hace falta $\bm{h}_2$, y para este, $\bm{h}_1$. Los
+pasos de una secuencia no se pueden calcular a la vez, aunque el hardware pueda
+hacer miles de operaciones en paralelo, y en textos largos el entrenamiento se
+vuelve lento~\cite{vaswani2017attention}.
+
+El Transformer prescinde de la recurrencia. Cada token puede consultar
+directamente a cualquiera de los anteriores, sin pasar por los intermedios, y
+todas las posiciones de una secuencia se calculan a la vez durante el
+entrenamiento~\cite{vaswani2017attention}.
 
 %------------------------------------------------------------
 \subsection{Síntesis comparativa}

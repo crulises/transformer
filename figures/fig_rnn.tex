@@ -1,0 +1,37 @@
+% ============================================================
+% fig_rnn.tex: Red recurrente desplegada en tres pasos
+% Mismos colores que la ecuacion del texto.
+% Uso: \input{figures/fig_rnn}
+% ============================================================
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    celda/.style={draw=atnL, fill=atnF, rounded corners=2pt, thick,
+                  minimum width=1.5cm, minimum height=0.9cm},
+    entrada/.style={draw=embL, fill=embF, rounded corners=2pt,
+                    minimum width=1.5cm, minimum height=0.7cm, font=\small},
+    estado/.style={-{Stealth}, thick, ffnT},
+    ent/.style={-{Stealth}, thick, embT}
+]
+\node[font=\small] (h0) at (0,0) {$\bm{h}_0 = \bm{0}$};
+\foreach \t/\x/\w in {1/2.8/En, 2/6.0/un, 3/9.2/lugar} {
+    \node[celda] (c\t) at (\x,0) {$\varphi$};
+    \node[entrada] (x\t) at (\x,-1.9) {$\bm{x}_{\t}$: ``\w''};
+    \draw[ent] (x\t) -- node[right, font=\small] {$W_x$} (c\t);
+    \node[font=\footnotesize, above=2pt of c\t] {paso \t};
+}
+\draw[estado] (h0) -- node[above, font=\small] {$W_h$} (c1);
+\draw[estado] (c1) -- node[above, font=\small] {$W_h$}
+    node[below, font=\small] {$\bm{h}_1$} (c2);
+\draw[estado] (c2) -- node[above, font=\small] {$W_h$}
+    node[below, font=\small] {$\bm{h}_2$} (c3);
+\draw[estado] (c3) -- node[below, font=\small] {$\bm{h}_3$} (11.4,0);
+\draw[-{Stealth}, thick, errT, dashed] (9.2,-2.65) -- node[below, font=\footnotesize]
+    {al entrenar, la correcci\'on recorre los pasos hacia atr\'as} (2.8,-2.65);
+\end{tikzpicture}
+\caption{Una red recurrente desplegada sobre tres tokens. Las tres cajas son la
+misma celda con los mismos pesos, aplicada una vez por paso. Cada paso recibe
+su entrada $\bm{x}_t$ y el estado anterior $\bm{h}_{t-1}$, y produce el estado
+nuevo $\bm{h}_t$.}
+\label{fig:rnn}
+\end{figure}

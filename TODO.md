@@ -114,9 +114,9 @@ Etiquetas (cada una es un release que termina con PDF limpio y tag de git):
 - [ ] [R4] 2.4: ejemplo en codigo de un SOM con visualizacion
 - [x] [R2] 2.5: aclarar que token no es lo mismo que palabra ni que su vector
 - [x] [R2] 2.5: explicar el entrenamiento antes de decir que E se aprende, y que significa aprender en una tarea aparte o propia
-- [ ] [R2] Todo el texto: reemplazar los punto y coma por comas o reescribir la frase
-- [ ] [R2] 2.6: ampliar las redes recurrentes con un grafico anotado que relacione cada parte de la ecuacion
-- [ ] [R2] 2.6: citar los dos problemas estructurales, verificando la fuente
+- [ ] [R2] Todo el texto: reemplazar los punto y coma por comas o reescribir la frase, caps 1 y 2 listos
+- [x] [R2] 2.6: ampliar las redes recurrentes con un grafico anotado que relacione cada parte de la ecuacion
+- [x] [R2] 2.6: citar los dos problemas estructurales, verificando la fuente
 - [x] [R2] 2.7: cabeceras de la tabla mas chicas y sin cortes de palabra
 - [x] [R2] 2.5 y 3.1: definir token en un solo lugar, con las formas de tokenizar, y referenciarlo desde el otro
 - [ ] [R2] 3.2: la punta de la flecha se superpone con los globos en la figura de ambiguedad
