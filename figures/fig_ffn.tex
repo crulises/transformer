@@ -1,0 +1,31 @@
+% ============================================================
+% fig_ffn.tex: la FFN con los numeros del ejemplo del texto
+% Uso: \input{figures/fig_ffn}
+% ============================================================
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    n/.style={draw=atnL, fill=atnF, circle, thick, minimum size=1.05cm, inner sep=0pt, font=\footnotesize},
+    off/.style={draw=neuL, fill=neuF, circle, thick, minimum size=1.05cm, inner sep=0pt, font=\footnotesize},
+    a/.style={-{Stealth}, neuT},
+    tit/.style={font=\footnotesize, align=center}
+]
+\node[n] (x1) at (0, 0.75) {$1$};
+\node[n] (x2) at (0,-0.75) {$0.5$};
+\node[n] (h1) at (3.2, 1.5) {$1$};
+\node[off] (h2) at (3.2, 0) {$0$};
+\node[n] (h3) at (3.2,-1.5) {$0.5$};
+\node[n] (y1) at (6.4, 0.75) {$1.5$};
+\node[n] (y2) at (6.4,-0.75) {$0.5$};
+\foreach \i in {x1,x2} \foreach \j in {h1,h2,h3} \draw[a] (\i) -- (\j);
+\foreach \j in {h1,h2,h3} \foreach \k in {y1,y2} \draw[a] (\j) -- (\k);
+\node[tit] at (0, 2.6) {Entrada\\$\bm{x}$};
+\node[tit] at (3.2, 2.6) {Expandir y aplicar\\$\max(0,\cdot)$};
+\node[tit] at (6.4, 2.6) {Comprimir\\$\text{FFN}(\bm{x})$};
+\node[font=\scriptsize, errT, anchor=west] at (3.8, 0) {apagada};
+\end{tikzpicture}
+\caption{Red feed-forward sobre el vector de un token. La capa intermedia es
+m\'as ancha y la funci\'on $\max(0,\cdot)$ apaga los valores negativos, aqu\'i
+el $-0.5$ de la neurona central.}
+\label{fig:ffn}
+\end{figure}

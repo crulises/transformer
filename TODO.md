@@ -34,8 +34,8 @@ Etiquetas (cada una es un release que termina con PDF limpio y tag de git):
 - [x] [R1] Portada: universidad, docente y fecha fija Diciembre 2026
 - [ ] [R1] Tag r1
 
-- [ ] [R2] Nueva seccion De texto a tokens entre el cap 2 y el cap 3: que es un token, niveles (palabra, subpalabra, caracter), construccion del vocabulario, ejemplo con la frase ancla
-- [ ] [R2] Ejemplo breve de BPE en la seccion de tokens y por que el prototipo usa caracteres
+- [x] [R2] Nueva seccion De texto a tokens entre el cap 2 y el cap 3: que es un token, niveles (palabra, subpalabra, caracter), construccion del vocabulario, ejemplo con la frase ancla
+- [x] [R2] Ejemplo breve de BPE en la seccion de tokens y por que el prototipo usa caracteres
 - [ ] [R2] Figura fig_hilo_conductor: la frase ancla recorriendo tokens, ids, embeddings, posicion, atencion, bloque y siguiente caracter
 - [ ] [R2] Introduccion: mapa del recorrido con fig_hilo_conductor
 - [ ] [R2] Cada capitulo abre indicando en que etapa del hilo conductor estamos
@@ -43,7 +43,7 @@ Etiquetas (cada una es un release que termina con PDF limpio y tag de git):
 - [ ] [R2] Cap 3: revisar y hacer mas ameno
 - [ ] [R2] Cap 4: revisar y agregar puente de Bahdanau antes de Q, K, V
 - [ ] [R2] Cap 4: explicar Q, K y V de forma amena con ejemplos sobre la frase ancla, antes de las ecuaciones
-- [ ] [R2] Cap 4: figura de la mascara causal como matriz triangular sobre los scores del ejemplo
+- [x] [R2] Cap 4: figura de la mascara causal como matriz triangular sobre los scores del ejemplo
 - [x] [R2] Cap 5: revisar y aclarar que el prototipo es decoder-only
 - [ ] [R2] Cap 6: repaso y alineacion con resultados reales
 - [ ] [R2] Cada concepto en dos capas: intuicion con figura y luego formalizacion
@@ -105,27 +105,62 @@ Etiquetas (cada una es un release que termina con PDF limpio y tag de git):
 
 ## Lectura del documento: comentarios del autor, caps 2 y 3
 
-- [ ] [R2] 2.2 y 3.4: corregir que un MLP no es invariante a permutaciones, cada posicion tiene sus propios pesos
-- [ ] [R2] 2.3: explicar que es una unidad, los valores -1 y +1 y la simetria de los pesos, con un diagrama de conexiones
-- [ ] [R2] 2.3: presentar la actualizacion, la funcion signo, la energia y los minimos paso a paso, como en el MLP
-- [ ] [R2] 2.4: explicar que es la muestra x y sus caracteristicas, como se inicializan los pesos y que rol cumple la vecindad
-- [ ] [R2] 2.4: ilustrar w_i antes y despues de una actualizacion
-- [ ] [R2] 2.4: rehacer el ejemplo numerico con datos reconocibles y decir de donde salen la vecina y la lejana
+- [x] [R2] 2.2 y 3.4: corregir que un MLP no es invariante a permutaciones, cada posicion tiene sus propios pesos
+- [x] [R2] 2.3: explicar que es una unidad, los valores -1 y +1 y la simetria de los pesos, con un diagrama de conexiones
+- [x] [R2] 2.3: presentar la actualizacion, la funcion signo, la energia y los minimos paso a paso, como en el MLP
+- [x] [R2] 2.4: explicar que es la muestra x y sus caracteristicas, como se inicializan los pesos y que rol cumple la vecindad
+- [x] [R2] 2.4: ilustrar w_i antes y despues de una actualizacion
+- [x] [R2] 2.4: rehacer el ejemplo numerico con datos reconocibles y decir de donde salen la vecina y la lejana
 - [ ] [R4] 2.4: ejemplo en codigo de un SOM con visualizacion
-- [ ] [R2] 2.5: aclarar que token no es lo mismo que palabra ni que su vector
-- [ ] [R2] 2.5: explicar el entrenamiento antes de decir que E se aprende, y que significa aprender en una tarea aparte o propia
-- [ ] [R2] Todo el texto: reemplazar los punto y coma por comas o reescribir la frase
-- [ ] [R2] 2.6: ampliar las redes recurrentes con un grafico anotado que relacione cada parte de la ecuacion
-- [ ] [R2] 2.6: citar los dos problemas estructurales, verificando la fuente
-- [ ] [R2] 2.7: cabeceras de la tabla mas chicas y sin cortes de palabra
-- [ ] [R2] 2.5 y 3.1: definir token en un solo lugar, con las formas de tokenizar, y referenciarlo desde el otro
-- [ ] [R2] 3.2: la punta de la flecha se superpone con los globos en la figura de ambiguedad
-- [ ] [R2] 3.2: citar cada tipo de ambiguedad
-- [ ] [R2] 3.4: citar el comportamiento de MLP y RNN frente al orden
+- [x] [R2] 2.5: aclarar que token no es lo mismo que palabra ni que su vector
+- [x] [R2] 2.5: explicar el entrenamiento antes de decir que E se aprende, y que significa aprender en una tarea aparte o propia
+- [x] [R2] Todo el texto: reemplazar los punto y coma por comas o reescribir la frase
+- [x] [R2] 2.6: ampliar las redes recurrentes con un grafico anotado que relacione cada parte de la ecuacion
+- [x] [R2] 2.6: citar los dos problemas estructurales, verificando la fuente
+- [x] [R2] 2.7: cabeceras de la tabla mas chicas y sin cortes de palabra
+- [x] [R2] 2.5 y 3.1: definir token en un solo lugar, con las formas de tokenizar, y referenciarlo desde el otro
+- [x] [R2] 3.2: la punta de la flecha se superpone con los globos en la figura de ambiguedad
+- [x] [R2] 3.2: citar cada tipo de ambiguedad
+- [x] [R2] 3.4: citar el comportamiento de MLP y RNN frente al orden
 
 ## Lectura del documento: cap 4, primeras notas
 
-- [ ] [R2] 4.2: decir cuando se aprenden las matrices W_Q, W_K y W_V
-- [ ] [R2] 4.2 y 4.3: explicar las dimensiones y por que d_k y d_v se nombran por separado, con notas al pie de algebra lineal
-- [ ] [R2] 4.3: explicar cada termino de la ecuacion de softmax
-- [ ] [R2] 4.4: desarrollar el ejemplo paso a paso, del que depende 4.5
+- [x] [R2] 4.2: decir cuando se aprenden las matrices W_Q, W_K y W_V
+- [x] [R2] 4.2 y 4.3: explicar las dimensiones y por que d_k y d_v se nombran por separado, con notas al pie de algebra lineal
+- [x] [R2] 4.3: explicar cada termino de la ecuacion de softmax
+- [x] [R2] 4.4: desarrollar el ejemplo paso a paso, del que depende 4.5
+
+## Lectura del documento: cap 4, segundas notas
+
+- [x] [R2] 4.5: explicar con intuicion por que cada cabeza trabaja en una dimension menor, con cita
+- [x] [R2] 4.5: decir como se obtienen las W_Q, W_K y W_V de cada cabeza
+- [x] [R2] 4.5: mostrar que operacion hace W^O, con numeros
+- [x] [R2] 4.5: distinguir la salida de W^O de la capa W_sal del final
+- [x] [R2] Definir d_model, d_k, d_v y la notacion de subindices y superindices en su primera aparicion
+- [x] [R2] 4.6: explicar la ecuacion de atencion causal con la matriz M dibujada y un ejemplo
+- [ ] [R4] 4.6: demo de la mascara causal
+- [x] [R2] 4.7: explicar por que las matrices se llaman proyecciones en la primera mencion
+
+## Lectura del documento: cap 5
+
+- [x] [R2] 5.1: referenciar la seccion de embeddings donde se explica como se obtiene la capa
+- [x] [R2] 5.1: referenciar la 5.2 y la 5.3 al mencionar posicion y bloques
+- [x] [R2] 5.1: explicar de forma intuitiva la autoatencion enmascarada y la atencion cruzada
+- [x] [R2] 5.1: definir proyeccion antes de usar el termino
+- [x] [R2] Bloque: grafico y explicacion de que entra, que sale y con que objetivo en cada etapa
+- [x] [R2] Bloque: aclarar que un bloque contiene las cabezas, es un nivel superior de anidamiento
+- [x] [R2] Bloque: dar intuicion de la mascara con un ejemplo
+- [x] [R2] 5.2: mostrar paso a paso como se calculan PE_0 y PE_1 y que papel tienen seno y coseno
+- [x] [R2] 5.2: ilustrar frecuencias altas y bajas con los tokens del hilo conductor
+- [x] [R2] 5.2: aclarar la figura de codificacion posicional
+- [x] [R2] 5.3: decir que son los vectores que entran y salen de un bloque
+- [x] [R2] 5.3: relacionar la red feed-forward con el MLP y la no linealidad
+- [x] [R2] 5.3: ilustrar la ecuacion de la FFN y la idea de memoria de patrones
+- [x] [R2] 5.3: explicar conexiones residuales y normalizacion de capa con ejemplos
+- [x] [R2] 5.3: cambiar Supongase por Si se supone
+- [x] [R2] 5.3: mostrar de donde salen los numeros del ejemplo de Mancha y vino, con su ecuacion
+- [x] [R2] 5.4: ejemplos de la mascara y de la atencion cruzada
+- [x] [R2] 5.7: relacionar las dimensiones del modelo con la cantidad de parametros publicada
+- [x] [R2] 5.7: explicar por que el costo crece con n al cuadrado
+- [ ] [R4] Demo: incluir la mascara y la representacion contextualizada con numeros reales del modelo
+- [ ] [R2] 5.5: volver a revisar despues de las correcciones anteriores

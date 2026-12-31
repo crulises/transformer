@@ -21,7 +21,7 @@ Etiquetas: Figuras, Rigor, Contenido, Estilo, Build
 
 - [ ] [Cap 6] T=64 contra la frase ancla de unos 100 caracteres: el texto dice que se procesa en ventanas, decidir si se acorta la frase o se sube T
 - [ ] [Cap 6] El conteo de 0.41M usa 65 caracteres y el Quijote da unos 90: recalcular al fijar el corpus
-- [ ] [Cap 5] Convencion de matrices (q = W_Q x contra x W_1) sigue sin unificar
+- [ ] [Cap 5] Matrices: la atencion ya usa Q = X W_Q^T y la FFN escribe x como fila, con aclaracion en el texto. Revisar el cap 6
 - [ ] [Referencias] Adam a Kingma y Ba, Layer Norm a Ba et al., y confirmar la entrada brown2020gpt3 agregada
 
 ## Figuras sin uso
@@ -33,3 +33,5 @@ Etiquetas: Figuras, Rigor, Contenido, Estilo, Build
 - [ ] [Referencias] GPT-1 y GPT-2: sus PDF no se pudieron leer en linea, la figura de variantes cita GPT-3 como fuente de la familia GPT
 - [ ] [Referencias] T5, BART, LLaMA y Llama 3 se citan como preprints de arXiv: decidir si se agrega la publicacion en revista o congreso
 - [ ] [Referencias] La entrada de GPT-2 ya existente en el bib sigue sin verificar
+
+- [ ] [Citas] 5.7: los vocabularios de 32000 (LLaMA) y 50257 (GPT-3) no figuran en los articulos citados. Influyen menos del 1% en el total, pero falta fuente.

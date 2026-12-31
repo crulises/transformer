@@ -1,0 +1,29 @@
+% ============================================================
+% fig_relojes.tex: cada par seno/coseno como una aguja que gira
+% Angulo = t (aguja rapida) y t/100 (aguja lenta), en radianes.
+% Uso: \input{figures/fig_relojes}
+% ============================================================
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[aguja/.style={-{Stealth}, very thick}]
+\foreach \x/\tit/\div in {0/{Par $i=0$: gira r\'apido}/1, 6/{Par $i=1$: gira lento}/100} {
+    \begin{scope}[shift={(\x,0)}]
+        \draw[neuL] (0,0) circle (1.7);
+        \draw[neuL, -{Stealth}] (-2.0,0) -- (2.1,0) node[below, font=\scriptsize] {sen};
+        \draw[neuL, -{Stealth}] (0,-2.0) -- (0,2.1) node[left, font=\scriptsize] {cos};
+        \node[font=\footnotesize\bfseries] at (0,2.6) {\tit};
+        \foreach \t/\col in {0/atnT, 1/ffnT, 2/salT} {
+            \pgfmathsetmacro{\a}{90 - \t/\div*57.2958}
+            \draw[aguja, \col] (0,0) -- (\a:1.7);
+        }
+    \end{scope}
+}
+\node[font=\footnotesize] at (3,-2.5)
+    {\textcolor{atnT}{$t=0$}\qquad \textcolor{ffnT}{$t=1$}\qquad \textcolor{salT}{$t=2$}};
+\end{tikzpicture}
+\caption{Cada par de componentes de $PE_t$ se puede leer como la punta de una
+aguja que gira con la posici\'on. La primera avanza un radi\'an por token y
+separa bien las posiciones vecinas. La segunda avanza cien veces menos, por lo
+que sus tres posiciones casi se superponen.}
+\label{fig:relojes}
+\end{figure}

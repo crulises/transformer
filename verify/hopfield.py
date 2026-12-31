@@ -27,4 +27,6 @@ assert nuevo == xi, "no recupera el patron"
 assert energia(nuevo) < energia(s)
 # estado estable: otra actualizacion no cambia nada
 assert [signo(sum(W[i][j] * nuevo[j] for j in range(n))) for i in range(n)] == nuevo
+assert energia(s) == 0 and energia(nuevo) == -1.5
+assert abs(h[1] + 0.75) < 1e-9
 print("\nOK: hopfield (se recupera xi en una iteracion y es estable)")

@@ -1,0 +1,29 @@
+% ============================================================
+% fig_mascara.tex: quien puede mirar a quien con mascara causal
+% Uso: \input{figures/fig_mascara}
+% ============================================================
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    c/.style={draw=white, very thick, minimum width=1.3cm, minimum height=0.75cm,
+              inner sep=0pt, font=\footnotesize},
+    w/.style={font=\footnotesize\itshape}
+]
+\foreach \j/\p in {0/En, 1/un, 2/lugar} {
+    \node[w] at (\j*1.3, 0.75) {\p};
+    \node[w, anchor=east] at (-0.85, -\j*0.75) {\p};
+}
+\foreach \f/\j in {0/0, 1/0, 1/1, 2/0, 2/1, 2/2} {
+    \node[c, fill=salF, text=salT] at (\j*1.3, -\f*0.75) {ve};
+}
+\foreach \f/\j in {0/1, 0/2, 1/2} {
+    \node[c, fill=neuF, text=errT] at (\j*1.3, -\f*0.75) {tapado};
+}
+\node[font=\scriptsize, black!70] at (1.3, 1.25) {token mirado};
+\node[font=\scriptsize, black!70, rotate=90] at (-2.0, -0.75) {token que mira};
+\end{tikzpicture}
+\caption{M\'ascara causal para tres tokens. Cada fila muestra a qu\'e tokens
+puede atender uno de ellos: a s\'i mismo y a los anteriores, nunca a los
+posteriores.}
+\label{fig:mascara_ejemplo}
+\end{figure}

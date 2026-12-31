@@ -22,27 +22,70 @@ tokens de entrada, el Transformer realiza los siguientes pasos en orden:
 
 \begin{enumerate}
     \item Cada token se convierte en un vector denso mediante una capa de
-    \textbf{embeddings}.
+    \textbf{embeddings}, la matriz $E$ cuyo aprendizaje se explicó en la
+    Subsección~\ref{subsec:embeddings}.
     \item Se suma un vector de \textbf{codificación posicional} para
-    inyectar información de orden.
+    inyectar información de orden
+    (Subsección~\ref{subsec:positional_encoding}).
     \item La secuencia pasa por $N$ \textbf{bloques encoder} apilados,
-    cada uno con atención multi-cabeza y una red feed-forward.
-    \item (Solo en modelos seq2seq, no en el prototipo) Una secuencia de
-    salida parcial se procesa en paralelo por $N$ \textbf{bloques decoder},
-    que combinan auto-atención enmascarada con atención cruzada sobre el
-    encoder.
+    cada uno con atención multi-cabeza y una red feed-forward
+    (Subsección~\ref{subsec:bloque_encoder}).
+    \item (Solo en modelos que convierten una secuencia en otra, como los
+    traductores, y no en el prototipo) La salida que se va escribiendo pasa por
+    $N$ \textbf{bloques decoder} (Subsección~\ref{subsec:bloque_decoder}). Cada
+    token de la salida mira los que ya se escribieron y además consulta el
+    texto de entrada.
     \item Una proyección lineal y un softmax producen una distribución
     de probabilidad sobre el vocabulario para el siguiente token.
 \end{enumerate}
 
-La palabra \textit{bloque} nombra la pieza que se repite. Un bloque tiene dos
-etapas: en la primera, la atención, los tokens intercambian información entre
-sí; en la segunda, una red feed-forward procesa cada token por separado.
-Entra una lista de vectores y sale otra del mismo tamaño, por lo que la salida
-de un bloque puede ser la entrada del siguiente. Apilar $N$ bloques es repetir
-ese par de etapas $N$ veces, cada una con sus propios pesos. La máscara que
-impide mirar hacia adelante es un detalle de la etapa de atención, no lo que
-define al bloque.
+\textit{Proyectar} un vector, como se definió en la
+Subsección~\ref{subsec:embeddings}, es multiplicarlo por una matriz para obtener
+otro, en general de distinto tamaño. Cada proyección es una forma de mirar el
+mismo vector que resalta unos aspectos y descarta otros. La matriz se aprende.
+
+\subsubsection*{Qué es un bloque}
+
+La palabra \textit{bloque} nombra la pieza del modelo que se repite. Lo que
+entra es una tabla con un vector por token, y lo que sale es otra tabla del
+mismo tamaño. El objetivo es que cada vector salga describiendo mejor a su token
+dentro de esa oración en particular. Para eso el bloque trabaja en dos etapas:
+
+\begin{enumerate}
+    \item \textbf{Atención:} los tokens intercambian información. El vector de
+    \textit{lugar} puede incorporar algo de \textit{En} y de \textit{un}.
+    \item \textbf{Red feed-forward:} cada token procesa por su cuenta lo que
+    juntó, sin mirar a los demás.
+\end{enumerate}
+
+\input{figures/fig_bloque_formas}
+
+Como la salida tiene la misma forma que la entrada, se puede conectar un bloque
+detrás de otro. El primero recibe los embeddings con su posición, y cada uno de
+los siguientes recibe lo que produjo el anterior. Hay tres niveles, uno dentro
+del otro:
+
+\begin{enumerate}
+    \item el modelo contiene $N$ bloques,
+    \item cada bloque contiene una etapa de atención y una red feed-forward,
+    \item la etapa de atención contiene $h$ cabezas que trabajan en paralelo
+    sobre los mismos tokens (Sección~\ref{sec:mecanismo_atencion}).
+\end{enumerate}
+
+\noindent Los $N$ bloques tienen la misma estructura, pero cada uno aprende sus
+propios pesos.
+
+\subsubsection*{La máscara causal}
+
+Un modelo de lenguaje se entrena para predecir el token siguiente. Con
+\textit{``En un lugar''}, la posición de \textit{En} debe predecir \textit{un},
+y la de \textit{un} debe predecir \textit{lugar}. Si la posición de \textit{un}
+pudiera mirar a \textit{lugar}, no tendría nada que predecir, porque copiaría la
+respuesta. La máscara causal tapa los tokens que vienen después, como quien
+cubre con una hoja el resto del renglón mientras intenta adivinar la palabra que
+sigue. Es un detalle de la etapa de atención, no lo que define al bloque.
+
+\input{figures/fig_mascara}
 
 %------------------------------------------------------------
 \subsection{Codificación posicional}
@@ -61,44 +104,81 @@ que depende únicamente de la posición $t$ del token en la secuencia. El
 embedding dice \emph{qué} token es y $PE_t$ dice \emph{dónde} está. En la frase
 ancla, \textit{de} aparece más de una vez: el embedding es el mismo en cada
 aparición, pero al sumarle la posición resultan vectores distintos. $PE_t$ no
-mide la similitud entre palabras; solo marca el lugar que ocupan.
+mide la similitud entre palabras, solo marca el lugar que ocupan.
 
 \begin{equation}
     \bm{x}'_t = \bm{e}_t + PE_t
 \end{equation}
 
-La codificación utiliza funciones sinusoidales de distintas frecuencias
-para cada dimensión del vector:
+$PE_t$ es un vector de $d_{\text{model}}$ números, del mismo tamaño que el
+embedding para poder sumarlos. No se aprende, se calcula con una fórmula a
+partir de la posición:
 
 \begin{align}
     PE_{(t,\, 2i)}   &= \sin\!\left(\frac{t}{10000^{2i/d_{\text{model}}}}\right) \\[4pt]
     PE_{(t,\, 2i+1)} &= \cos\!\left(\frac{t}{10000^{2i/d_{\text{model}}}}\right)
 \end{align}
 
-\noindent donde $t$ es la posición del token y $i$ es el índice de la
-dimensión. Las dimensiones bajas oscilan con frecuencia alta (capturan
-relaciones locales) y las altas con frecuencia baja (capturan relaciones
-globales), de forma análoga a cómo un sistema numérico posicional codifica
-valores de distinta magnitud en cada dígito.
+\noindent donde $t$ es la posición del token, contada desde cero, e $i$ numera
+los pares de componentes. Las componentes se llenan de a dos, un seno y un
+coseno del mismo ángulo.
 
-Con $d_{\text{model}}=4$ y contando las posiciones desde cero, los dos
-primeros vectores son:
+\subsubsection*{La cuenta paso a paso}
+
+Con $d_{\text{model}}=4$ hay dos pares. Para $i=0$ el divisor es
+$10000^{0} = 1$, así que el ángulo es $t$. Para $i=1$ es
+$10000^{2/4} = 100$, así que el ángulo es $t/100$. Los ángulos están en
+radianes.
+
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$t$ & $\sin t$ & $\cos t$ & $\sin(t/100)$ & $\cos(t/100)$ \\
+\midrule
+0 & $0.00$ & $1.00$  & $0.00$ & $1.00$ \\
+1 & $0.84$ & $0.54$  & $0.01$ & $1.00$ \\
+2 & $0.91$ & $-0.42$ & $0.02$ & $1.00$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Cada fila es un vector $PE_t$. El de la posición 0 es $(0, 1, 0, 1)$
+porque el seno de cero es 0 y el coseno de cero es 1.
+
+\subsubsection*{Por qué seno y coseno, y por qué varias frecuencias}
+
+Un ángulo se puede imaginar como una aguja que gira. El seno y el coseno son las
+dos coordenadas de su punta, y juntos dicen exactamente dónde está. Con el seno
+solo no alcanzaría, porque dos ángulos distintos pueden tener el mismo seno.
+
+\input{figures/fig_relojes}
+
+La \textit{frecuencia} es la velocidad de la aguja. La rápida distingue una
+posición de la siguiente, pero da una vuelta completa cada seis tokens y vuelve
+a pasar cerca de donde ya estuvo. La lenta casi no distingue vecinas, y en
+cambio separa el principio del texto de una posición lejana. Combinadas, como la
+hora y los minutos de un reloj, identifican la posición.
+
+\subsubsection*{El efecto de la suma}
+
+En la frase ancla, \textit{de} está en las posiciones 3 y 6 si se toma cada
+palabra como un token. Si su embedding fuera $(0.2,\, 0.1,\, 0.4,\, 0.3)$, los
+vectores que entran al primer bloque serían distintos:
 
 \begin{align*}
-    PE_0 &= (0,\; 1,\; 0,\; 1) \\
-    PE_1 &= (0.84,\; 0.54,\; 0.01,\; 1.00)
+    \bm{e}_{\text{de}} + PE_3 &= (0.34,\; -0.89,\; 0.43,\; 1.30) \\
+    \bm{e}_{\text{de}} + PE_6 &= (-0.08,\; 1.06,\; 0.46,\; 1.30)
 \end{align*}
 
-\noindent Las dos primeras componentes ya cambiaron mucho de una posición a la
-siguiente, y las dos últimas casi nada.
-
-Esta codificación tiene tres propiedades convenientes: es determinista
-(no requiere aprendizaje adicional), generaliza a secuencias más largas
-que las vistas en entrenamiento, y permite al modelo inferir distancias
-relativas entre posiciones a través de diferencias entre vectores.
+Esta codificación es determinista, permite calcular posiciones más largas que
+las vistas en el entrenamiento y hace que la diferencia entre dos posiciones
+tenga una estructura regular que el modelo puede
+aprovechar~\cite{vaswani2017attention}.
 
 La Figura~\ref{fig:positional_encoding} muestra los valores de $PE_t$ para
-las primeras palabras de la frase ancla, con $d_{\text{model}}=8$.
+las primeras palabras de la frase ancla, con $d_{\text{model}}=8$, es decir
+cuatro pares. Cada fila se lee como las de la tabla anterior, y las columnas de
+la derecha, que corresponden a las agujas más lentas, casi no cambian.
 
 \input{figures/fig_positional_encoding}
 
@@ -106,48 +186,111 @@ las primeras palabras de la frase ancla, con $d_{\text{model}}=8$.
 \subsection{El bloque encoder}
 \label{subsec:bloque_encoder}
 
-El bloque encoder es la unidad fundamental de procesamiento. Recibe una
-secuencia de vectores y devuelve una secuencia del mismo tamaño, donde
-cada vector es una representación contextualizada de su token
-correspondiente. Está compuesto por dos sub-capas:
+El bloque encoder es la unidad fundamental de procesamiento. Recibe un vector
+por token y devuelve un vector por token. En el primer bloque cada vector de
+entrada es el embedding del token más su posición, $\bm{e}_t + PE_t$, y en los
+siguientes es la salida del bloque anterior. El vector que sale es una
+representación contextualizada de ese token. El bloque está compuesto por dos
+sub-capas:
 
 \begin{enumerate}
     \item \textbf{Multi-Head Self-Attention:} cada token consulta a todos
     los demás para construir su representación contextualizada, como se
     describió en la Sección~\ref{sec:mecanismo_atencion}.
 
-    \item \textbf{Feed-Forward Network (FFN):} una red de dos capas
-    lineales con activación no lineal, aplicada de forma idéntica e
-    independiente a cada posición:
-    \begin{equation}
-        \text{FFN}(\bm{x}) = \max(0,\, \bm{x} W_1 + \bm{b}_1)\, W_2 + \bm{b}_2
-    \end{equation}
-    La FFN actúa como una memoria de patrones por posición: mientras que
-    la atención mezcla información entre tokens, la FFN transforma cada
-    representación de forma local.
+    \item \textbf{Feed-Forward Network (FFN):} una red de dos capas, aplicada
+    igual y por separado a cada posición.
 \end{enumerate}
 
-Ambas sub-capas están envueltas en dos mecanismos de estabilización:
+\subsubsection*{La red feed-forward}
 
-\begin{itemize}
-    \item \textbf{Conexión residual (\textit{skip connection}):} la entrada
-    de cada sub-capa se suma a su salida antes de la normalización:
-    $\text{salida} = \text{sub-capa}(\bm{x}) + \bm{x}$. Esto ofrece un
-    camino directo para que los gradientes lleguen a las capas anteriores,
-    lo que facilita entrenar pilas profundas de bloques.
+La FFN es un MLP como el de la Subsección~\ref{subsec:mlp}, con una capa oculta:
 
-    \item \textbf{Layer Normalization:} normaliza las activaciones de cada
-    vector de forma independiente, estabilizando el entrenamiento y
-    acelerando la convergencia~\cite{goodfellow2016deeplearning}.
-\end{itemize}
+\begin{equation}
+    \text{FFN}(\bm{x}) = \max(0,\, \bm{x} W_1 + \bm{b}_1)\, W_2 + \bm{b}_2
+\end{equation}
+
+\noindent Aquí $\bm{x}$ se escribe como una fila y por eso la matriz va a su
+derecha, igual que en las tablas con una fila por token de la
+Sección~\ref{sec:mecanismo_atencion}. Primero $W_1$ lleva el vector a un tamaño mayor, $d_{\text{ff}}$.
+Después $\max(0,\cdot)$, la función ReLU, deja pasar los valores positivos y
+convierte en cero los negativos. Por último $W_2$ lo devuelve al tamaño
+original. La función no lineal es necesaria porque dos multiplicaciones por
+matrices seguidas equivalen a una sola.
+
+Un ejemplo con $\bm{x} = (1,\, 0.5)$, tres neuronas intermedias, sin sesgos y
+con
+
+\[
+W_1 = \begin{pmatrix} 1 & -1 & 0 \\ 0 & 1 & 1 \end{pmatrix},
+\qquad
+W_2 = \begin{pmatrix} 1 & 0 \\ 0 & 1 \\ 1 & 1 \end{pmatrix}
+\]
+
+\noindent da $\bm{x}W_1 = (1,\, -0.5,\, 0.5)$, luego la ReLU deja
+$(1,\, 0,\, 0.5)$ y finalmente $W_2$ produce $(1.5,\, 0.5)$.
+
+\input{figures/fig_ffn}
+
+Se suele describir a la FFN como una \textit{memoria de
+patrones}~\cite{geva2021ffn}. Cada neurona intermedia reacciona a un patrón de
+la entrada, y cuando se activa agrega a la salida lo que indica su fila de
+$W_2$. En el ejemplo, la primera neurona se activa con una primera componente
+alta y aporta $(1,\, 0)$, la segunda quedó apagada y no aporta nada, y la tercera
+aporta la mitad de $(1,\, 1)$. Todo esto ocurre con el vector de un solo token,
+por eso se dice que la transformación es local, a diferencia de la atención, que
+mezcla tokens.
+
+\subsubsection*{Conexiones residuales}
+
+Dos mecanismos rodean a ambas sub-capas y permiten apilar muchos
+bloques sin que el entrenamiento se vuelva inestable. El primero es la
+\textit{conexión residual}~\cite{he2016residual}, que suma la entrada de la
+sub-capa a su salida:
+
+\[
+\text{salida} = \bm{x} + \text{subcapa}(\bm{x})
+\]
+
+Si $\bm{x} = (0.5,\, 0.5)$ y la sub-capa produce $(0.2,\, -0.1)$, sale
+$(0.7,\, 0.4)$. La sub-capa no tiene que reconstruir el vector, solo proponer
+una corrección, y la información original no se pierde por el camino. Además
+ayuda a entrenar. Si al volver hacia atrás el gradiente se multiplicara en cada
+una de seis capas por $0.1$, llegaría una millonésima. La suma deja un camino
+paralelo por el que pasa multiplicado por 1.
+
+\subsubsection*{Normalización de capa}
+
+El segundo mecanismo es \textit{Layer Normalization}~\cite{ba2016layernorm}.
+Toma las componentes de un vector y las reescala para que tengan media 0 y
+desvío 1. Con $(2,\, 4,\, 6,\, 8)$, la media es 5 y el desvío $2.24$. Al restar
+la media y dividir por el desvío queda $(-1.34,\, -0.45,\, 0.45,\, 1.34)$. Se
+conserva qué componente es mayor que cuál, pero los números ya no crecen sin
+control de un bloque al siguiente. Después se aplican una escala y un
+desplazamiento que el modelo aprende. En el bloque, la normalización viene
+después de la suma:
+
+\[
+\text{salida} = \text{LayerNorm}\big(\bm{x} + \text{subcapa}(\bm{x})\big)
+\]
+
+\subsubsection*{Representación contextualizada}
 
 Una \textit{representación contextualizada} es el vector de un token después
 de haber incorporado información de su entorno. El embedding de
 \textit{Mancha} es el mismo en la frase ancla y en \textit{``Una mancha de
-vino''}; la salida de la atención, en cambio, no lo es. Supóngase que ese
+vino''}, pero la salida de la atención, en cambio, no lo es. Si se supone que ese
 embedding es $(0.5,\, 0.5)$, donde la primera componente se asocia con lugares
-y la segunda con marcas, y que la atención reparte un 60\,\% del peso en la
-propia palabra y un 40\,\% en la que la aclara:
+y la segunda con marcas.
+
+La salida de la atención de un token es una suma ponderada de los vectores de
+valor, $\bm{z}_i = \sum_j \alpha_{ij}\,\bm{v}_j$, como en la
+Ecuación~\ref{eq:attention}. Para simplificar, se toma como valor de cada token
+su propio embedding, con \textit{lugar} en $(1,\, 0)$ y \textit{vino} en
+$(0,\, 1)$, y se atiende solo a dos tokens. Los pesos $\alpha_{ij}$ salen de
+aplicar softmax a las puntuaciones $\bm{q}_i \cdot \bm{k}_j / \sqrt{d_k}$. Si
+\textit{Mancha} puntúa $0.41$ consigo misma y $0$ con la otra palabra, softmax
+da $0.6$ y $0.4$:
 
 \begin{align*}
     \bm{z}_{\text{frase ancla}} &= 0.6\,(0.5,\, 0.5) + 0.4\,(1,\, 0) = (0.7,\, 0.3)
@@ -188,7 +331,8 @@ automática o la generación de resúmenes. Consta de tres sub-capas:
     encoder, pero con una máscara causal que impide que el token en
     posición $t$ acceda a tokens en posiciones $t+1, t+2, \ldots$
     Esto garantiza la propiedad autoregresiva: el modelo genera cada
-    token condicionado únicamente en los anteriores.
+    token condicionado únicamente en los anteriores, como en la
+    Figura~\ref{fig:mascara_ejemplo}.
 
     \item \textbf{Multi-Head Cross-Attention:} en esta sub-capa, las
     \textit{queries} provienen del decoder (la secuencia generada hasta
@@ -199,6 +343,15 @@ automática o la generación de resúmenes. Consta de tres sub-capas:
 
     \item \textbf{Feed-Forward Network:} idéntica a la del encoder.
 \end{enumerate}
+
+Un ejemplo de traducción aclara la segunda sub-capa. La entrada es
+\textit{``En un lugar''} y el decoder ya escribió \textit{``In a''}. Para
+decidir la palabra siguiente, la consulta del token \textit{a} se compara con
+las claves de las tres palabras en español. Si los pesos fueran $0.05$ para
+\textit{En}, $0.15$ para \textit{un} y $0.80$ para \textit{lugar}, el decoder
+recibiría sobre todo el valor de \textit{lugar}, y eso favorece que escriba
+\textit{place}. La máscara actúa sobre el inglés ya escrito, y el texto en
+español se puede mirar completo. Los pesos son ilustrativos.
 
 Las tres sub-capas también están envueltas en conexiones residuales y
 Layer Normalization.
@@ -232,10 +385,10 @@ los dos componentes, dependiendo de la tarea:
 \input{figures/fig_variantes_transformer}
 
 La clasificación sigue lo que describe cada artículo: BERT se define como un
-encoder bidireccional~\cite{devlin2019bert}; T5, como una implementación
-encoder-decoder~\cite{raffel2019t5}; BART, como un encoder bidireccional
-seguido de un decoder autorregresivo~\cite{lewis2019bart}; GPT-3, como un
-modelo de lenguaje autorregresivo~\cite{brown2020gpt3}; y LLaMA usa atención
+encoder bidireccional~\cite{devlin2019bert}. T5, como una implementación
+encoder-decoder~\cite{raffel2019t5}. BART, como un encoder bidireccional
+seguido de un decoder autorregresivo~\cite{lewis2019bart}. GPT-3, como un
+modelo de lenguaje autorregresivo~\cite{brown2020gpt3}. Por último, LLaMA usa atención
 con máscara causal~\cite{touvron2023llama}.
 
 Las tres variantes comparten los mismos bloques fundamentales (embeddings,
@@ -280,7 +433,41 @@ El bloque no fija cuántos tokens puede procesar un modelo: las mismas matrices
 se aplican a secuencias de distinto largo. El límite es la \textit{longitud de
 contexto}, que se decide al diseñar y entrenar el modelo, y que está acotada
 sobre todo porque la atención compara cada token con todos los demás, con un
-costo que crece como $n^2$.
+costo que crece como $n^2$. Con $n$ tokens se calcula una puntuación por cada
+par, una tabla de $n \times n$. Con $n = 64$ son 4096 puntuaciones y con
+$n = 128$ son 16384, de modo que duplicar el texto cuadruplica el trabajo.
+
+\subsubsection*{De los hiperparámetros a la cantidad de parámetros}
+
+Un \textit{parámetro} es cada número que se aprende. La cifra que acompaña a un
+modelo, como 65B, es cuántos tiene, donde B son miles de millones y M millones.
+Casi todos están en los bloques. Si $d_{\text{ff}} = 4\,d_{\text{model}}$, cada
+bloque tiene unos $4\,d_{\text{model}}^2$ en las matrices de atención y
+$8\,d_{\text{model}}^2$ en la FFN. Sumando la matriz de embeddings y la de
+salida queda, aproximadamente,
+
+\[
+\text{parámetros} \approx 12\,N\,d_{\text{model}}^2 +
+2\,|\mathcal{V}|\,d_{\text{model}}
+\]
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Modelo} & $N$ & $d_{\text{model}}$ & $|\mathcal{V}|$ & \textbf{Parámetros} \\
+\midrule
+Prototipo & 2  & 128   & 65      & 410 mil \\
+LLaMA 65B~\cite{touvron2023llama} & 80 & 8192  & 32\,000 & 65B \\
+GPT-3~\cite{brown2020gpt3}        & 96 & 12288 & 50\,257 & 175B \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Lo que más pesa es $d_{\text{model}}$, porque entra al cuadrado.
+Duplicar $N$ duplica los parámetros, y duplicar $d_{\text{model}}$ los
+multiplica por cuatro. El número de cabezas casi no cambia la cuenta, porque
+las cabezas se reparten la misma dimensión. LLaMA usa una variante de la FFN con
+tres matrices más angostas, que llega a una cantidad parecida.
 
 Desde el artículo original, los modelos crecieron en parámetros y en contexto.
 La Tabla~\ref{tab:evolucion} muestra algunos hitos.
@@ -288,7 +475,7 @@ La Tabla~\ref{tab:evolucion} muestra algunos hitos.
 \begin{table}[H]
 \centering
 \caption{Algunos modelos posteriores al Transformer original. Parámetros del
-modelo más grande de cada artículo; n/d indica un dato no relevado.}
+modelo más grande de cada artículo. La sigla n/d indica un dato no relevado.}
 \label{tab:evolucion}
 \begin{tabularx}{\textwidth}{lXll}
 \toprule

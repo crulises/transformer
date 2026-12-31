@@ -75,7 +75,7 @@ parámetros mediante descenso del gradiente. La regla de actualización es:
 La función de pérdida $\mathcal{L}$ es un número que mide cuánto se equivoca
 la red: cuanto más chico, mejores son sus predicciones. Por eso entrenar
 consiste en buscar los parámetros que la llevan a un mínimo. Cada problema
-elige su propia pérdida; el prototipo de este trabajo usa la entropía cruzada
+elige su propia pérdida. El prototipo de este trabajo usa la entropía cruzada
 (Ecuación~\ref{eq:entropia_cruzada}).
 
 La flecha $\leftarrow$ indica asignación: el valor de la derecha se calcula
@@ -88,7 +88,7 @@ $\bm{w} \leftarrow \bm{w} - \eta \, \nabla \mathcal{L}(\bm{w})$. El gradiente
 apunta hacia donde la pérdida crece más rápido, y el signo menos hace avanzar
 en sentido contrario.
 
-Si $\eta$ es demasiado grande el proceso puede divergir u oscilar; si es
+Si $\eta$ es demasiado grande el proceso puede divergir u oscilar. Si es
 demasiado pequeño, la convergencia es lenta o puede quedar atrapada en
 mínimos locales subóptimos.
 
@@ -107,14 +107,14 @@ estructurales que los hacen inadecuados para procesar lenguaje natural:
     imposible adaptarse a oraciones de longitud variable sin pérdida de
     información~\cite{bengio2003neural}.
 
-    \item \textbf{Ausencia de codificación del orden.} La posición de cada
-    elemento en el vector de entrada no tiene representación interna
-    diferenciada: si se permutan los elementos, la red no puede distinguir
-    el nuevo orden del original. Para el lenguaje esto es crítico: \textit{``el
-    perro muerde al hombre''} y \textit{``el hombre muerde al perro''} son
-    semánticamente opuestas, pero un MLP que reciba las mismas palabras en
-    distinto orden producirá la misma activación interna si no hay codificación
-    posicional explícita~\cite{goodfellow2016deeplearning}.
+    \item \textbf{El orden no se generaliza.} Cada posición de la entrada tiene
+    sus propios pesos, así que el MLP sí distingue \textit{``el perro muerde
+    al hombre''} de \textit{``el hombre muerde al perro''}. El problema es que
+    lo aprendido en una posición no se transfiere a las demás: si una
+    expresión aparece en el entrenamiento siempre al comienzo de la ventana,
+    la red no la reconoce por eso al final. Además, la arquitectura no sabe qué
+    posiciones son vecinas, así que esa relación tendría que aprenderla por separado
+    para cada combinación.
 
     \item \textbf{Sin mecanismo relacional dinámico.} En un MLP los pesos son
     estáticos: la red no puede decidir en tiempo de inferencia a qué parte de
@@ -133,18 +133,48 @@ estructurales que los hacen inadecuados para procesar lenguaje natural:
 \subsection{Redes de Hopfield}
 \label{subsec:hopfield}
 
-Las redes de Hopfield~\cite{hopfield1982neural} son redes recurrentes
-completamente conectadas diseñadas como modelos de \textit{memoria asociativa}:
-dado un patrón de entrada incompleto o ruidoso, la red recupera el patrón
-almacenado más cercano. Cada unidad $s_i \in \{-1, +1\}$ se conecta
-simétricamente con todas las demás ($w_{ij} = w_{ji}$), y la dinámica del
-sistema minimiza una función de energía global:
+Las redes de Hopfield~\cite{hopfield1982neural} funcionan como una
+\textit{memoria asociativa}: guardan algunos patrones y, si se les muestra uno
+incompleto o con errores, devuelven el guardado que más se le parece. Es lo que
+ocurre al reconocer una canción a partir de unas pocas notas.
 
-\begin{equation}
-    E = -\frac{1}{2} \sum_{i \neq j} w_{ij} \, s_i \, s_j
-\end{equation}
+\subsubsection*{Las unidades y sus conexiones}
 
-La regla de actualización de cada neurona es:
+La red está formada por \textit{unidades}, o neuronas, y cada una está en uno
+de dos estados, $+1$ o $-1$. Pueden pensarse como los píxeles de una imagen en
+blanco y negro, donde $+1$ es un píxel oscuro y $-1$ uno claro. Que
+$s_i \in \{-1, +1\}$ significa solamente eso: el estado de la neurona $i$ es
+uno de esos dos valores. Un patrón es la lista de estados de todas las
+neuronas.
+
+Cada neurona está conectada con todas las demás. La conexión entre la $i$ y la
+$j$ tiene un peso $w_{ij}$, que vale lo mismo en los dos sentidos
+($w_{ij} = w_{ji}$). Un peso positivo indica que las dos neuronas tienden a
+estar en el mismo estado, y uno negativo, que tienden a estar en estados
+opuestos.
+
+\input{figures/fig_hopfield_red}
+
+\subsubsection*{Cómo se guarda un patrón}
+
+Los pesos no se ajustan con descenso del gradiente, como en el MLP: se
+calculan de una sola vez a partir de los patrones que se quieren guardar, con
+la regla de Hebb,
+
+\begin{equation*}
+    w_{ij} = \frac{1}{n} \sum_\mu \xi_i^\mu \xi_j^\mu \qquad (i \neq j)
+\end{equation*}
+
+\noindent donde $n$ es la cantidad de neuronas y $\xi^\mu$ es el patrón número
+$\mu$. Para el patrón $\xi^1 = [+1,-1,+1,-1]$, las neuronas 1 y 3 coinciden y
+reciben $w_{13} = +1/4$, mientras que las neuronas 1 y 2 difieren y reciben
+$w_{12} = -1/4$.
+
+\subsubsection*{Cómo recuerda}
+
+Para recuperar un patrón se colocan las neuronas en el estado de partida y se
+actualizan de a una. Cada neurona consulta a las demás: suma sus estados,
+ponderados por los pesos, y adopta el signo del resultado.
 
 \begin{equation}
     s_i \leftarrow \text{sgn}\!\left(\sum_{j} w_{ij} \, s_j\right)
@@ -152,24 +182,39 @@ La regla de actualización de cada neurona es:
 
 \noindent donde $\text{sgn}$ es la función signo: devuelve $+1$ si su
 argumento es positivo y $-1$ si es negativo. Si el argumento vale exactamente
-cero, la neurona conserva su estado.
+cero, la neurona conserva su estado. Por ejemplo, si se parte de
+$\bm{s} = [+1,+1,+1,-1]$, donde la segunda neurona tiene un error, la suma que
+recibe esa neurona es
 
-La red converge cuando ninguna actualización reduce la energía, es decir,
-cuando alcanza un mínimo local. Estos mínimos corresponden a los patrones
-almacenados durante el entrenamiento. La Figura~\ref{fig:hopfield_energia}
-muestra este paisaje de energía conceptualmente.
+\begin{equation*}
+    (-0.25)(+1) + (-0.25)(+1) + (+0.25)(-1) = -0.75
+\end{equation*}
+
+\noindent y como es negativa, $s_2$ pasa a $-1$: el error queda corregido.
+
+\subsubsection*{Por qué siempre se detiene: la energía}
+
+A cada estado de la red se le puede asignar un número, su \textit{energía},
+que mide cuánto contradicen los estados a los pesos:
+
+\begin{equation}
+    E = -\frac{1}{2} \sum_{i \neq j} w_{ij} \, s_i \, s_j
+\end{equation}
+
+En el ejemplo, el estado con error tiene $E = 0$ y el patrón guardado,
+$E = -1.5$. Con pesos simétricos, ninguna actualización de una neurona puede
+subir la energía. Por eso la red baja hasta un estado en el que ninguna
+neurona quiere cambiar, llamado \textit{mínimo local}, y ahí se detiene. Los
+patrones guardados son mínimos, aunque también pueden aparecer otros que no
+corresponden a ningún patrón. La Figura~\ref{fig:hopfield_energia} muestra
+esta idea como un paisaje con valles.
 
 \input{figures/fig_hopfield_energia}
 
-\subsubsection*{Ejemplo numérico: recuperación de un patrón}
+\subsubsection*{El ejemplo completo}
 
-Para ilustrar el mecanismo, considérese una red de 4 neuronas con un patrón
-almacenado $\xi^1 = [+1,-1,+1,-1]$. Los pesos se calculan mediante la regla
-de Hebb:
-$w_{ij} = \frac{1}{n} \sum_\mu \xi_i^\mu \xi_j^\mu$.
-Si se presenta la entrada ruidosa $\bm{s} = [+1,+1,+1,-1]$ (bit $s_2$
-invertido), la regla de actualización corrige el error en una sola iteración,
-recuperando el patrón original.
+La Figura~\ref{fig:hopfield_ejemplo} resume la recuperación del patrón
+$\xi^1$ a partir de la entrada con error.
 
 \input{figures/fig_hopfield_ejemplo}
 
@@ -195,70 +240,95 @@ una grilla discreta de baja dimensión (usualmente 2D), preservando la topologí
 del espacio original. Cada neurona de la grilla tiene asociado un vector de
 pesos $\bm{w}_i \in \mathbb{R}^d$ del mismo tamaño que los datos de entrada.
 
-Cada dato de entrada $\bm{x}$ es entonces un vector de $d$ números que lo
-describen. De un animal, por ejemplo, podrían ser su peso, su cantidad de
-patas y su velocidad. La grilla no calcula una salida a partir de $\bm{x}$ como
-una red de capas: cada neurona guarda en $\bm{w}_i$ un prototipo, y lo que se
-observa es cuál de ellos se parece más al dato. El tamaño de la grilla lo elige
-quien diseña el modelo.
+\subsubsection*{La idea}
+
+Si se tiene una colección de animales, de cada uno se pueden anotar
+dos características, el tamaño y la capacidad de volar, ambas en una escala de
+0 a 1. Cada animal queda descripto por una lista de números, que es una
+\textit{muestra} $\bm{x}$. Un elefante, grande y que no vuela, es
+$\bm{x} = (1,\, 0)$. La red nunca recibe el nombre del animal, solo esos
+números. En un caso real habría muchas más características, y por eso se habla
+de datos de alta dimensión.
+
+El mapa es una grilla de neuronas. Cada una guarda una lista de números del
+mismo largo que las muestras, sus \textit{pesos} $\bm{w}_i$, que puede leerse
+como el animal típico que esa neurona representa. Al comienzo los pesos se
+eligen al azar, así que ninguna neurona representa nada útil. Entrenar consiste
+en ir acomodando esos prototipos hasta que neuronas cercanas en la grilla
+representen animales parecidos.
 
 \subsubsection*{Proceso de entrenamiento}
 
-En cada iteración se presenta una muestra $\bm{x}$ y se identifican:
+En cada iteración se toma un animal de la colección y se hacen dos cosas:
 
 \begin{enumerate}
-    \item \textbf{Neurona ganadora (BMU):} aquella cuyo vector de pesos es más
-    cercano a $\bm{x}$ en distancia euclidiana:
+    \item \textbf{Elegir la neurona ganadora (BMU):} la que guarda los pesos
+    más parecidos a la muestra, medido como la distancia entre los dos puntos:
     $c = \arg\min_i \|\bm{x} - \bm{w}_i\|$.
 
-    \item \textbf{Actualización de la BMU y sus vecinas:} los pesos de la BMU
-    y las neuronas en su entorno se acercan a $\bm{x}$:
+    \item \textbf{Acercar la ganadora y sus vecinas:} sus pesos se mueven un
+    poco hacia la muestra,
     \begin{equation}
         \bm{w}_i(t{+}1) = \bm{w}_i(t) + \alpha(t)\,h_{ci}(t)\,
         [\bm{x}(t) - \bm{w}_i(t)]
     \end{equation}
-    donde $\alpha(t)$ es la tasa de aprendizaje y $h_{ci}(t)$ es la función
-    de vecindad (usualmente gaussiana), que decrece con la distancia en la
-    grilla entre la BMU $c$ y la neurona $i$.
 \end{enumerate}
 
-En la ecuación, $\bm{w}_i(t)$ son los pesos de la neurona $i$ antes de la
-iteración $t$ y $\bm{w}_i(t{+}1)$ los pesos después. La resta
-$\bm{x}(t) - \bm{w}_i(t)$ es el vector que apunta desde el prototipo hacia el
-dato, y $\alpha(t)\,h_{ci}(t)$, un número entre 0 y 1, dice qué fracción de ese
-camino se recorre. La vecindad gaussiana es
+La ecuación se lee así: los pesos nuevos, $\bm{w}_i(t{+}1)$, son los anteriores,
+$\bm{w}_i(t)$, más una fracción del camino que los separa de la muestra. El
+corchete es ese camino. La \textit{tasa de aprendizaje} $\alpha(t)$ dice cuánto
+se avanza en general, y la \textit{vecindad} $h_{ci}(t)$, cuánto le toca a cada
+neurona.
+
+\subsubsection*{El papel de la vecindad}
+
+Si solo se moviera la ganadora, cada neurona aprendería por su cuenta y los
+animales parecidos podrían terminar en puntas opuestas del mapa. La vecindad
+hace que el aprendizaje de la ganadora se contagie a las que la rodean en la
+grilla, y así las zonas contiguas terminan representando cosas parecidas. Vale
+1 para la ganadora y disminuye con la distancia en la grilla. La forma habitual
+es una campana gaussiana:
 
 \begin{equation*}
     h_{ci}(t) = \exp\!\left(-\frac{\|\bm{r}_c - \bm{r}_i\|^2}{2\,\sigma(t)^2}\right)
 \end{equation*}
 
-\noindent donde $\bm{r}_c$ y $\bm{r}_i$ son las posiciones de las dos neuronas
-\emph{en la grilla} y $\sigma(t)$ el ancho de la vecindad. La BMU recibe
-$h_{cc}=1$ y las neuronas lejanas casi cero. Tanto $\alpha(t)$ como
-$\sigma(t)$ disminuyen con el entrenamiento: primero se ordena el mapa a
-grandes rasgos y después se ajustan los detalles.
+\noindent donde $\bm{r}_c$ y $\bm{r}_i$ son las posiciones de la ganadora y de
+la neurona $i$ \emph{en la grilla}, y $\sigma(t)$ regula el ancho de la campana.
+Tanto $\alpha(t)$ como $\sigma(t)$ disminuyen con el entrenamiento: primero se
+ordena el mapa a grandes rasgos y después se ajustan los detalles.
 
-Un ejemplo reducido, con $d=2$ y tres neuronas. Se presenta
-$\bm{x} = (1,\,0)$:
+\subsubsection*{Un ejemplo}
+
+Se usa una grilla mínima de tres neuronas en fila, numeradas 1, 2 y 3, con
+pesos iniciales al azar, y se presenta el elefante. La neurona 1 resulta
+ganadora porque sus pesos son los más parecidos. La 2 es su \textit{vecina}
+porque está al lado en la grilla, y la 3 es la \textit{lejana} porque está dos
+lugares más allá. Con $\alpha = 0.5$, y una vecindad que vale $1$ para la
+ganadora, $0.5$ a un paso y $0.06$ a dos pasos:
 
 \begin{center}
 \begin{tabular}{llll}
 \toprule
 \textbf{Neurona} & \textbf{Pesos} & \textbf{Distancia a $\bm{x}$} & \textbf{Pesos nuevos} \\
 \midrule
-1 (BMU)    & $(0.9,\; 0.2)$ & $0.22$ & $(0.95,\; 0.10)$ \\
-2 (vecina) & $(0.5,\; 0.5)$ & $0.71$ & $(0.625,\; 0.375)$ \\
-3 (lejana) & $(0.2,\; 0.8)$ & $1.13$ & $(0.2,\; 0.8)$ \\
+1 (ganadora) & $(0.9,\; 0.2)$ & $0.22$ & $(0.95,\; 0.10)$ \\
+2 (vecina)   & $(0.5,\; 0.5)$ & $0.71$ & $(0.625,\; 0.375)$ \\
+3 (lejana)   & $(0.2,\; 0.8)$ & $1.13$ & $(0.225,\; 0.775)$ \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\noindent La neurona 1 es la ganadora porque su distancia es la menor. Con
-$\alpha = 0.5$, recorre la mitad del camino hacia $\bm{x}$ ($h=1$); la vecina,
-la cuarta parte ($h=0.5$), y la lejana no se mueve ($h \approx 0$).
+La ganadora recorre la mitad del camino hacia el elefante, la vecina la cuarta
+parte y la lejana apenas se mueve, como muestra la
+Figura~\ref{fig:som_pesos}.
 
-Tras muchas iteraciones, neuronas contiguas en la grilla responden a entradas
-similares: la topología del espacio de entrada queda reflejada en la grilla 2D.
+\input{figures/fig_som_pesos}
+
+Después se toma otro animal, por ejemplo un gorrión, y se repite. Tras muchas
+iteraciones, las neuronas contiguas en la grilla responden a animales
+parecidos. La Figura~\ref{fig:som_proceso} resume una iteración en una grilla
+más grande.
 
 \input{figures/fig_som_proceso}
 
@@ -282,6 +352,75 @@ es precursora directa del concepto de \textit{embedding} que describe la
 sección siguiente.
 
 %------------------------------------------------------------
+\subsection{De texto a tokens}
+\label{subsec:tokens}
+
+Las redes de las subsecciones anteriores reciben números, y un texto no lo es.
+El primer paso es cortarlo en piezas. Cada pieza se llama \textit{token} y es
+la unidad mínima que el modelo lee y predice. El conjunto de piezas distintas
+que el modelo conoce es su \textit{vocabulario} $\mathcal{V}$, y a cada una se
+le asigna un número entero que la identifica, su \textit{id}.
+
+Un token no es necesariamente una palabra, y tampoco es un vector. Es un trozo
+de texto. El vector con el que la red lo representa es su \textit{embedding},
+que se explica en la Subsección~\ref{subsec:embeddings}.
+
+\subsubsection*{Tres formas de cortar un texto}
+
+El mismo fragmento de la frase ancla se puede cortar de distintas maneras:
+
+\begin{center}
+\small
+\begin{tabular}{lll}
+\toprule
+\textbf{Unidad} & \textbf{Tokens de ``un lugar''} & \textbf{Consecuencia} \\
+\midrule
+Palabra    & \texttt{un}, \texttt{lugar} & Vocabulario enorme, falla ante palabras nuevas \\
+Carácter   & \texttt{u n \textvisiblespace{} l u g a r} & Vocabulario mínimo, secuencias largas \\
+Subpalabra & \texttt{un}, \texttt{\textvisiblespace{}lu}, \texttt{gar} & Punto intermedio \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent El símbolo \texttt{\textvisiblespace} representa un espacio, que
+también es parte del texto. El corte en subpalabras de la tabla es
+ilustrativo, porque depende del texto con el que se haya construido el
+vocabulario.
+
+\subsubsection*{Byte pair encoding (BPE)}
+
+Una forma muy usada de obtener subpalabras es
+\textit{byte pair encoding}~\cite{sennrich2016bpe}. Se empieza con un
+vocabulario de caracteres sueltos y se repite un paso: buscar el par de piezas
+contiguas que más veces aparece en el texto y unirlo en una pieza nueva. El
+nombre viene de una técnica de compresión de datos.
+
+Sea un texto mínimo en el que \textit{lugar} aparece 3 veces,
+\textit{hogar} 2 y \textit{mar} 2:
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Paso} & \textbf{Par más frecuente} & \textbf{Cómo quedan las palabras} \\
+\midrule
+Inicio & --- & \texttt{l u g a r}, \texttt{h o g a r}, \texttt{m a r} \\
+1 & \texttt{a r}, 7 veces  & \texttt{l u g ar}, \texttt{h o g ar}, \texttt{m ar} \\
+2 & \texttt{g ar}, 5 veces & \texttt{l u gar}, \texttt{h o gar}, \texttt{m ar} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent El proceso se detiene al llegar al tamaño de vocabulario elegido. Las
+uniones aprendidas se guardan en orden y se aplican a cualquier texto nuevo.
+Así, \textit{rogar}, que no estaba en el texto, se corta como \texttt{r},
+\texttt{o}, \texttt{gar}.
+
+El prototipo de este trabajo usa un token por carácter. El vocabulario es
+pequeño, se construye recorriendo el corpus una sola vez y permite
+concentrarse en la arquitectura, al costo de trabajar con secuencias más
+largas.
+
+%------------------------------------------------------------
 \subsection{Representaciones distribuidas y embeddings}
 \label{subsec:embeddings}
 
@@ -294,7 +433,8 @@ bloque de procesamiento de todo Transformer.
 \subsubsection*{Representación one-hot}
 
 La alternativa más simple es la codificación \textit{one-hot}: cada token
-recibe un vector de dimensión $|\mathcal{V}|$ (tamaño del vocabulario) con
+del vocabulario de la Subsección~\ref{subsec:tokens} recibe un vector de
+dimensión $|\mathcal{V}|$ (tamaño del vocabulario) con
 un único componente igual a 1 en la posición correspondiente y 0 en el resto.
 Esta representación es dispersa, no captura ninguna relación semántica entre
 tokens, y la distancia euclídea entre cualquier par de tokens es idéntica
@@ -302,7 +442,8 @@ tokens, y la distancia euclídea entre cualquier par de tokens es idéntica
 
 \subsubsection*{Proyección mediante una matriz de embeddings}
 
-Un \textit{embedding} proyecta cada token a un vector denso de dimensión
+\textit{Proyectar} un vector significa multiplicarlo por una matriz para
+obtener otro, en general de distinto tamaño. Un \textit{embedding} proyecta cada token a un vector denso de dimensión
 $d_{\text{model}} \ll |\mathcal{V}|$ mediante una matriz de embeddings
 $E \in \mathbb{R}^{d_{\text{model}} \times |\mathcal{V}|}$, aprendida durante
 el entrenamiento:
@@ -319,18 +460,30 @@ aprendido. En este espacio, tokens semánticamente similares quedan próximos
 entre sí, y ciertas relaciones semánticas se expresan como operaciones
 vectoriales regulares.
 
-La matriz $E$ no se arma a mano. Empieza con números aleatorios y se aprende
-junto con el resto de la red, con la misma regla de descenso del gradiente de
-la Sección~\ref{subsec:mlp}: cada vez que el modelo se equivoca al predecir,
-las columnas de los tokens que participaron se corrigen un poco. Por ejemplo,
-si el vector de un token es $(0.5,\, 0.5)$, su gradiente es $(0.2,\, -0.4)$ y
-$\eta = 0.5$, el nuevo vector es $(0.4,\, 0.7)$. Los tokens que se usan en
-contextos parecidos reciben correcciones parecidas, y por eso terminan cerca.
-Nadie le indica al modelo qué significa cada componente. word2vec aprende los
-vectores en una tarea aparte, prediciendo palabras
-vecinas~\cite{mikolov2013word2vec}; un Transformer los aprende dentro de su
-propia tarea. En el prototipo, que trabaja con caracteres, la cercanía
-reflejará cómo se usan las letras y no el significado de las palabras.
+\subsubsection*{Cómo se obtiene la matriz de embeddings}
+
+La matriz $E$ no se arma a mano. Para entender de dónde sale conviene recordar
+qué significa \textit{entrenar}. Se le muestra al modelo un fragmento de texto,
+el modelo intenta predecir el token que sigue, se mide cuánto se equivocó y se
+corrigen sus números para que la próxima vez se equivoque menos, con la regla
+de descenso del gradiente de la Subsección~\ref{subsec:mlp}. Esto se repite
+muchísimas veces.
+
+Los números de $E$ son parte de lo que se corrige. Empiezan al azar y, en cada
+repetición, las columnas de los tokens que participaron se ajustan un poco.
+Por ejemplo, si el vector de un token es $(0.5,\, 0.5)$, su gradiente es
+$(0.2,\, -0.4)$ y $\eta = 0.5$, el nuevo vector es $(0.4,\, 0.7)$. Los tokens
+que se usan en contextos parecidos reciben correcciones parecidas, y por eso
+terminan cerca. Nadie le indica al modelo qué significa cada componente.
+
+Hay dos momentos en los que se pueden aprender estos vectores. En
+word2vec~\cite{mikolov2013word2vec} se entrena primero una red pequeña cuya
+única tarea es predecir las palabras vecinas de cada palabra, y los vectores
+obtenidos se reutilizan después en otros modelos. En un Transformer no hay un
+paso previo, ya que la matriz empieza al azar y se ajusta mientras todo el
+modelo aprende a predecir el token siguiente. En el prototipo, que trabaja con
+caracteres, la cercanía reflejará cómo se usan las letras y no el significado
+de las palabras.
 
 \input{figures/fig_proyeccion_embedding}
 
@@ -344,33 +497,84 @@ capturar relaciones lingüísticas.
 \subsection{Redes recurrentes: el puente histórico}
 \label{subsec:rnn}
 
-Antes de la aparición de los Transformers, las redes neuronales recurrentes
-(RNNs) y sus variantes (LSTM~\cite{hochreiter1997lstm} y GRU) representaban
-el estado del arte en el modelado de secuencias. Estas arquitecturas
-incorporan un estado oculto $h_t$ que se actualiza en cada paso temporal
-acumulando información de la secuencia pasada:
+Las redes vistas hasta aquí reciben una entrada de tamaño fijo, y un texto
+puede tener cualquier largo. Las redes neuronales recurrentes (RNN) resuelven
+esto leyendo un token por vez, como quien lee una oración de izquierda a derecha
+y va guardando una idea de lo leído. Esa memoria es un vector llamado
+\textit{estado oculto} $\bm{h}_t$. Antes de los Transformers, las RNN y sus
+variantes (LSTM~\cite{hochreiter1997lstm} y GRU) eran la herramienta principal
+para modelar secuencias.
+
+\subsubsection*{La recurrencia}
+
+\textit{Recurrente} quiere decir que la salida de un paso vuelve a entrar en el
+siguiente. En cada paso $t$ se calcula
 
 \begin{equation}
-    h_t = \varphi(W_h \, h_{t-1} + W_x \, x_t + b)
+    \bm{h}_t = \varphi(\textcolor{ffnT}{W_h}\,\bm{h}_{t-1} +
+    \textcolor{embT}{W_x}\,\bm{x}_t + \bm{b})
 \end{equation}
 
-Sin embargo, presentan dos problemas estructurales que los Transformers
-resuelven directamente:
+\noindent donde cada término tiene un papel:
 
-\begin{enumerate}
-    \item \textbf{Gradiente desvanecido.} Al propagar el error hacia atrás
-    en el tiempo, el gradiente se multiplica repetidamente por pesos pequeños
-    y se atenúa exponencialmente, haciendo que las dependencias muy lejanas
-    sean virtualmente invisibles para el optimizador.
+\begin{itemize}
+    \item $\bm{x}_t$ es el vector del token que se lee en el paso $t$.
+    \item $\bm{h}_{t-1}$ es la memoria de todo lo leído antes.
+    \item $\textcolor{ffnT}{W_h}$ decide qué se conserva de esa memoria.
+    \item $\textcolor{embT}{W_x}$ decide qué se toma del token nuevo.
+    \item $\bm{b}$ es el sesgo y $\varphi$ una función de activación, como la
+    tangente hiperbólica, que mantiene los valores entre $-1$ y $1$.
+\end{itemize}
 
-    \item \textbf{Procesamiento secuencial obligatorio.} El paso $t$ depende
-    del paso $t{-}1$: no hay forma de paralelizar el cómputo sobre la
-    secuencia. En secuencias largas, esto hace el entrenamiento prohibitivamente
-    lento.
-\end{enumerate}
+\noindent La Figura~\ref{fig:rnn} muestra la misma ecuación aplicada tres veces.
 
-La eliminación de ambas limitaciones es una de las motivaciones centrales
-del diseño de los Transformers.
+\input{figures/fig_rnn}
+
+\subsubsection*{Un ejemplo}
+
+Para seguir la cuenta se reduce cada vector a un solo número, con $W_h = 0.5$,
+$W_x = 1$, $b = 0$ y $\varphi = \tanh$. La entrada vale 1 en el primer paso y 0
+en los dos siguientes, de modo que solo el primer token aporta información:
+
+\begin{center}
+\begin{tabular}{clc}
+\toprule
+\textbf{Paso} & \textbf{Cuenta} & \textbf{Estado} $h_t$ \\
+\midrule
+1 & $\tanh(0.5 \cdot 0 + 1)$    & $0.76$ \\
+2 & $\tanh(0.5 \cdot 0.76 + 0)$ & $0.36$ \\
+3 & $\tanh(0.5 \cdot 0.36 + 0)$ & $0.18$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent El rastro del primer token sigue presente en el paso 3, pero cada vez
+más débil.
+
+\subsubsection*{Primer problema: el gradiente desvanecido}
+
+Para aprender que un token temprano importaba, la corrección del error tiene que
+viajar hacia atrás, paso por paso, hasta llegar a él. En cada paso se multiplica
+por un factor, que en este ejemplo es $(1 - h_t^2)\,W_h$. Del paso 3 al 2 vale
+$0.48$ y del 2 al 1, $0.43$, así que al primer paso llega apenas el 21\,\%
+($0.48 \times 0.43$). Con veinte pasos y factores de a lo sumo $0.5$, llega
+menos de una millonésima. La red casi no puede aprender relaciones entre tokens
+lejanos~\cite{bengio1994gradient,pascanu2013difficulty}. Cuando los factores son
+mayores que 1 ocurre lo contrario y el gradiente crece sin control. Las LSTM
+atenúan el desvanecimiento con un camino de memoria que se corrige con
+compuertas~\cite{hochreiter1997lstm}.
+
+\subsubsection*{Segundo problema: el procesamiento secuencial}
+
+Para calcular $\bm{h}_3$ hace falta $\bm{h}_2$, y para este, $\bm{h}_1$. Los
+pasos de una secuencia no se pueden calcular a la vez, aunque el hardware pueda
+hacer miles de operaciones en paralelo, y en textos largos el entrenamiento se
+vuelve lento~\cite{vaswani2017attention}.
+
+El Transformer prescinde de la recurrencia. Cada token puede consultar
+directamente a cualquiera de los anteriores, sin pasar por los intermedios, y
+todas las posiciones de una secuencia se calculan a la vez durante el
+entrenamiento~\cite{vaswani2017attention}.
 
 %------------------------------------------------------------
 \subsection{Síntesis comparativa}
@@ -384,7 +588,9 @@ arquitectura frente a los requisitos del procesamiento del lenguaje natural.
 \caption{Comparación de capacidades de los modelos clásicos frente a los
 requisitos del procesamiento del lenguaje natural.}
 \label{tab:comparacion_clasicos}
-\begin{tabularx}{\textwidth}{lXXXX}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccc}
 \toprule
 \textbf{Modelo} & \textbf{Maneja secuencias} & \textbf{Contexto global} & \textbf{Dependencias largas} & \textbf{Paralelizable} \\
 \midrule
@@ -396,7 +602,7 @@ RNN / LSTM           & Sí       & Parcial  & Limitado & No      \\
 \midrule
 \textbf{Transformer} & \textbf{Sí} & \textbf{Sí} & \textbf{Sí} & \textbf{Sí} \\
 \bottomrule
-\end{tabularx}
+\end{tabular}
 \end{table}
 
 La ausencia de un mecanismo capaz de combinar las cuatro propiedades de la

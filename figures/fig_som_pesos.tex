@@ -1,0 +1,51 @@
+% ============================================================
+% fig_som_pesos.tex: Pesos de tres neuronas antes y despues de una iteracion
+% Mismos numeros que la tabla del texto (verify/salida.py).
+% Uso: \input{figures/fig_som_pesos}
+% ============================================================
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    antes/.style={circle, draw=atnT, fill=white, thick, inner sep=2.5pt},
+    despues/.style={circle, draw=atnT, fill=atnT, inner sep=2.5pt},
+    mov/.style={-{Stealth}, errT, thick},
+    lbl/.style={font=\scriptsize}
+]
+\begin{scope}[x=7cm, y=6cm]
+\draw[-{Stealth}, thick] (0,0) -- (1.18,0) node[below, font=\footnotesize] {tama\~no};
+\draw[-{Stealth}, thick] (0,0) -- (0,1.05) node[above, font=\footnotesize] {vuelo};
+\node[lbl, below] at (1,0) {1};
+\node[lbl, left]  at (0,1) {1};
+\node[lbl, below left] at (0,0) {0};
+
+% Vecindad en la grilla: 1 - 2 - 3
+\draw[neuL, dashed] (0.9,0.2) -- (0.5,0.5) -- (0.2,0.8);
+
+% Antes
+\node[antes] (a1) at (0.9,0.2) {};
+\node[antes] (a2) at (0.5,0.5) {};
+\node[antes] (a3) at (0.2,0.8) {};
+
+% Despues
+\node[despues] (d1) at (0.95,0.10) {};
+\node[despues] (d2) at (0.625,0.375) {};
+\node[despues] (d3) at (0.225,0.775) {};
+
+\draw[mov] (a1) -- (d1);
+\draw[mov] (a2) -- (d2);
+
+\node[star, star points=5, star point ratio=2.2, draw=salT, fill=salT,
+      inner sep=1.8pt] at (1,0) {};
+\node[lbl, salT, anchor=south west] at (1.01,0.01) {$\bm{x}$: elefante};
+
+\node[lbl, anchor=south west] at (0.91,0.21) {$w_1$ (ganadora)};
+\node[lbl, anchor=south west] at (0.51,0.51) {$w_2$ (vecina)};
+\node[lbl, anchor=south west] at (0.22,0.81) {$w_3$ (lejana)};
+\end{scope}
+\end{tikzpicture}
+\caption{Pesos de tres neuronas antes (c\'irculo vac\'io) y despu\'es
+(c\'irculo lleno) de presentar un elefante. La ganadora y su vecina se acercan
+a $\bm{x}$, y la lejana casi no se mueve. La l\'inea punteada une las neuronas
+que son contiguas en la grilla.}
+\label{fig:som_pesos}
+\end{figure}

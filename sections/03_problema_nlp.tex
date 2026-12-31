@@ -30,11 +30,12 @@ subsecciones siguientes.
 \subsection{El lenguaje como secuencia de símbolos discretos}
 \label{subsec:lenguaje_secuencia}
 
-El lenguaje natural se expresa como secuencias de unidades discretas:
-palabras, subpalabras o caracteres, denominados genéricamente
-\textit{tokens}. A diferencia de una señal continua, cada token pertenece
-a un vocabulario finito $\mathcal{V}$ y su representación numérica inmediata
-(\textit{one-hot}) no captura ninguna relación con los demás tokens.
+El lenguaje natural llega al modelo como una secuencia de \textit{tokens},
+definidos en la Subsección~\ref{subsec:tokens} junto con las formas de cortar un
+texto. Lo que importa aquí es que a diferencia de una señal continua, cada token
+pertenece a un vocabulario finito $\mathcal{V}$, y que su representación
+numérica inmediata (\textit{one-hot}) no captura ninguna relación con los demás
+tokens.
 
 Más aún, el lenguaje es fundamentalmente \textit{variable en longitud}: una
 oración puede tener 3 tokens o 300. Esto contrasta con los MLPs, que
@@ -54,16 +55,18 @@ ambigüedad ocurre a múltiples niveles:
 
 \begin{itemize}
     \item \textbf{Léxica:} una misma palabra tiene distintos significados
-    (\textit{polisemia}). Ejemplo: \textit{Mancha} puede ser una región
+    (\textit{polisemia})~\cite{navigli2009wsd}. Ejemplo: \textit{Mancha} puede ser una región
     geográfica, como en la frase ancla, o una marca de suciedad.
 
     \item \textbf{Sintáctica:} una misma oración admite distintas
-    estructuras gramaticales. Ejemplo: \textit{``Vi al espía con el
+    estructuras gramaticales~\cite{church1982ambiguity}. Ejemplo: \textit{``Vi al espía con el
     telescopio''} puede significar que yo usé el telescopio, o que el
     espía lo tenía.
 
     \item \textbf{Pragmática:} el significado depende del contexto
-    situacional más allá del texto mismo.
+    situacional más allá del texto mismo~\cite{levinson1983pragmatics}.
+    Ejemplo: \textit{``¿Podés cerrar la puerta?''} tiene forma de pregunta
+    sobre una capacidad, pero por lo general es un pedido.
 \end{itemize}
 
 \input{figures/fig_ambiguedad}
@@ -82,7 +85,8 @@ contextualización dinámica.
 En el lenguaje natural, dos elementos de una oración pueden estar
 relacionados gramaticalmente o semánticamente aunque estén separados por
 muchos otros tokens. Estas relaciones se denominan \textit{dependencias de
-largo alcance} y son ubicuas en el lenguaje real~\cite{bengio2003neural}.
+largo alcance}. Son frecuentes en el lenguaje y difíciles de aprender para un
+modelo que propaga la información paso a paso~\cite{bengio1994gradient}.
 
 La frase ancla contiene un ejemplo claro:
 
@@ -119,19 +123,26 @@ fundamental. Considérense los pares, construidos reordenando palabras de la fra
 \end{tabular}
 \end{center}
 
-Ambos pares contienen exactamente los mismos tokens; el significado cambia
+Ambos pares contienen exactamente los mismos tokens, pero el significado cambia
 radicalmente con el orden. Esto implica que cualquier modelo que procese los
 tokens como un conjunto desordenado (es decir, que sea \textit{invariante a
 permutaciones}) no puede distinguir secuencias que difieren solo en el
 orden de sus tokens.
 
-Los MLPs son invariantes a permutaciones salvo que la posición esté
-codificada explícitamente en la entrada. Las RNNs incorporan el orden
-implícitamente a través del estado oculto secuencial, pero al costo de
-procesar los tokens uno a uno. Los Transformers deben resolver este problema
-de una tercera forma: codificando el orden \textit{explícitamente} sin
-sacrificar el paralelismo~\cite{vaswani2017attention}. Esta solución, la codificación posicional, se
-describe en la Sección~\ref{sec:arquitectura_transformer}.
+Las arquitecturas vistas resuelven el orden de formas distintas. Un MLP con
+ventana fija lo distingue, porque cada posición tiene sus propios pesos, pero
+no transfiere lo aprendido de una posición a otra, ya que tendría que aprender
+las mismas reglas por separado en cada
+lugar~\cite[cap.~10]{goodfellow2016deeplearning}. Las RNNs incorporan el orden
+a través del estado oculto, que se actualiza token por
+token~\cite{elman1990structure}, al costo de no poder procesar la secuencia en
+paralelo~\cite{vaswani2017attention}. La atención sin información de
+posición, en cambio, no distingue el orden: si se reordenan los tokens, sus
+salidas se reordenan igual y no cambian de valor. Los Transformers, basados en
+atención, deben por eso codificar el orden \textit{explícitamente}, sin
+sacrificar el paralelismo~\cite{vaswani2017attention}. Esta solución, la
+codificación posicional, se describe en la
+Sección~\ref{sec:arquitectura_transformer}.
 
 %------------------------------------------------------------
 \subsection{Correferencialidad}
@@ -142,7 +153,7 @@ texto refieren a la misma entidad. El caso más común son los pronombres. En
 la frase ancla, el relativo \textit{cuyo} (\textit{``de cuyo nombre''}) remite
 a \textit{lugar}: sin establecer esa relación, no se sabe de qué nombre no
 quiere acordarse el narrador. Gramaticalmente, \textit{cuyo} podría
-remitir también a \textit{Mancha}, el sustantivo más cercano; la lectura
+remitir también a \textit{Mancha}, el sustantivo más cercano, aunque la lectura
 habitual es \textit{lugar}, la aldea cuyo nombre se omite. Que la elección
 dependa del contexto es una ambigüedad más que el modelo debe resolver.
 

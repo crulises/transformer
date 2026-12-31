@@ -31,8 +31,8 @@ assert cerca(softmax(puntuaciones), [0.67, 0.24, 0.09])
 x = (1, 0)
 pesos = [(0.9, 0.2), (0.5, 0.5), (0.2, 0.8)]
 assert cerca([math.dist(x, w) for w in pesos], [0.22, 0.71, 1.13])
-nuevos = [[wi + 0.5 * h * (xi - wi) for wi, xi in zip(w, x)] for w, h in zip(pesos, (1, 0.5, 0))]
-for n, esperado in zip(nuevos, [(0.95, 0.10), (0.625, 0.375), (0.2, 0.8)]):
+nuevos = [[wi + 0.5 * h * (xi - wi) for wi, xi in zip(w, x)] for w, h in zip(pesos, (1, 0.5, 0.0625))]
+for n, esperado in zip(nuevos, [(0.95, 0.10), (0.625, 0.375), (0.225, 0.775)]):
     assert all(abs(a - b) < 1e-9 for a, b in zip(n, esperado))
 # cap 2: actualizacion de un embedding
 assert cerca([e - 0.5 * g for e, g in zip((0.5, 0.5), (0.2, -0.4))], [0.4, 0.7])
