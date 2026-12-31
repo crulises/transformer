@@ -34,8 +34,8 @@ Etiquetas (cada una es un release que termina con PDF limpio y tag de git):
 - [x] [R1] Portada: universidad, docente y fecha fija Diciembre 2026
 - [ ] [R1] Tag r1
 
-- [ ] [R2] Nueva seccion De texto a tokens entre el cap 2 y el cap 3: que es un token, niveles (palabra, subpalabra, caracter), construccion del vocabulario, ejemplo con la frase ancla
-- [ ] [R2] Ejemplo breve de BPE en la seccion de tokens y por que el prototipo usa caracteres
+- [x] [R2] Nueva seccion De texto a tokens entre el cap 2 y el cap 3: que es un token, niveles (palabra, subpalabra, caracter), construccion del vocabulario, ejemplo con la frase ancla
+- [x] [R2] Ejemplo breve de BPE en la seccion de tokens y por que el prototipo usa caracteres
 - [ ] [R2] Figura fig_hilo_conductor: la frase ancla recorriendo tokens, ids, embeddings, posicion, atencion, bloque y siguiente caracter
 - [ ] [R2] Introduccion: mapa del recorrido con fig_hilo_conductor
 - [ ] [R2] Cada capitulo abre indicando en que etapa del hilo conductor estamos
@@ -112,13 +112,13 @@ Etiquetas (cada una es un release que termina con PDF limpio y tag de git):
 - [x] [R2] 2.4: ilustrar w_i antes y despues de una actualizacion
 - [x] [R2] 2.4: rehacer el ejemplo numerico con datos reconocibles y decir de donde salen la vecina y la lejana
 - [ ] [R4] 2.4: ejemplo en codigo de un SOM con visualizacion
-- [ ] [R2] 2.5: aclarar que token no es lo mismo que palabra ni que su vector
-- [ ] [R2] 2.5: explicar el entrenamiento antes de decir que E se aprende, y que significa aprender en una tarea aparte o propia
+- [x] [R2] 2.5: aclarar que token no es lo mismo que palabra ni que su vector
+- [x] [R2] 2.5: explicar el entrenamiento antes de decir que E se aprende, y que significa aprender en una tarea aparte o propia
 - [ ] [R2] Todo el texto: reemplazar los punto y coma por comas o reescribir la frase
 - [ ] [R2] 2.6: ampliar las redes recurrentes con un grafico anotado que relacione cada parte de la ecuacion
 - [ ] [R2] 2.6: citar los dos problemas estructurales, verificando la fuente
 - [x] [R2] 2.7: cabeceras de la tabla mas chicas y sin cortes de palabra
-- [ ] [R2] 2.5 y 3.1: definir token en un solo lugar, con las formas de tokenizar, y referenciarlo desde el otro
+- [x] [R2] 2.5 y 3.1: definir token en un solo lugar, con las formas de tokenizar, y referenciarlo desde el otro
 - [ ] [R2] 3.2: la punta de la flecha se superpone con los globos en la figura de ambiguedad
 - [ ] [R2] 3.2: citar cada tipo de ambiguedad
 - [ ] [R2] 3.4: citar el comportamiento de MLP y RNN frente al orden
@@ -157,7 +157,7 @@ Etiquetas (cada una es un release que termina con PDF limpio y tag de git):
 - [ ] [R2] 5.3: relacionar la red feed-forward con el MLP y la no linealidad
 - [ ] [R2] 5.3: ilustrar la ecuacion de la FFN y la idea de memoria de patrones
 - [ ] [R2] 5.3: explicar conexiones residuales y normalizacion de capa con ejemplos
-- [ ] [R2] 5.3: cambiar Supongase por Si se supone
+- [x] [R2] 5.3: cambiar Supongase por Si se supone
 - [ ] [R2] 5.3: mostrar de donde salen los numeros del ejemplo de Mancha y vino, con su ecuacion
 - [ ] [R2] 5.4: ejemplos de la mascara y de la atencion cruzada
 - [ ] [R2] 5.7: relacionar las dimensiones del modelo con la cantidad de parametros publicada

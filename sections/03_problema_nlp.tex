@@ -30,11 +30,12 @@ subsecciones siguientes.
 \subsection{El lenguaje como secuencia de símbolos discretos}
 \label{subsec:lenguaje_secuencia}
 
-El lenguaje natural se expresa como secuencias de unidades discretas:
-palabras, subpalabras o caracteres, denominados genéricamente
-\textit{tokens}. A diferencia de una señal continua, cada token pertenece
-a un vocabulario finito $\mathcal{V}$ y su representación numérica inmediata
-(\textit{one-hot}) no captura ninguna relación con los demás tokens.
+El lenguaje natural llega al modelo como una secuencia de \textit{tokens},
+definidos en la Subsección~\ref{subsec:tokens} junto con las formas de cortar un
+texto. Lo que importa aquí es que a diferencia de una señal continua, cada token
+pertenece a un vocabulario finito $\mathcal{V}$, y que su representación
+numérica inmediata (\textit{one-hot}) no captura ninguna relación con los demás
+tokens.
 
 Más aún, el lenguaje es fundamentalmente \textit{variable en longitud}: una
 oración puede tener 3 tokens o 300. Esto contrasta con los MLPs, que

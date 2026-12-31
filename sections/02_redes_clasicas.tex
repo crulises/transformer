@@ -242,7 +242,7 @@ pesos $\bm{w}_i \in \mathbb{R}^d$ del mismo tamaño que los datos de entrada.
 
 \subsubsection*{La idea}
 
-Supóngase que se tiene una colección de animales y que de cada uno se anotan
+Si se tiene una colección de animales, de cada uno se pueden anotar
 dos características, el tamaño y la capacidad de volar, ambas en una escala de
 0 a 1. Cada animal queda descripto por una lista de números, que es una
 \textit{muestra} $\bm{x}$. Un elefante, grande y que no vuela, es
@@ -352,6 +352,75 @@ es precursora directa del concepto de \textit{embedding} que describe la
 sección siguiente.
 
 %------------------------------------------------------------
+\subsection{De texto a tokens}
+\label{subsec:tokens}
+
+Las redes de las subsecciones anteriores reciben números, y un texto no lo es.
+El primer paso es cortarlo en piezas. Cada pieza se llama \textit{token} y es
+la unidad mínima que el modelo lee y predice. El conjunto de piezas distintas
+que el modelo conoce es su \textit{vocabulario} $\mathcal{V}$, y a cada una se
+le asigna un número entero que la identifica, su \textit{id}.
+
+Un token no es necesariamente una palabra, y tampoco es un vector. Es un trozo
+de texto. El vector con el que la red lo representa es su \textit{embedding},
+que se explica en la Subsección~\ref{subsec:embeddings}.
+
+\subsubsection*{Tres formas de cortar un texto}
+
+El mismo fragmento de la frase ancla se puede cortar de distintas maneras:
+
+\begin{center}
+\small
+\begin{tabular}{lll}
+\toprule
+\textbf{Unidad} & \textbf{Tokens de ``un lugar''} & \textbf{Consecuencia} \\
+\midrule
+Palabra    & \texttt{un}, \texttt{lugar} & Vocabulario enorme, falla ante palabras nuevas \\
+Carácter   & \texttt{u n \textvisiblespace{} l u g a r} & Vocabulario mínimo, secuencias largas \\
+Subpalabra & \texttt{un}, \texttt{\textvisiblespace{}lu}, \texttt{gar} & Punto intermedio \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent El símbolo \texttt{\textvisiblespace} representa un espacio, que
+también es parte del texto. El corte en subpalabras de la tabla es
+ilustrativo, porque depende del texto con el que se haya construido el
+vocabulario.
+
+\subsubsection*{Byte pair encoding (BPE)}
+
+Una forma muy usada de obtener subpalabras es
+\textit{byte pair encoding}~\cite{sennrich2016bpe}. Se empieza con un
+vocabulario de caracteres sueltos y se repite un paso: buscar el par de piezas
+contiguas que más veces aparece en el texto y unirlo en una pieza nueva. El
+nombre viene de una técnica de compresión de datos.
+
+Sea un texto mínimo en el que \textit{lugar} aparece 3 veces,
+\textit{hogar} 2 y \textit{mar} 2:
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Paso} & \textbf{Par más frecuente} & \textbf{Cómo quedan las palabras} \\
+\midrule
+Inicio & --- & \texttt{l u g a r}, \texttt{h o g a r}, \texttt{m a r} \\
+1 & \texttt{a r}, 7 veces  & \texttt{l u g ar}, \texttt{h o g ar}, \texttt{m ar} \\
+2 & \texttt{g ar}, 5 veces & \texttt{l u gar}, \texttt{h o gar}, \texttt{m ar} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent El proceso se detiene al llegar al tamaño de vocabulario elegido. Las
+uniones aprendidas se guardan en orden y se aplican a cualquier texto nuevo.
+Así, \textit{rogar}, que no estaba en el texto, se corta como \texttt{r},
+\texttt{o}, \texttt{gar}.
+
+El prototipo de este trabajo usa un token por carácter. El vocabulario es
+pequeño, se construye recorriendo el corpus una sola vez y permite
+concentrarse en la arquitectura, al costo de trabajar con secuencias más
+largas.
+
+%------------------------------------------------------------
 \subsection{Representaciones distribuidas y embeddings}
 \label{subsec:embeddings}
 
@@ -364,7 +433,8 @@ bloque de procesamiento de todo Transformer.
 \subsubsection*{Representación one-hot}
 
 La alternativa más simple es la codificación \textit{one-hot}: cada token
-recibe un vector de dimensión $|\mathcal{V}|$ (tamaño del vocabulario) con
+del vocabulario de la Subsección~\ref{subsec:tokens} recibe un vector de
+dimensión $|\mathcal{V}|$ (tamaño del vocabulario) con
 un único componente igual a 1 en la posición correspondiente y 0 en el resto.
 Esta representación es dispersa, no captura ninguna relación semántica entre
 tokens, y la distancia euclídea entre cualquier par de tokens es idéntica
@@ -372,7 +442,8 @@ tokens, y la distancia euclídea entre cualquier par de tokens es idéntica
 
 \subsubsection*{Proyección mediante una matriz de embeddings}
 
-Un \textit{embedding} proyecta cada token a un vector denso de dimensión
+\textit{Proyectar} un vector significa multiplicarlo por una matriz para
+obtener otro, en general de distinto tamaño. Un \textit{embedding} proyecta cada token a un vector denso de dimensión
 $d_{\text{model}} \ll |\mathcal{V}|$ mediante una matriz de embeddings
 $E \in \mathbb{R}^{d_{\text{model}} \times |\mathcal{V}|}$, aprendida durante
 el entrenamiento:
@@ -389,18 +460,30 @@ aprendido. En este espacio, tokens semánticamente similares quedan próximos
 entre sí, y ciertas relaciones semánticas se expresan como operaciones
 vectoriales regulares.
 
-La matriz $E$ no se arma a mano. Empieza con números aleatorios y se aprende
-junto con el resto de la red, con la misma regla de descenso del gradiente de
-la Sección~\ref{subsec:mlp}: cada vez que el modelo se equivoca al predecir,
-las columnas de los tokens que participaron se corrigen un poco. Por ejemplo,
-si el vector de un token es $(0.5,\, 0.5)$, su gradiente es $(0.2,\, -0.4)$ y
-$\eta = 0.5$, el nuevo vector es $(0.4,\, 0.7)$. Los tokens que se usan en
-contextos parecidos reciben correcciones parecidas, y por eso terminan cerca.
-Nadie le indica al modelo qué significa cada componente. word2vec aprende los
-vectores en una tarea aparte, prediciendo palabras
-vecinas~\cite{mikolov2013word2vec}; un Transformer los aprende dentro de su
-propia tarea. En el prototipo, que trabaja con caracteres, la cercanía
-reflejará cómo se usan las letras y no el significado de las palabras.
+\subsubsection*{Cómo se obtiene la matriz de embeddings}
+
+La matriz $E$ no se arma a mano. Para entender de dónde sale conviene recordar
+qué significa \textit{entrenar}. Se le muestra al modelo un fragmento de texto,
+el modelo intenta predecir el token que sigue, se mide cuánto se equivocó y se
+corrigen sus números para que la próxima vez se equivoque menos, con la regla
+de descenso del gradiente de la Subsección~\ref{subsec:mlp}. Esto se repite
+muchísimas veces.
+
+Los números de $E$ son parte de lo que se corrige. Empiezan al azar y, en cada
+repetición, las columnas de los tokens que participaron se ajustan un poco.
+Por ejemplo, si el vector de un token es $(0.5,\, 0.5)$, su gradiente es
+$(0.2,\, -0.4)$ y $\eta = 0.5$, el nuevo vector es $(0.4,\, 0.7)$. Los tokens
+que se usan en contextos parecidos reciben correcciones parecidas, y por eso
+terminan cerca. Nadie le indica al modelo qué significa cada componente.
+
+Hay dos momentos en los que se pueden aprender estos vectores. En
+word2vec~\cite{mikolov2013word2vec} se entrena primero una red pequeña cuya
+única tarea es predecir las palabras vecinas de cada palabra, y los vectores
+obtenidos se reutilizan después en otros modelos. En un Transformer no hay un
+paso previo, ya que la matriz empieza al azar y se ajusta mientras todo el
+modelo aprende a predecir el token siguiente. En el prototipo, que trabaja con
+caracteres, la cercanía reflejará cómo se usan las letras y no el significado
+de las palabras.
 
 \input{figures/fig_proyeccion_embedding}
 
