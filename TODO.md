@@ -102,3 +102,30 @@ Etiquetas (cada una es un release que termina con PDF limpio y tag de git):
 - [ ] [R4] Fig 7: ejemplo practico que dibuje el paisaje de energia de Hopfield
 - [ ] [R5] Fig 8: ejemplo de Hopfield con mas neuronas y patrones mas complejos
 - [ ] [R5] Fig 3: evaluar una demo encoder-decoder con una tarea sintetica
+
+## Lectura del documento: comentarios del autor, caps 2 y 3
+
+- [ ] [R2] 2.2 y 3.4: corregir que un MLP no es invariante a permutaciones, cada posicion tiene sus propios pesos
+- [ ] [R2] 2.3: explicar que es una unidad, los valores -1 y +1 y la simetria de los pesos, con un diagrama de conexiones
+- [ ] [R2] 2.3: presentar la actualizacion, la funcion signo, la energia y los minimos paso a paso, como en el MLP
+- [ ] [R2] 2.4: explicar que es la muestra x y sus caracteristicas, como se inicializan los pesos y que rol cumple la vecindad
+- [ ] [R2] 2.4: ilustrar w_i antes y despues de una actualizacion
+- [ ] [R2] 2.4: rehacer el ejemplo numerico con datos reconocibles y decir de donde salen la vecina y la lejana
+- [ ] [R4] 2.4: ejemplo en codigo de un SOM con visualizacion
+- [ ] [R2] 2.5: aclarar que token no es lo mismo que palabra ni que su vector
+- [ ] [R2] 2.5: explicar el entrenamiento antes de decir que E se aprende, y que significa aprender en una tarea aparte o propia
+- [ ] [R2] Todo el texto: reemplazar los punto y coma por comas o reescribir la frase
+- [ ] [R2] 2.6: ampliar las redes recurrentes con un grafico anotado que relacione cada parte de la ecuacion
+- [ ] [R2] 2.6: citar los dos problemas estructurales, verificando la fuente
+- [ ] [R2] 2.7: cabeceras de la tabla mas chicas y sin cortes de palabra
+- [ ] [R2] 2.5 y 3.1: definir token en un solo lugar, con las formas de tokenizar, y referenciarlo desde el otro
+- [ ] [R2] 3.2: la punta de la flecha se superpone con los globos en la figura de ambiguedad
+- [ ] [R2] 3.2: citar cada tipo de ambiguedad
+- [ ] [R2] 3.4: citar el comportamiento de MLP y RNN frente al orden
+
+## Lectura del documento: cap 4, primeras notas
+
+- [ ] [R2] 4.2: decir cuando se aprenden las matrices W_Q, W_K y W_V
+- [ ] [R2] 4.2 y 4.3: explicar las dimensiones y por que d_k y d_v se nombran por separado, con notas al pie de algebra lineal
+- [ ] [R2] 4.3: explicar cada termino de la ecuacion de softmax
+- [ ] [R2] 4.4: desarrollar el ejemplo paso a paso, del que depende 4.5
