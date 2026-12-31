@@ -22,9 +22,9 @@
 \foreach \p/\t in {0/En, 1/un, 2/lugar, 3/de, 4/la}{
   \node[word] at (\col{\p}, 0) {\t};}
 \node[key] (ma) at (\col{5}, 0) {Mancha};
-\draw[ar] (ma.south) -- ++(0,-0.6);
-\node[meaning, fill=salF, draw=salT, anchor=north]
+\node[meaning, fill=salF, draw=salT, anchor=north] (sa)
     at (\col{5}, -0.75) {regi\'on\\geogr\'afica};
+\draw[ar] (ma.south) -- (sa.north);
 
 % Contexto B: oracion construida
 \node[ctx] at (-0.9, -2.9) {Contexto B};
@@ -32,9 +32,9 @@
   \node[word] at (\col{\p}, -2.9) {\t};}
 \node[key] (mb) at (\col{1}, -2.9) {mancha};
 \node[word] at (\col{5}, -2.9) {el};
-\draw[ar] (mb.south) -- ++(0,-0.6);
-\node[meaning, fill=ffnF, draw=ffnT, anchor=north]
+\node[meaning, fill=ffnF, draw=ffnT, anchor=north] (sb)
     at (\col{1}, -3.65) {marca de\\suciedad};
+\draw[ar] (mb.south) -- (sb.north);
 
 \node[draw=atnF, fill=atnF, rounded corners, font=\footnotesize,
       inner sep=6pt, align=center] at (\col{4.4}, -4.9)
@@ -42,7 +42,7 @@
      el sentido solo emerge del contexto circundante.};
 \end{tikzpicture}
 \caption{Ambig\"uedad l\'exica de \textit{Mancha}. En la frase ancla del
-\textit{Quijote} (contexto A) designa una regi\'on; en una oraci\'on construida
+\textit{Quijote} (contexto A) designa una regi\'on, mientras que en una oraci\'on construida
 para el ejemplo (contexto B) es una marca de suciedad. Un modelo que procese
 cada token de forma independiente no puede distinguir ambos usos.}
 \label{fig:ambiguedad}
