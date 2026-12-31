@@ -107,14 +107,14 @@ estructurales que los hacen inadecuados para procesar lenguaje natural:
     imposible adaptarse a oraciones de longitud variable sin pérdida de
     información~\cite{bengio2003neural}.
 
-    \item \textbf{Ausencia de codificación del orden.} La posición de cada
-    elemento en el vector de entrada no tiene representación interna
-    diferenciada: si se permutan los elementos, la red no puede distinguir
-    el nuevo orden del original. Para el lenguaje esto es crítico: \textit{``el
-    perro muerde al hombre''} y \textit{``el hombre muerde al perro''} son
-    semánticamente opuestas, pero un MLP que reciba las mismas palabras en
-    distinto orden producirá la misma activación interna si no hay codificación
-    posicional explícita~\cite{goodfellow2016deeplearning}.
+    \item \textbf{El orden no se generaliza.} Cada posición de la entrada tiene
+    sus propios pesos, así que el MLP sí distingue \textit{``el perro muerde
+    al hombre''} de \textit{``el hombre muerde al perro''}. El problema es que
+    lo aprendido en una posición no se transfiere a las demás: si una
+    expresión aparece en el entrenamiento siempre al comienzo de la ventana,
+    la red no la reconoce por eso al final. Además, la arquitectura no sabe qué
+    posiciones son vecinas; esa relación tendría que aprenderla por separado
+    para cada combinación.
 
     \item \textbf{Sin mecanismo relacional dinámico.} En un MLP los pesos son
     estáticos: la red no puede decidir en tiempo de inferencia a qué parte de

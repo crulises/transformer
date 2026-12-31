@@ -105,7 +105,7 @@ Etiquetas (cada una es un release que termina con PDF limpio y tag de git):
 
 ## Lectura del documento: comentarios del autor, caps 2 y 3
 
-- [ ] [R2] 2.2 y 3.4: corregir que un MLP no es invariante a permutaciones, cada posicion tiene sus propios pesos
+- [x] [R2] 2.2 y 3.4: corregir que un MLP no es invariante a permutaciones, cada posicion tiene sus propios pesos
 - [ ] [R2] 2.3: explicar que es una unidad, los valores -1 y +1 y la simetria de los pesos, con un diagrama de conexiones
 - [ ] [R2] 2.3: presentar la actualizacion, la funcion signo, la energia y los minimos paso a paso, como en el MLP
 - [ ] [R2] 2.4: explicar que es la muestra x y sus caracteristicas, como se inicializan los pesos y que rol cumple la vecindad

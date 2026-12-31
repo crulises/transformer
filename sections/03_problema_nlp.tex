@@ -125,13 +125,17 @@ tokens como un conjunto desordenado (es decir, que sea \textit{invariante a
 permutaciones}) no puede distinguir secuencias que difieren solo en el
 orden de sus tokens.
 
-Los MLPs son invariantes a permutaciones salvo que la posición esté
-codificada explícitamente en la entrada. Las RNNs incorporan el orden
-implícitamente a través del estado oculto secuencial, pero al costo de
-procesar los tokens uno a uno. Los Transformers deben resolver este problema
-de una tercera forma: codificando el orden \textit{explícitamente} sin
-sacrificar el paralelismo~\cite{vaswani2017attention}. Esta solución, la codificación posicional, se
-describe en la Sección~\ref{sec:arquitectura_transformer}.
+Las arquitecturas vistas resuelven el orden de formas distintas. Un MLP con
+ventana fija lo distingue, porque cada posición tiene sus propios pesos, pero
+no transfiere lo aprendido de una posición a otra. Las RNNs incorporan el orden
+a través del estado oculto, que se actualiza token por token, al costo de no
+poder procesar la secuencia en paralelo. La atención sin información de
+posición, en cambio, no distingue el orden: si se reordenan los tokens, sus
+salidas se reordenan igual y no cambian de valor. Los Transformers, basados en
+atención, deben por eso codificar el orden \textit{explícitamente}, sin
+sacrificar el paralelismo~\cite{vaswani2017attention}. Esta solución, la
+codificación posicional, se describe en la
+Sección~\ref{sec:arquitectura_transformer}.
 
 %------------------------------------------------------------
 \subsection{Correferencialidad}
