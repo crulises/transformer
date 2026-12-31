@@ -240,70 +240,95 @@ una grilla discreta de baja dimensión (usualmente 2D), preservando la topologí
 del espacio original. Cada neurona de la grilla tiene asociado un vector de
 pesos $\bm{w}_i \in \mathbb{R}^d$ del mismo tamaño que los datos de entrada.
 
-Cada dato de entrada $\bm{x}$ es entonces un vector de $d$ números que lo
-describen. De un animal, por ejemplo, podrían ser su peso, su cantidad de
-patas y su velocidad. La grilla no calcula una salida a partir de $\bm{x}$ como
-una red de capas: cada neurona guarda en $\bm{w}_i$ un prototipo, y lo que se
-observa es cuál de ellos se parece más al dato. El tamaño de la grilla lo elige
-quien diseña el modelo.
+\subsubsection*{La idea}
+
+Supóngase que se tiene una colección de animales y que de cada uno se anotan
+dos características, el tamaño y la capacidad de volar, ambas en una escala de
+0 a 1. Cada animal queda descripto por una lista de números, que es una
+\textit{muestra} $\bm{x}$. Un elefante, grande y que no vuela, es
+$\bm{x} = (1,\, 0)$. La red nunca recibe el nombre del animal, solo esos
+números. En un caso real habría muchas más características, y por eso se habla
+de datos de alta dimensión.
+
+El mapa es una grilla de neuronas. Cada una guarda una lista de números del
+mismo largo que las muestras, sus \textit{pesos} $\bm{w}_i$, que puede leerse
+como el animal típico que esa neurona representa. Al comienzo los pesos se
+eligen al azar, así que ninguna neurona representa nada útil. Entrenar consiste
+en ir acomodando esos prototipos hasta que neuronas cercanas en la grilla
+representen animales parecidos.
 
 \subsubsection*{Proceso de entrenamiento}
 
-En cada iteración se presenta una muestra $\bm{x}$ y se identifican:
+En cada iteración se toma un animal de la colección y se hacen dos cosas:
 
 \begin{enumerate}
-    \item \textbf{Neurona ganadora (BMU):} aquella cuyo vector de pesos es más
-    cercano a $\bm{x}$ en distancia euclidiana:
+    \item \textbf{Elegir la neurona ganadora (BMU):} la que guarda los pesos
+    más parecidos a la muestra, medido como la distancia entre los dos puntos:
     $c = \arg\min_i \|\bm{x} - \bm{w}_i\|$.
 
-    \item \textbf{Actualización de la BMU y sus vecinas:} los pesos de la BMU
-    y las neuronas en su entorno se acercan a $\bm{x}$:
+    \item \textbf{Acercar la ganadora y sus vecinas:} sus pesos se mueven un
+    poco hacia la muestra,
     \begin{equation}
         \bm{w}_i(t{+}1) = \bm{w}_i(t) + \alpha(t)\,h_{ci}(t)\,
         [\bm{x}(t) - \bm{w}_i(t)]
     \end{equation}
-    donde $\alpha(t)$ es la tasa de aprendizaje y $h_{ci}(t)$ es la función
-    de vecindad (usualmente gaussiana), que decrece con la distancia en la
-    grilla entre la BMU $c$ y la neurona $i$.
 \end{enumerate}
 
-En la ecuación, $\bm{w}_i(t)$ son los pesos de la neurona $i$ antes de la
-iteración $t$ y $\bm{w}_i(t{+}1)$ los pesos después. La resta
-$\bm{x}(t) - \bm{w}_i(t)$ es el vector que apunta desde el prototipo hacia el
-dato, y $\alpha(t)\,h_{ci}(t)$, un número entre 0 y 1, dice qué fracción de ese
-camino se recorre. La vecindad gaussiana es
+La ecuación se lee así: los pesos nuevos, $\bm{w}_i(t{+}1)$, son los anteriores,
+$\bm{w}_i(t)$, más una fracción del camino que los separa de la muestra. El
+corchete es ese camino. La \textit{tasa de aprendizaje} $\alpha(t)$ dice cuánto
+se avanza en general, y la \textit{vecindad} $h_{ci}(t)$, cuánto le toca a cada
+neurona.
+
+\subsubsection*{El papel de la vecindad}
+
+Si solo se moviera la ganadora, cada neurona aprendería por su cuenta y los
+animales parecidos podrían terminar en puntas opuestas del mapa. La vecindad
+hace que el aprendizaje de la ganadora se contagie a las que la rodean en la
+grilla, y así las zonas contiguas terminan representando cosas parecidas. Vale
+1 para la ganadora y disminuye con la distancia en la grilla. La forma habitual
+es una campana gaussiana:
 
 \begin{equation*}
     h_{ci}(t) = \exp\!\left(-\frac{\|\bm{r}_c - \bm{r}_i\|^2}{2\,\sigma(t)^2}\right)
 \end{equation*}
 
-\noindent donde $\bm{r}_c$ y $\bm{r}_i$ son las posiciones de las dos neuronas
-\emph{en la grilla} y $\sigma(t)$ el ancho de la vecindad. La BMU recibe
-$h_{cc}=1$ y las neuronas lejanas casi cero. Tanto $\alpha(t)$ como
-$\sigma(t)$ disminuyen con el entrenamiento: primero se ordena el mapa a
-grandes rasgos y después se ajustan los detalles.
+\noindent donde $\bm{r}_c$ y $\bm{r}_i$ son las posiciones de la ganadora y de
+la neurona $i$ \emph{en la grilla}, y $\sigma(t)$ regula el ancho de la campana.
+Tanto $\alpha(t)$ como $\sigma(t)$ disminuyen con el entrenamiento: primero se
+ordena el mapa a grandes rasgos y después se ajustan los detalles.
 
-Un ejemplo reducido, con $d=2$ y tres neuronas. Se presenta
-$\bm{x} = (1,\,0)$:
+\subsubsection*{Un ejemplo}
+
+Se usa una grilla mínima de tres neuronas en fila, numeradas 1, 2 y 3, con
+pesos iniciales al azar, y se presenta el elefante. La neurona 1 resulta
+ganadora porque sus pesos son los más parecidos. La 2 es su \textit{vecina}
+porque está al lado en la grilla, y la 3 es la \textit{lejana} porque está dos
+lugares más allá. Con $\alpha = 0.5$, y una vecindad que vale $1$ para la
+ganadora, $0.5$ a un paso y $0.06$ a dos pasos:
 
 \begin{center}
 \begin{tabular}{llll}
 \toprule
 \textbf{Neurona} & \textbf{Pesos} & \textbf{Distancia a $\bm{x}$} & \textbf{Pesos nuevos} \\
 \midrule
-1 (BMU)    & $(0.9,\; 0.2)$ & $0.22$ & $(0.95,\; 0.10)$ \\
-2 (vecina) & $(0.5,\; 0.5)$ & $0.71$ & $(0.625,\; 0.375)$ \\
-3 (lejana) & $(0.2,\; 0.8)$ & $1.13$ & $(0.2,\; 0.8)$ \\
+1 (ganadora) & $(0.9,\; 0.2)$ & $0.22$ & $(0.95,\; 0.10)$ \\
+2 (vecina)   & $(0.5,\; 0.5)$ & $0.71$ & $(0.625,\; 0.375)$ \\
+3 (lejana)   & $(0.2,\; 0.8)$ & $1.13$ & $(0.225,\; 0.775)$ \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\noindent La neurona 1 es la ganadora porque su distancia es la menor. Con
-$\alpha = 0.5$, recorre la mitad del camino hacia $\bm{x}$ ($h=1$); la vecina,
-la cuarta parte ($h=0.5$), y la lejana no se mueve ($h \approx 0$).
+La ganadora recorre la mitad del camino hacia el elefante, la vecina la cuarta
+parte y la lejana apenas se mueve, como muestra la
+Figura~\ref{fig:som_pesos}.
 
-Tras muchas iteraciones, neuronas contiguas en la grilla responden a entradas
-similares: la topología del espacio de entrada queda reflejada en la grilla 2D.
+\input{figures/fig_som_pesos}
+
+Después se toma otro animal, por ejemplo un gorrión, y se repite. Tras muchas
+iteraciones, las neuronas contiguas en la grilla responden a animales
+parecidos. La Figura~\ref{fig:som_proceso} resume una iteración en una grilla
+más grande.
 
 \input{figures/fig_som_proceso}
 

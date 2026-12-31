@@ -108,9 +108,9 @@ Etiquetas (cada una es un release que termina con PDF limpio y tag de git):
 - [x] [R2] 2.2 y 3.4: corregir que un MLP no es invariante a permutaciones, cada posicion tiene sus propios pesos
 - [x] [R2] 2.3: explicar que es una unidad, los valores -1 y +1 y la simetria de los pesos, con un diagrama de conexiones
 - [x] [R2] 2.3: presentar la actualizacion, la funcion signo, la energia y los minimos paso a paso, como en el MLP
-- [ ] [R2] 2.4: explicar que es la muestra x y sus caracteristicas, como se inicializan los pesos y que rol cumple la vecindad
-- [ ] [R2] 2.4: ilustrar w_i antes y despues de una actualizacion
-- [ ] [R2] 2.4: rehacer el ejemplo numerico con datos reconocibles y decir de donde salen la vecina y la lejana
+- [x] [R2] 2.4: explicar que es la muestra x y sus caracteristicas, como se inicializan los pesos y que rol cumple la vecindad
+- [x] [R2] 2.4: ilustrar w_i antes y despues de una actualizacion
+- [x] [R2] 2.4: rehacer el ejemplo numerico con datos reconocibles y decir de donde salen la vecina y la lejana
 - [ ] [R4] 2.4: ejemplo en codigo de un SOM con visualizacion
 - [ ] [R2] 2.5: aclarar que token no es lo mismo que palabra ni que su vector
 - [ ] [R2] 2.5: explicar el entrenamiento antes de decir que E se aprende, y que significa aprender en una tarea aparte o propia
