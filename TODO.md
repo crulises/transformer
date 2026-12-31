@@ -143,24 +143,24 @@ Etiquetas (cada una es un release que termina con PDF limpio y tag de git):
 
 ## Lectura del documento: cap 5
 
-- [ ] [R2] 5.1: referenciar la seccion de embeddings donde se explica como se obtiene la capa
-- [ ] [R2] 5.1: referenciar la 5.2 y la 5.3 al mencionar posicion y bloques
-- [ ] [R2] 5.1: explicar de forma intuitiva la autoatencion enmascarada y la atencion cruzada
-- [ ] [R2] 5.1: definir proyeccion antes de usar el termino
-- [ ] [R2] Bloque: grafico y explicacion de que entra, que sale y con que objetivo en cada etapa
-- [ ] [R2] Bloque: aclarar que un bloque contiene las cabezas, es un nivel superior de anidamiento
-- [ ] [R2] Bloque: dar intuicion de la mascara con un ejemplo
-- [ ] [R2] 5.2: mostrar paso a paso como se calculan PE_0 y PE_1 y que papel tienen seno y coseno
-- [ ] [R2] 5.2: ilustrar frecuencias altas y bajas con los tokens del hilo conductor
-- [ ] [R2] 5.2: aclarar la figura de codificacion posicional
-- [ ] [R2] 5.3: decir que son los vectores que entran y salen de un bloque
-- [ ] [R2] 5.3: relacionar la red feed-forward con el MLP y la no linealidad
-- [ ] [R2] 5.3: ilustrar la ecuacion de la FFN y la idea de memoria de patrones
-- [ ] [R2] 5.3: explicar conexiones residuales y normalizacion de capa con ejemplos
+- [x] [R2] 5.1: referenciar la seccion de embeddings donde se explica como se obtiene la capa
+- [x] [R2] 5.1: referenciar la 5.2 y la 5.3 al mencionar posicion y bloques
+- [x] [R2] 5.1: explicar de forma intuitiva la autoatencion enmascarada y la atencion cruzada
+- [x] [R2] 5.1: definir proyeccion antes de usar el termino
+- [x] [R2] Bloque: grafico y explicacion de que entra, que sale y con que objetivo en cada etapa
+- [x] [R2] Bloque: aclarar que un bloque contiene las cabezas, es un nivel superior de anidamiento
+- [x] [R2] Bloque: dar intuicion de la mascara con un ejemplo
+- [x] [R2] 5.2: mostrar paso a paso como se calculan PE_0 y PE_1 y que papel tienen seno y coseno
+- [x] [R2] 5.2: ilustrar frecuencias altas y bajas con los tokens del hilo conductor
+- [x] [R2] 5.2: aclarar la figura de codificacion posicional
+- [x] [R2] 5.3: decir que son los vectores que entran y salen de un bloque
+- [x] [R2] 5.3: relacionar la red feed-forward con el MLP y la no linealidad
+- [x] [R2] 5.3: ilustrar la ecuacion de la FFN y la idea de memoria de patrones
+- [x] [R2] 5.3: explicar conexiones residuales y normalizacion de capa con ejemplos
 - [x] [R2] 5.3: cambiar Supongase por Si se supone
-- [ ] [R2] 5.3: mostrar de donde salen los numeros del ejemplo de Mancha y vino, con su ecuacion
-- [ ] [R2] 5.4: ejemplos de la mascara y de la atencion cruzada
-- [ ] [R2] 5.7: relacionar las dimensiones del modelo con la cantidad de parametros publicada
-- [ ] [R2] 5.7: explicar por que el costo crece con n al cuadrado
+- [x] [R2] 5.3: mostrar de donde salen los numeros del ejemplo de Mancha y vino, con su ecuacion
+- [x] [R2] 5.4: ejemplos de la mascara y de la atencion cruzada
+- [x] [R2] 5.7: relacionar las dimensiones del modelo con la cantidad de parametros publicada
+- [x] [R2] 5.7: explicar por que el costo crece con n al cuadrado
 - [ ] [R4] Demo: incluir la mascara y la representacion contextualizada con numeros reales del modelo
 - [ ] [R2] 5.5: volver a revisar despues de las correcciones anteriores

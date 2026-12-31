@@ -1,0 +1,32 @@
+% ============================================================
+% fig_bloque_formas.tex: que entra y que sale de un bloque
+% Uso: \input{figures/fig_bloque_formas}
+% ============================================================
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    c/.style={draw=white, minimum width=0.42cm, minimum height=0.42cm, inner sep=0pt},
+    tit/.style={font=\footnotesize\bfseries, align=center},
+    tk/.style={font=\footnotesize\itshape, anchor=east},
+    paso/.style={-{Stealth}, very thick, black!60}
+]
+\foreach \k/\tono/\t in {0/embF/Entrada, 1/atnF/Tras la atenci\'on, 2/ffnF/Tras la FFN} {
+    \foreach \f in {0,1,2} {
+        \foreach \j in {0,1,2,3} {
+            \node[c, fill=\tono, draw=neuL] at (\k*4.6+\j*0.42, -\f*0.62) {};
+        }
+    }
+    \node[tit] at (\k*4.6+0.63, 0.65) {\t};
+    \node[font=\scriptsize, black!70] at (\k*4.6+0.63, -1.75) {$3 \times d_{\text{model}}$};
+}
+\foreach \f/\w in {0/En, 1/un, 2/lugar} { \node[tk] at (-0.35, -\f*0.62) {\w}; }
+\draw[paso] (1.75, -0.62) -- node[above, font=\scriptsize, align=center]
+    {atenci\'on:\\mezcla filas} (4.15, -0.62);
+\draw[paso] (6.35, -0.62) -- node[above, font=\scriptsize, align=center]
+    {FFN: cada\\fila sola} (8.75, -0.62);
+\end{tikzpicture}
+\caption{Un bloque recibe un vector por token y devuelve un vector por token,
+del mismo tama\~no. Cada fila es un token. La atenci\'on combina informaci\'on
+de distintas filas y la red feed-forward transforma cada fila por separado.}
+\label{fig:bloque_formas}
+\end{figure}
