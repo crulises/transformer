@@ -43,7 +43,7 @@ Etiquetas (cada una es un release que termina con PDF limpio y tag de git):
 - [ ] [R2] Cap 3: revisar y hacer mas ameno
 - [ ] [R2] Cap 4: revisar y agregar puente de Bahdanau antes de Q, K, V
 - [ ] [R2] Cap 4: explicar Q, K y V de forma amena con ejemplos sobre la frase ancla, antes de las ecuaciones
-- [ ] [R2] Cap 4: figura de la mascara causal como matriz triangular sobre los scores del ejemplo
+- [x] [R2] Cap 4: figura de la mascara causal como matriz triangular sobre los scores del ejemplo
 - [x] [R2] Cap 5: revisar y aclarar que el prototipo es decoder-only
 - [ ] [R2] Cap 6: repaso y alineacion con resultados reales
 - [ ] [R2] Cada concepto en dos capas: intuicion con figura y luego formalizacion
