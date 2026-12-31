@@ -1,0 +1,36 @@
+% ============================================================
+% fig_hopfield_red.tex: Red de Hopfield de 4 neuronas y sus pesos
+% Uso: \input{figures/fig_hopfield_red}
+% ============================================================
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    on/.style={circle, draw=atnT, fill=atnT, text=white, minimum size=1cm,
+               font=\small},
+    off/.style={circle, draw=atnT, fill=neuF, minimum size=1cm, font=\small},
+    posv/.style={very thick, salT},
+    negv/.style={thick, errT, dashed},
+    peso/.style={font=\scriptsize, fill=white, inner sep=1.5pt}
+]
+\node[on]  (s1) at (0, 3.6)   {$s_1$};
+\node[off] (s2) at (4.8, 3.6) {$s_2$};
+\node[on]  (s3) at (4.8, 0)   {$s_3$};
+\node[off] (s4) at (0, 0)     {$s_4$};
+
+\draw[negv] (s1) -- (s2) node[peso, midway] {$-0.25$};
+\draw[negv] (s2) -- (s3) node[peso, midway] {$-0.25$};
+\draw[negv] (s3) -- (s4) node[peso, midway] {$-0.25$};
+\draw[negv] (s4) -- (s1) node[peso, midway] {$-0.25$};
+\draw[posv] (s1) -- (s3) node[peso, pos=0.27] {$+0.25$};
+\draw[posv] (s2) -- (s4) node[peso, pos=0.27] {$+0.25$};
+
+\node[font=\footnotesize, anchor=west, align=left] at (6.0, 1.8)
+  {Oscura: estado $+1$\\Clara: estado $-1$\\[4pt]
+   {\color{salT}L\'inea llena}: peso positivo\\
+   {\color{errT}L\'inea punteada}: peso negativo};
+\end{tikzpicture}
+\caption{Red de Hopfield de cuatro neuronas que guarda el patr\'on
+$[+1,-1,+1,-1]$. Cada l\'inea es una sola conexi\'on con el mismo peso en los
+dos sentidos ($w_{ij} = w_{ji}$) y ninguna neurona se conecta consigo misma.}
+\label{fig:hopfield_red}
+\end{figure}

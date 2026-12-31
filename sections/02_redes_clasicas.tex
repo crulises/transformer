@@ -133,18 +133,48 @@ estructurales que los hacen inadecuados para procesar lenguaje natural:
 \subsection{Redes de Hopfield}
 \label{subsec:hopfield}
 
-Las redes de Hopfield~\cite{hopfield1982neural} son redes recurrentes
-completamente conectadas diseñadas como modelos de \textit{memoria asociativa}:
-dado un patrón de entrada incompleto o ruidoso, la red recupera el patrón
-almacenado más cercano. Cada unidad $s_i \in \{-1, +1\}$ se conecta
-simétricamente con todas las demás ($w_{ij} = w_{ji}$), y la dinámica del
-sistema minimiza una función de energía global:
+Las redes de Hopfield~\cite{hopfield1982neural} funcionan como una
+\textit{memoria asociativa}: guardan algunos patrones y, si se les muestra uno
+incompleto o con errores, devuelven el guardado que más se le parece. Es lo que
+ocurre al reconocer una canción a partir de unas pocas notas.
 
-\begin{equation}
-    E = -\frac{1}{2} \sum_{i \neq j} w_{ij} \, s_i \, s_j
-\end{equation}
+\subsubsection*{Las unidades y sus conexiones}
 
-La regla de actualización de cada neurona es:
+La red está formada por \textit{unidades}, o neuronas, y cada una está en uno
+de dos estados, $+1$ o $-1$. Pueden pensarse como los píxeles de una imagen en
+blanco y negro, donde $+1$ es un píxel oscuro y $-1$ uno claro. Que
+$s_i \in \{-1, +1\}$ significa solamente eso: el estado de la neurona $i$ es
+uno de esos dos valores. Un patrón es la lista de estados de todas las
+neuronas.
+
+Cada neurona está conectada con todas las demás. La conexión entre la $i$ y la
+$j$ tiene un peso $w_{ij}$, que vale lo mismo en los dos sentidos
+($w_{ij} = w_{ji}$). Un peso positivo indica que las dos neuronas tienden a
+estar en el mismo estado, y uno negativo, que tienden a estar en estados
+opuestos.
+
+\input{figures/fig_hopfield_red}
+
+\subsubsection*{Cómo se guarda un patrón}
+
+Los pesos no se ajustan con descenso del gradiente, como en el MLP: se
+calculan de una sola vez a partir de los patrones que se quieren guardar, con
+la regla de Hebb,
+
+\begin{equation*}
+    w_{ij} = \frac{1}{n} \sum_\mu \xi_i^\mu \xi_j^\mu \qquad (i \neq j)
+\end{equation*}
+
+\noindent donde $n$ es la cantidad de neuronas y $\xi^\mu$ es el patrón número
+$\mu$. Para el patrón $\xi^1 = [+1,-1,+1,-1]$, las neuronas 1 y 3 coinciden y
+reciben $w_{13} = +1/4$, mientras que las neuronas 1 y 2 difieren y reciben
+$w_{12} = -1/4$.
+
+\subsubsection*{Cómo recuerda}
+
+Para recuperar un patrón se colocan las neuronas en el estado de partida y se
+actualizan de a una. Cada neurona consulta a las demás: suma sus estados,
+ponderados por los pesos, y adopta el signo del resultado.
 
 \begin{equation}
     s_i \leftarrow \text{sgn}\!\left(\sum_{j} w_{ij} \, s_j\right)
@@ -152,24 +182,39 @@ La regla de actualización de cada neurona es:
 
 \noindent donde $\text{sgn}$ es la función signo: devuelve $+1$ si su
 argumento es positivo y $-1$ si es negativo. Si el argumento vale exactamente
-cero, la neurona conserva su estado.
+cero, la neurona conserva su estado. Por ejemplo, si se parte de
+$\bm{s} = [+1,+1,+1,-1]$, donde la segunda neurona tiene un error, la suma que
+recibe esa neurona es
 
-La red converge cuando ninguna actualización reduce la energía, es decir,
-cuando alcanza un mínimo local. Estos mínimos corresponden a los patrones
-almacenados durante el entrenamiento. La Figura~\ref{fig:hopfield_energia}
-muestra este paisaje de energía conceptualmente.
+\begin{equation*}
+    (-0.25)(+1) + (-0.25)(+1) + (+0.25)(-1) = -0.75
+\end{equation*}
+
+\noindent y como es negativa, $s_2$ pasa a $-1$: el error queda corregido.
+
+\subsubsection*{Por qué siempre se detiene: la energía}
+
+A cada estado de la red se le puede asignar un número, su \textit{energía},
+que mide cuánto contradicen los estados a los pesos:
+
+\begin{equation}
+    E = -\frac{1}{2} \sum_{i \neq j} w_{ij} \, s_i \, s_j
+\end{equation}
+
+En el ejemplo, el estado con error tiene $E = 0$ y el patrón guardado,
+$E = -1.5$. Con pesos simétricos, ninguna actualización de una neurona puede
+subir la energía. Por eso la red baja hasta un estado en el que ninguna
+neurona quiere cambiar, llamado \textit{mínimo local}, y ahí se detiene. Los
+patrones guardados son mínimos, aunque también pueden aparecer otros que no
+corresponden a ningún patrón. La Figura~\ref{fig:hopfield_energia} muestra
+esta idea como un paisaje con valles.
 
 \input{figures/fig_hopfield_energia}
 
-\subsubsection*{Ejemplo numérico: recuperación de un patrón}
+\subsubsection*{El ejemplo completo}
 
-Para ilustrar el mecanismo, considérese una red de 4 neuronas con un patrón
-almacenado $\xi^1 = [+1,-1,+1,-1]$. Los pesos se calculan mediante la regla
-de Hebb:
-$w_{ij} = \frac{1}{n} \sum_\mu \xi_i^\mu \xi_j^\mu$.
-Si se presenta la entrada ruidosa $\bm{s} = [+1,+1,+1,-1]$ (bit $s_2$
-invertido), la regla de actualización corrige el error en una sola iteración,
-recuperando el patrón original.
+La Figura~\ref{fig:hopfield_ejemplo} resume la recuperación del patrón
+$\xi^1$ a partir de la entrada con error.
 
 \input{figures/fig_hopfield_ejemplo}
 
@@ -384,7 +429,8 @@ arquitectura frente a los requisitos del procesamiento del lenguaje natural.
 \caption{Comparación de capacidades de los modelos clásicos frente a los
 requisitos del procesamiento del lenguaje natural.}
 \label{tab:comparacion_clasicos}
-\begin{tabularx}{\textwidth}{lXXXX}
+\footnotesize
+\begin{tabular}{lcccc}
 \toprule
 \textbf{Modelo} & \textbf{Maneja secuencias} & \textbf{Contexto global} & \textbf{Dependencias largas} & \textbf{Paralelizable} \\
 \midrule
@@ -396,7 +442,7 @@ RNN / LSTM           & Sí       & Parcial  & Limitado & No      \\
 \midrule
 \textbf{Transformer} & \textbf{Sí} & \textbf{Sí} & \textbf{Sí} & \textbf{Sí} \\
 \bottomrule
-\end{tabularx}
+\end{tabular}
 \end{table}
 
 La ausencia de un mecanismo capaz de combinar las cuatro propiedades de la
